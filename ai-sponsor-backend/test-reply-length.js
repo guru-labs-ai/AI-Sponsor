@@ -149,7 +149,8 @@ check('26 Nov: a worry gets room to be heard, whatever its length', () => {
   for (const s of ['we went for a walk and talked', 'Did it!', 'how are you', 'was a good day']) {
     assert.ok(!replyBudget(s, { history: [] }).worry, `"${s}" is not a worry`);
   }
-  assert.ok(src.includes("Take the room to show you really heard it"), 'the sponsor is told why it has the room');
+  assert.ok(src.includes('## THEY TOLD YOU SOMETHING THAT WORRIES OR WEIGHS ON THEM') && src.includes('never as the opening')
+    && src.includes('} else if (budget.target && budget.worry) {'), 'a worry has its own block, not a line under the short-reply rule');
 });
 
 check('depth words in a statement do not ask for a speech', () => {
@@ -216,6 +217,15 @@ check('memory notes are dated, and counts are counted forward (32 years said in 
 check('the very first message is allowed to introduce itself', () => {
   const b = replyBudget('hi', { history: [], isFirst: true });
   assert.ok(b.target >= 60, `first message target was only ${b.target}`);
+});
+
+check('27 Nov: a very first message still gets what its words earn (a worry its room, a program question its full answer)', () => {
+  const worry = replyBudget('had a rough day at work, kind of anxious tonight', { history: [], isFirst: true });
+  assert.ok(worry.worry && worry.target >= 110, `first-message worry got ${worry.target}`);
+  const step = replyBudget('Hi, quick one: what is the third step about?', { history: [], isFirst: true });
+  assert.ok(step.detail && step.about === 'program' && step.target >= 150, `first-message program question got ${step.target}`);
+  const hi = replyBudget('hi', { history: [], isFirst: true });
+  assert.ok(!hi.worry && !hi.detail && hi.target === 90 && hi.ceiling === 220, 'a plain hello keeps the introduction room');
 });
 
 console.log('\n── Crisis is exempt from all of it ──');

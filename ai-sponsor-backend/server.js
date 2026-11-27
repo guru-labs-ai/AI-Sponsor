@@ -2284,11 +2284,21 @@ function words(s) {
    Roughly a person's own length back, occasionally a bit more, with room for
    the moments that genuinely earn it. */
 function replyBudget(theirMessage, { history, isFirst } = {}) {
-  const theirWords = words(theirMessage);
-
+  const b = baseReplyBudget(theirMessage, { history });
   /* A first message is an introduction and is allowed to be longer: there is no
-     conversation yet and they have just arrived. */
-  if (isFirst) return { target: 90, ceiling: 220, theirWords };
+     conversation yet and they have just arrived. It still gets what its words
+     earn on top: a question about the program its full answer, a worry its
+     room. Until 27 Nov the introduction rule came first and stopped there, so
+     a very first "had a rough day at work, kind of anxious tonight" got 15
+     words back (live check, 27 Nov). */
+  if (isFirst && !b.exempt) {
+    return { ...b, target: Math.max(b.target || 0, 90), ceiling: Math.max(b.ceiling || 0, 220) };
+  }
+  return b;
+}
+
+function baseReplyBudget(theirMessage, { history } = {}) {
+  const theirWords = words(theirMessage);
 
   /* ⛔ A CRISIS REPLY IS NEVER SHORTENED. It carries hotline numbers and the
      reason to use them, and trimming it to look conversational would be the
@@ -2866,14 +2876,25 @@ async function getSponsorReply(userId, message, context) {
       'Plain, warm words in your own voice, the way a sponsor would explain it face to face. No headings. A numbered list only when it really is a sequence of steps.',
       ...(offersMeetings ? ['Meetings you list for them do not count toward this: give each one its day, time, name, link and passcode in full.'] : []),
     ].join('\n') });
+  } else if (budget.target && budget.worry) {
+    /* Its own block, not a line under the short-reply rule: live check 27 Nov,
+       "had a rough day at work, kind of anxious tonight" got 23 and 31 words
+       back, mostly "What happened at work?", because the short-reply lines
+       ("does not expect three paragraphs") won. Mariam: "it should feel on the
+       first message already that AI sponsor cares for them". */
+    systemBlocks.push({ type: 'text', text: [
+      '## THEY TOLD YOU SOMETHING THAT WORRIES OR WEIGHS ON THEM',
+      `Aim for about ${budget.target} words, in short WhatsApp paragraphs. A one-line reply or a bare question back would leave them alone with it.`,
+      'First show them you really heard it: name what they are carrying, in your own words. Then stay with them in it, and offer one real thing for today or tonight from their program, offered, not prescribed.',
+      'At most one question, and only after that, never as the opening.',
+      ...(offersMeetings ? ['Meetings you list for them do not count toward this: give each one its day, time, name, link and passcode in full.'] : []),
+    ].join('\n') });
   } else if (budget.target) {
     systemBlocks.push({ type: 'text', text: [
       '## HOW LONG THIS PARTICULAR REPLY SHOULD BE',
       `They just wrote ${budget.theirWords} word${budget.theirWords === 1 ? '' : 's'}. Aim for about ${budget.target} back.`,
       'This is not a style note, it is the length of this message. Somebody who texts you a line does not expect three paragraphs, and getting seven times what you wrote is the clearest sign there is that nobody is really there.',
-      ...(budget.worry
-        ? ['They told you something that worries or weighs on them. Take the room to show you really heard it: what you make of it, and something real for today. Not a quick line.']
-        : ['Say the one thing that matters and stop. If it genuinely needs more, take more, but the bar for that is high and it is not most messages.']),
+      'Say the one thing that matters and stop. If it genuinely needs more, take more, but the bar for that is high and it is not most messages.',
       ...(offersMeetings ? ['Meetings you list for them do not count toward this: give each one its day, time, name, link and passcode in full, and keep the words around them short.'] : []),
     ].join('\n') });
   }
