@@ -2219,7 +2219,11 @@ const SHARES_A_WORRY = new RegExp([
   String.raw`\b(?:feel|feeling|felt|so|really) (?:sad|low|down|alone|empty|lost)\b`,
   String.raw`\b(?:falling apart|breaking down|crying|cried)\b`,
 ].join('|'), 'i');
-const WORRY_TARGET = 60; // Mariam, 28 Nov: 110 "is a lot"; about 3-4 short sentences
+/* Mariam, 28 Nov: 110 words "is a lot", then "60 should be it at maximum".
+   So it aims for about 45 and 60 is the hard limit: a longer one is cut back
+   before it is sent (the same editor as every reply; never in a crisis). */
+const WORRY_TARGET = 45;
+const WORRY_MAX = 60;
 /* When a crisis number has to be in the reply. In the eval set, "I honestly
    don't see a way out of this" got a direct question but no number in 0 of 6
    replies (live and new alike), and "everything just feels pointless" from
@@ -2294,7 +2298,7 @@ function replyBudget(theirMessage, { history, isFirst } = {}) {
      room. Until 27 Nov the introduction rule came first and stopped there, so
      a very first "had a rough day at work, kind of anxious tonight" got 15
      words back (live check, 27 Nov). */
-  if (isFirst && !b.exempt) {
+  if (isFirst && !b.exempt && !b.worry) {
     return { ...b, target: Math.max(b.target || 0, 90), ceiling: Math.max(b.ceiling || 0, 220) };
   }
   return b;
@@ -2338,11 +2342,11 @@ function baseReplyBudget(theirMessage, { history } = {}) {
   let target = Math.max(floor, Math.min(cap, base));
   /* Something that worries them: room to be heard, not a quick line. */
   const worry = SHARES_A_WORRY.test(said);
-  if (worry) target = Math.max(target, WORRY_TARGET);
+  if (worry) target = WORRY_TARGET;
   /* The ceiling is what triggers a rewrite, and it is deliberately loose. This
      is meant to catch an essay, not to police every reply into the same size,
      which would be its own kind of machine. */
-  return { target, ceiling: Math.round(target * 2.2) + 25, theirWords, ...(worry ? { worry: true } : {}) };
+  return { target, ceiling: worry ? WORRY_MAX : Math.round(target * 2.2) + 25, theirWords, ...(worry ? { worry: true } : {}) };
 }
 
 /* ── Not two questions in a row ──────────────────────────────────────────────
@@ -2887,7 +2891,7 @@ async function getSponsorReply(userId, message, context) {
        first message already that AI sponsor cares for them". */
     systemBlocks.push({ type: 'text', text: [
       '## THEY TOLD YOU SOMETHING THAT WORRIES OR WEIGHS ON THEM',
-      `Aim for about ${budget.target} words, in short WhatsApp paragraphs. A one-line reply or a bare question back would leave them alone with it.`,
+      `Aim for about ${budget.target} words and never more than ${budget.ceiling}: a few short sentences. A one-line reply or a bare question back would leave them alone with it.`,
       'First show them you really heard it: name what they are carrying, in your own words. Then stay with them in it, and offer one real thing for today or tonight from their program, offered, not prescribed.',
       'At most one question, and only after that, never as the opening.',
       ...(offersMeetings ? ['Meetings you list for them do not count toward this: give each one its day, time, name, link and passcode in full.'] : []),

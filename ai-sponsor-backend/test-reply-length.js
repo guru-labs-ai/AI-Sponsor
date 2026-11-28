@@ -139,11 +139,17 @@ check('26 Nov: a question about their program, a book or an event gets a full an
   assert.ok(!replyBudget('I read the big book today', { history: [] }).detail, 'a statement about the book is not a question');
 });
 
+check('28 Nov: a worry is never more than 60 words, even after a long message', () => {
+  const long = 'I am so worried about everything ' + Array.from({ length: 80 }, (_, i) => `w${i}`).join(' ');
+  const b = replyBudget(long, { history: [{ role: 'user', content: 'x' }, { role: 'assistant', content: 'y' }] });
+  assert.ok(b.worry && b.target === 45 && b.ceiling === 60, `long worry got ${b.target} / ${b.ceiling}`);
+});
+
 check('26 Nov: a worry gets room to be heard, whatever its length', () => {
   for (const s of ['I am so worried about my son', 'I had a craving today', 'I have a hard time with my mum',
     'feeling really low', 'I slipped last night', "I can't sleep", 'scared about court tomorrow']) {
     const b = replyBudget(s, { history: [] });
-    assert.ok(b.worry && b.target >= 60, `"${s}" got ${b.target}`);
+    assert.ok(b.worry && b.target === 45 && b.ceiling === 60, `"${s}" got ${b.target} / ${b.ceiling}`);
     assert.ok(!b.detail, `"${s}" is a worry, not an ask for an explanation`);
   }
   for (const s of ['we went for a walk and talked', 'Did it!', 'how are you', 'was a good day']) {
@@ -221,7 +227,7 @@ check('the very first message is allowed to introduce itself', () => {
 
 check('27 Nov: a very first message still gets what its words earn (a worry its room, a program question its full answer)', () => {
   const worry = replyBudget('had a rough day at work, kind of anxious tonight', { history: [], isFirst: true });
-  assert.ok(worry.worry && worry.target >= 60, `first-message worry got ${worry.target}`);
+  assert.ok(worry.worry && worry.target === 45 && worry.ceiling === 60, `first-message worry got ${worry.target} / ${worry.ceiling}: 60 is the most, first message too`);
   const step = replyBudget('Hi, quick one: what is the third step about?', { history: [], isFirst: true });
   assert.ok(step.detail && step.about === 'program' && step.target >= 150, `first-message program question got ${step.target}`);
   const hi = replyBudget('hi', { history: [], isFirst: true });
