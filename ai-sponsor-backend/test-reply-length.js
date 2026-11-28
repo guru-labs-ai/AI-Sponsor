@@ -143,7 +143,7 @@ check('26 Nov: a worry gets room to be heard, whatever its length', () => {
   for (const s of ['I am so worried about my son', 'I had a craving today', 'I have a hard time with my mum',
     'feeling really low', 'I slipped last night', "I can't sleep", 'scared about court tomorrow']) {
     const b = replyBudget(s, { history: [] });
-    assert.ok(b.worry && b.target >= 110, `"${s}" got ${b.target}`);
+    assert.ok(b.worry && b.target >= 60, `"${s}" got ${b.target}`);
     assert.ok(!b.detail, `"${s}" is a worry, not an ask for an explanation`);
   }
   for (const s of ['we went for a walk and talked', 'Did it!', 'how are you', 'was a good day']) {
@@ -221,7 +221,7 @@ check('the very first message is allowed to introduce itself', () => {
 
 check('27 Nov: a very first message still gets what its words earn (a worry its room, a program question its full answer)', () => {
   const worry = replyBudget('had a rough day at work, kind of anxious tonight', { history: [], isFirst: true });
-  assert.ok(worry.worry && worry.target >= 110, `first-message worry got ${worry.target}`);
+  assert.ok(worry.worry && worry.target >= 60, `first-message worry got ${worry.target}`);
   const step = replyBudget('Hi, quick one: what is the third step about?', { history: [], isFirst: true });
   assert.ok(step.detail && step.about === 'program' && step.target >= 150, `first-message program question got ${step.target}`);
   const hi = replyBudget('hi', { history: [], isFirst: true });
