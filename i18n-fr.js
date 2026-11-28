@@ -70,7 +70,7 @@ window.AIS_I18N.fr = Object.assign(window.AIS_I18N.fr || {}, {
   "Access Logged": "Accès tracés",
   "Meetings": "Réunions",
   "Your sponsor can find you a meeting.": "Votre parrain peut vous trouver une réunion.",
-  "Ask for a meeting and your sponsor sends real online meetings from your program's own directory, with the Zoom link, the passcode and the time where you are.": "Demandez une réunion et votre parrain vous envoie de vraies réunions en ligne tirées de l'annuaire officiel de votre programme, avec le lien Zoom, le code d'accès et l'heure chez vous.",
+  "Ask for a meeting and your sponsor sends real online meetings from your program's own directory, with the Zoom link, the passcode and the time where you are. For GA, it points you to GA's official meeting finder.": "Demandez une réunion et votre parrain vous envoie de vraies réunions en ligne tirées de l'annuaire officiel de votre programme, avec le lien Zoom, le code d'accès et l'heure chez vous. Pour GA, il vous oriente vers l'outil officiel de recherche de réunions de GA.",
   "Over 5,700 meetings so far for DA, BDA and UA, plus AA, NA, Al‑Anon, OA, ACA and more, and we add more every week.": "Déjà plus de 5 700 réunions pour DA, BDA et UA, plus AA, NA, Al‑Anon, OA, ACA et d'autres, et nous en ajoutons chaque semaine.",
 
   /* ── Homepage: programs ── */
@@ -86,8 +86,8 @@ window.AIS_I18N.fr = Object.assign(window.AIS_I18N.fr || {}, {
   "For people who keep earning less than they need or want, not because of lack of talent, but because of patterns that run deeper. UA is for anyone ready to understand why, and to change it.": "Pour celles et ceux qui gagnent toujours moins que ce dont ils ont besoin ou envie, non par manque de talent mais à cause de schémas plus profonds. UA s'adresse à qui est prêt à comprendre pourquoi, et à en changer.",
   "Alcoholics Anonymous (AA)": "Alcooliques Anonymes (AA)",
   "If alcohol has taken more from you than you ever meant to give, you're in the right place. Over 2 million people, in 180 countries, all walking the same road.": "Si l'alcool vous a pris plus que vous n'aviez jamais voulu donner, vous êtes au bon endroit. Plus de 2 millions de personnes, dans 180 pays, sur le même chemin.",
-  "Al-Anon / Alateen": "Al-Anon / Alateen",
-  "When someone you love is struggling, you need support too. Not just them. Al-Anon is for family and friends. Alateen is the same thing, built for younger members.": "Quand un proche va mal, vous aussi vous avez besoin de soutien. Pas seulement lui. Al-Anon est pour la famille et les amis. Alateen, c'est la même chose, pour les plus jeunes.",
+  "Al-Anon": "Al-Anon",
+  "When someone you love is struggling, you need support too. Not just them. Al-Anon is for family and friends.": "Quand un proche va mal, vous aussi vous avez besoin de soutien. Pas seulement lui. Al-Anon est pour la famille et les amis.",
   "Narcotics Anonymous (NA)": "Narcotiques Anonymes (NA)",
   "For anyone whose relationship with drugs has become something they can't manage alone. No judgment, no lectures. Just people who genuinely understand what you're going through.": "Pour toute personne dont le rapport à la drogue est devenu ingérable seule. Sans jugement, sans leçons. Juste des gens qui comprennent vraiment ce que vous traversez.",
   "Overeaters Anonymous (OA)": "Outremangeurs Anonymes (OA)",
@@ -247,7 +247,7 @@ window.AIS_I18N.fr = Object.assign(window.AIS_I18N.fr || {}, {
   "A 12-step program for business owners and entrepreneurs dealing with compulsive debting and financial mismanagement.": "Un programme en 12 étapes pour les chefs d'entreprise et entrepreneurs confrontés à l'endettement compulsif et à une mauvaise gestion financière.",
   "A 12-step fellowship for people who earn less than they need or desire, and wish to overcome underearning in all its forms.": "Une fraternité en 12 étapes pour celles et ceux qui gagnent moins que ce dont ils ont besoin ou envie et veulent dépasser cela sous toutes ses formes.",
   "A fellowship for people recovering from alcohol addiction, following the 12-step program founded in 1935.": "Une fraternité pour les personnes qui se rétablissent de l'alcoolisme, selon le programme en 12 étapes fondé en 1935.",
-  "For family members and friends of people struggling with alcohol. Alateen is for younger members.": "Pour la famille et les amis de personnes en difficulté avec l'alcool. Alateen s'adresse aux plus jeunes.",
+  "For family members and friends of people struggling with alcohol.": "Pour la famille et les amis de personnes en difficulté avec l'alcool.",
   "A global community for people recovering from drug addiction using the 12-step framework.": "Une communauté mondiale pour les personnes qui se rétablissent de la dépendance aux drogues avec les 12 étapes.",
   "A 12-step program for people dealing with compulsive eating and food-related issues.": "Un programme en 12 étapes pour les personnes confrontées à la compulsion alimentaire et aux troubles liés à la nourriture.",
   "A fellowship for people recovering from gambling addiction.": "Une fraternité pour les personnes qui se rétablissent de la dépendance au jeu.",
