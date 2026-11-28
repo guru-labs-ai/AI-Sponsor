@@ -20,6 +20,7 @@ const status = require('./status'); // "is anything broken" page at /status
 const newsletter = require('./newsletter'); // GHL newsletter totals for the North Star page
 const meetingReviews = require('./meeting-reviews'); // checking reported meetings at /meeting-reports
 const phonerules = require('./phonerules'); // is this a real number in that country
+const signupCountries = require('./signup-countries'); // not open to new numbers from Africa or Iran (Matt, 28 Nov)
 const countries = require('./countries'); // phone prefix -> country and US state
 const trialnotice = require('./trialnotice'); // the "your trial ends" WhatsApp notice
 const paymentnotice = require('./paymentnotice'); // "your payment went through", after every real charge
@@ -4481,6 +4482,23 @@ app.post('/register', async (req, res) => {
           expected: verdict.expected,
           got: verdict.got,
         });
+      }
+    }
+
+    /* Not open to new people from Africa or Iran (Matt, 28 Nov 2026;
+       signup-countries.js). The page stops them at the phone step, before any
+       payment; this is the rule behind it, still before anything is written.
+       Somebody who already has an account (same email, or this number's
+       WhatsApp identity) goes through, and so does anyone we cannot look up. */
+    if (b.phone) {
+      const closedIn = signupCountries.closedCountry(b.phone, b.phoneCC || '');
+      if (closedIn) {
+        const known = (await db.findPersonId({ email: b.email }).catch(() => 'unknown'))
+          || (await db.getUser('wa-' + String(b.phone).trim()).catch(() => 'unknown'));
+        if (!known) {
+          console.warn(`[register] not open in ${closedIn}: no account created`);
+          return res.status(403).json({ error: 'country_closed', message: signupCountries.MESSAGE });
+        }
       }
     }
 

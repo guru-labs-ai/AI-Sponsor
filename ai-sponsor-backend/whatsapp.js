@@ -37,6 +37,7 @@ const ghl = require('./ghl'); // safe to require unconfigured — throws only wh
 const db = require('./db');   // no-ops without DATABASE_URL
 const alerts = require('./alerts'); // Slack, for the replies the sponsor cannot act on
 const access = require('./access'); // who still has access, off unless ACCESS_ENFORCEMENT=on
+const signupCountries = require('./signup-countries'); // not open to new numbers from Africa or Iran (Matt, 28 Nov)
 
 /* Where a settings link points. Same default as server.js, read here because
    the paused notice is the only thing in this file that links anywhere. */
@@ -1121,6 +1122,25 @@ async function handleIncomingMessage(req, getSponsorReply, expressApp) {
           });
         })
         .catch((e) => console.warn('[WhatsApp] pending-deletion check failed:', e.message));
+
+      /* Not open to new numbers from Africa or Iran (Matt, 28 Nov 2026;
+         signup-countries.js). Only a number with no account yet: a member
+         keeps their sponsor, and a database we cannot read lets them through.
+         One short line, once, then nothing: no account, no CRM contact, no
+         sponsor reply. Before the access gate, which would otherwise answer a
+         stranger with a "paused" notice. */
+      const closedIn = signupCountries.closedCountry(fromPhone);
+      if (closedIn) {
+        const member = await db.getUser(userId).catch(() => 'unknown');
+        if (!member) {
+          if (signupCountries.firstTurnAway(userId)) {
+            await sendTextReply(fromPhone, signupCountries.MESSAGE)
+              .catch((e) => console.warn(`[signup] closed-country notice not delivered: ${e.message}`));
+          }
+          console.log(`[signup] ${maskPhone(fromPhone)} not signed up: not open in ${closedIn}`);
+          return;
+        }
+      }
 
       /* The one gate in the product. Off unless ACCESS_ENFORCEMENT is on, and
          it fails open on every uncertainty, including a database it cannot

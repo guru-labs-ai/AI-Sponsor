@@ -1555,6 +1555,15 @@ function validate(n){
       const national=phoneNational(phone,cc);
       const junk=/^(\d)\1+$/.test(national) || '01234567890123'.includes(national) || '09876543210987'.includes(national);
 
+      /* Not open to new numbers from Africa or Iran (Matt, 28 Nov 2026). Asked
+         here, at the phone step, so nobody gets as far as paying. */
+      if(SIGNUP_CLOSED_CC.includes(cc)){
+        ePhone.textContent = "Sorry, AI Sponsor isn't available in your country yet.";
+        phoneWrap.classList.add('bad');
+        ePhone.classList.add('show');
+        return false;
+      }
+
       /* The length has to match the country they actually picked. The old check
          asked only for 6 to 15 digits, which is the outer bound of E.164 and
          almost nothing else: choose +1 and type seven digits and it let you
@@ -1876,6 +1885,17 @@ function phoneExpectedLengths(cc){
   if (code.length === 4 && code[0] === '1') return [7];
   return null;
 }
+
+/* Country codes AI Sponsor is not open to for new sign-ups: all 54 countries in
+   Africa, plus Iran (Matt, 28 Nov 2026). The same list as the backend's
+   signup-countries.js, which also refuses them; test-signup-countries.js checks
+   the two match. */
+const SIGNUP_CLOSED_CC = [
+  '20','211','212','213','216','218','220','221','222','223','224','225','226','227','228','229',
+  '230','231','232','233','234','235','236','237','238','239','240','241','242','243','244','245',
+  '248','249','250','251','252','253','254','255','256','257','258','260','261','263','264','265',
+  '266','267','268','269','27','291','98'
+];
 
 function phoneNational(digits, cc){
   let n = String(digits || '').replace(/\D/g, '').replace(/^00/, '').replace(/^0/, '');
