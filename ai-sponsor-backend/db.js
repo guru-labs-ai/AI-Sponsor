@@ -2104,6 +2104,56 @@ async function getBreakdowns() {
   };
 }
 
+/* ─── Sign-ups by where they came from, week by week ─────────────────────────
+   Matt, 28 Nov 2026: traffic data on the North Star, checked weekly, "to start
+   looking more closely at early signals". GA4 counts visits; this counts the
+   people who actually signed up, from our own records, using the same
+   acquired_from label and first page the rest of the page uses. One row per
+   person (PERSON_KEY), team and test accounts left out (NOT_EXCLUDED), dated
+   by their first row. Only counts leave this function, never who.
+   Weeks are rolling 7-day blocks ending yesterday (UTC), the same blocks the
+   GA4 numbers use, so a week's visits and sign-ups sit side by side. */
+async function getSignupSources({ now = new Date(), weeks = 8 } = {}) {
+  if (!pool) return null;
+  const { rows } = await pool.query(`
+    SELECT signed_up, source, page FROM (
+      SELECT ${PERSON_KEY} AS person, MIN(created_at) AS signed_up,
+             MAX(NULLIF(acquired_from, '')) AS source, MAX(NULLIF(first_page, '')) AS page
+      FROM users WHERE true${NOT_EXCLUDED} GROUP BY 1
+    ) p
+    WHERE signed_up >= now() - make_interval(days => $1)`, [7 * weeks + 2]);
+  const end = new Date(now);
+  end.setUTCHours(0, 0, 0, 0); // midnight today = the end of yesterday
+  const day = 24 * 60 * 60 * 1000;
+  const blocks = [];
+  for (let w = weeks - 1; w >= 0; w--) {
+    const to = new Date(end.getTime() - 7 * w * day);
+    const from = new Date(to.getTime() - 7 * day);
+    blocks.push({ from: from.toISOString().slice(0, 10), to: new Date(to.getTime() - day).toISOString().slice(0, 10),
+                  start: from.getTime(), stop: to.getTime(), n: 0, bySource: {}, byPage: {} });
+  }
+  for (const r of rows) {
+    const t = new Date(r.signed_up).getTime();
+    const b = blocks.find((x) => t >= x.start && t < x.stop);
+    if (!b) continue;
+    b.n += 1;
+    const src = r.source || 'Unknown';
+    b.bySource[src] = (b.bySource[src] || 0) + 1;
+    if (r.page) b.byPage[r.page] = (b.byPage[r.page] || 0) + 1;
+  }
+  const clean = blocks.map(({ start, stop, ...rest }) => rest);
+  const latest = clean[clean.length - 1];
+  return {
+    from: latest.from,
+    to: latest.to,
+    signups: latest.n,
+    previous: clean.length > 1 ? clean[clean.length - 2].n : null,
+    bySource: latest.bySource,
+    byFirstPage: latest.byPage,
+    history: clean.map((b) => ({ from: b.from, to: b.to, signups: b.n })),
+  };
+}
+
 /* ─── How much each group uses the sponsor ─────────────────────────────────
    Matt, 21 Nov: how are the people from the AA WhatsApp group using it? And
    Mariam: the same for the beta testers and for anyone who pays. The page had
@@ -2638,7 +2688,7 @@ module.exports = {
   listConversations, getFullThread, getWeekOverWeek, getCollected, phonesByPerson,
   getLastMessageAt, recentVoiceReplies, meetingReports, meetingChecks, addMeetingCheck, getWeeklyReviewStats,
   getSteps, saveSteps, stepMetrics,
-  enabled, init, upsertUser, recordActivity, getMetrics, getBreakdowns, getUsageByGroup,
+  enabled, init, upsertUser, recordActivity, getMetrics, getBreakdowns, getSignupSources, getUsageByGroup,
   recordSpend, isTeamUser, getSpend, SPEND_SOURCES,
   // Exported so the Slack alerts label a signup's source with the SAME rule the
   // dashboard groups on. Two implementations would eventually disagree.

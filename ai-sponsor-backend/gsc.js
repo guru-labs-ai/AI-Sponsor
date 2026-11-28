@@ -108,6 +108,24 @@ function windowEnding(end, days) {
   return { from: ymd(from), to: ymd(to) };
 }
 
+const HISTORY_WEEKS = 8;
+/* Day rows -> rolling 7-day blocks ending on the same settled day as the week
+   above, oldest first, so the newest block equals the headline number. */
+function weekHistory(rows, end) {
+  const blocks = [];
+  for (let w = HISTORY_WEEKS - 1; w >= 0; w--) {
+    const blockEnd = new Date(end);
+    blockEnd.setUTCDate(blockEnd.getUTCDate() - 7 * w);
+    blocks.push({ ...windowEnding(blockEnd, 7), clicks: 0, impressions: 0 });
+  }
+  for (const r of rows || []) {
+    const day = r.keys && r.keys[0];
+    const b = blocks.find((x) => day >= x.from && day <= x.to);
+    if (b) { b.clicks += Math.round(r.clicks || 0); b.impressions += Math.round(r.impressions || 0); }
+  }
+  return blocks;
+}
+
 function pathOf(url) {
   try { return new URL(url).pathname; } catch (e) { return String(url || ''); }
 }
@@ -133,11 +151,16 @@ async function weekly({ now = new Date() } = {}) {
 
   const token = await accessToken(key);
   const range = (w) => ({ startDate: w.from, endDate: w.to });
-  const [total, before, searches, pages] = await Promise.all([
+  /* Eight weeks of clicks, day by day, for the week-by-week view on the
+     traffic page (Matt, 28 Nov: "check that weekly ... early signals"). */
+  const histStart = new Date(end);
+  histStart.setUTCDate(histStart.getUTCDate() - (7 * HISTORY_WEEKS - 1));
+  const [total, before, searches, pages, days] = await Promise.all([
     query(token, range(week)),
     query(token, range(prev)),
     query(token, { ...range(week), dimensions: ['query'], rowLimit: 25 }),
     query(token, { ...range(week), dimensions: ['page'], rowLimit: 25 }),
+    query(token, { startDate: ymd(histStart), endDate: week.to, dimensions: ['date'], rowLimit: 100 }),
   ]);
 
   const sum = (rows) => ({
@@ -159,9 +182,10 @@ async function weekly({ now = new Date() } = {}) {
     topPages: pages
       .map((r) => ({ page: pageLabel(pathOf(r.keys[0])) || r.keys[0], clicks: Math.round(r.clicks), impressions: Math.round(r.impressions) }))
       .sort(byClicks).slice(0, 5),
+    history: weekHistory(days, end),
   };
   weekCache = { at: Date.now(), key: cacheKey, data };
   return data;
 }
 
-module.exports = { weekly, enabled, _internals: { windowEnding, credentials, SETTLE_DAYS } };
+module.exports = { weekly, enabled, _internals: { windowEnding, weekHistory, credentials, SETTLE_DAYS } };

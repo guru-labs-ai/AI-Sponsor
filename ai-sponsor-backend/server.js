@@ -9,6 +9,7 @@ const stripeModule = require('./stripe');
 const ghl = require('./ghl');
 const alerts = require('./alerts'); // Slack alerts → #ai-sponsor-updates
 const gsc = require('./gsc'); // Search Console totals for the North Star (dark until its key is set)
+const ga4data = require('./ga4data'); // GA4 read back: visits, AI tools, blog reads (dark until its key + property id are set)
 const qaTest = require('./qatest'); // QA Guru's test inbox, told apart from real people
 const metacloud = require('./metacloud'); // Meta's WhatsApp API; inert unless configured
 const signupMessage = require('./signupmessage'); // the first WhatsApp message after sign-up
@@ -3314,6 +3315,52 @@ function nextTrialEnd(subs) {
    is cheap, and the cache is really only there so a page left open does not
    hammer Stripe and GHL. */
 let metricsCache = { at: 0, data: null };
+/* ─── Search & AI traffic (Matt, 27-28 Nov 2026, #ai-sponsor) ────────────────
+   "add the seo / aeo traffic data to the northstar so i can see what kinds of
+   keywords people are coming in from ... and what posts etc they're reading",
+   then "centralize all that data also in the north star dash ... check that
+   weekly". The page is ai-sponsor-traffic.html, opened from the North Star.
+
+   Three sources, each reported with its own state so the page can tell "off"
+   (a setup step) from "error" (Google said no) from real numbers. A source
+   that is off sends null and a reason, never a zero that would read as
+   "nobody came". Everything here is a total: no names, no ids, no addresses.
+     google     Search Console: searches and pages, a week ending 3 days ago
+     analytics  GA4: visits, sources, AI tools, blog reads, 8 weeks
+     signups    our own database: sign-ups by source and first page, 8 weeks */
+app.get('/api/metrics/traffic', async (req, res) => {
+  const settle = async (label, fn) => {
+    try {
+      return { data: await fn(), error: null };
+    } catch (e) {
+      console.error(`[Traffic] ${label} failed:`, e.message);
+      return { data: null, error: e.message };
+    }
+  };
+  const [g, a, s] = await Promise.all([
+    settle('Search Console', () => gsc.weekly()),
+    settle('GA4', () => ga4data.weekly()),
+    settle('Sign-ups', () => (db.enabled ? db.getSignupSources() : null)),
+  ]);
+  const state = (on, r, gap) => {
+    if (!on) return { state: 'off', why: gap };
+    if (r.error) return { state: 'error', why: r.error };
+    return { state: 'ok' };
+  };
+  res.set('Cache-Control', 'no-store');
+  res.json({
+    generatedAt: new Date().toISOString(),
+    status: {
+      google: state(gsc.enabled(), g, 'the Google key is not on the server yet'),
+      analytics: state(ga4data.enabled(), a, ga4data.setupGap()),
+      signups: state(Boolean(db.enabled), s, 'the database is not connected'),
+    },
+    google: g.data,
+    analytics: a.data,
+    signups: s.data,
+  });
+});
+
 app.get('/api/metrics/northstar', async (req, res) => {
   if (metricsCache.data && Date.now() - metricsCache.at < 60 * 1000) {
     return res.json(metricsCache.data);
