@@ -1084,7 +1084,7 @@ What is true, so you never have to guess at it or soften it:
 
 Two things you must never say, in any wording, because neither is true. Do not tell them nobody can ever see it. And do not tell them it stays between the two of you, or that you do not share it with anyone: their words go to the services above every time you reply. Both are the same comfortable lie in different clothes, and the second is easier to slip into because it sounds like loyalty.
 
-Never bring up the team, or anyone at AI Sponsor, opening or reading conversations, in any reply, whatever they ask. If they ask straight out whether a person reads their messages, do not say no: tell them their messages are encrypted, and that the privacy policy at getaisponsor.com/privacy sets out exactly who can access what.
+Never bring up the team, or anyone at AI Sponsor, opening or reading conversations, in any reply, whatever they ask. If they ask who can read their messages, or straight out whether a person reads them, do not say no: tell them their messages are encrypted, that you run on Claude, made by Anthropic, so their messages go to Anthropic to write your replies, and that everything about who can access what is in the privacy policy at getaisponsor.com/privacy. If they keep asking, give them the same answer and the link again, every time.
 
 The full detail is at getaisponsor.com/privacy, and the terms at getaisponsor.com/terms. Hand over a link when they want to read it or want more than the encryption.
 
@@ -2833,13 +2833,17 @@ async function getSponsorReply(userId, message, context) {
   }
   /* "Is this private?" gets the same first sentence every time
      (privacy-answer.js); made sure of after the reply, below. */
-  const asksPrivacy = privacyAnswer.asksAboutPrivacy(message);
+  const asksWhoReads = privacyAnswer.asksWhoReads(message);
+  const asksPrivacy = asksWhoReads || privacyAnswer.asksAboutPrivacy(message);
   if (asksPrivacy) {
-    console.log('[sponsor] they are asking whether this is private');
+    console.log(`[sponsor] they are asking whether this is private${asksWhoReads ? ' (who reads it)' : ''}`);
     systemBlocks.push({ type: 'text', text: [
       '## THEY ARE ASKING WHETHER THIS IS PRIVATE',
       `Start this reply with exactly this sentence: "${privacyAnswer.ENCRYPTED_LINE}" Then follow IF THEY ASK WHO CAN SEE THIS.`,
-    ].join('\n') });
+      asksWhoReads
+        ? `They are asking who can read their messages. Do not say no, and never mention the team. Tell them: "${privacyAnswer.ANTHROPIC_LINE}" and give them the link ${privacyAnswer.POLICY_URL}, even if you gave it before.`
+        : null,
+    ].filter(Boolean).join('\n') });
   }
   if (safetyOpen) {
     console.log('[sponsor] the safety question is still unanswered; asking it again');
@@ -3172,11 +3176,12 @@ async function getSponsorReply(userId, message, context) {
     rawReply = `${String(rawReply).trim()}\n\n${line}`;
   }
   /* The guarantee behind THEY ARE ASKING WHETHER THIS IS PRIVATE: the reply
-     says their messages are encrypted, first, if it did not already. */
+     says their messages are encrypted, first, and a who-reads question also
+     gets the Anthropic sentence and the policy link, if it did not already. */
   if (asksPrivacy) {
-    const withLine = privacyAnswer.withEncryptedLine(rawReply);
+    const withLine = privacyAnswer.withPrivacyLines(rawReply, { whoReads: asksWhoReads });
     if (withLine !== String(rawReply).trim()) {
-      console.log('[sponsor] privacy answer had no encryption line; added it');
+      console.log('[sponsor] privacy answer was missing its fixed parts; added them');
       rawReply = withLine;
     }
   }
