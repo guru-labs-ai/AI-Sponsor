@@ -2110,14 +2110,14 @@ async function getBreakdowns() {
    people who actually signed up, from our own records, using the same
    acquired_from label and first page the rest of the page uses. One row per
    person (PERSON_KEY), team and test accounts left out (NOT_EXCLUDED), dated
-   by their first row. Only counts leave this function, never who.
+   by their earliest signup_date. Only counts leave this function, never who.
    Weeks are rolling 7-day blocks ending yesterday (UTC), the same blocks the
    GA4 numbers use, so a week's visits and sign-ups sit side by side. */
 async function getSignupSources({ now = new Date(), weeks = 8 } = {}) {
   if (!pool) return null;
   const { rows } = await pool.query(`
     SELECT signed_up, source, page FROM (
-      SELECT ${PERSON_KEY} AS person, MIN(created_at) AS signed_up,
+      SELECT ${PERSON_KEY} AS person, MIN(signup_date) AS signed_up,
              MAX(NULLIF(acquired_from, '')) AS source, MAX(NULLIF(first_page, '')) AS page
       FROM users WHERE true${NOT_EXCLUDED} GROUP BY 1
     ) p
