@@ -2,7 +2,7 @@
    page's own text and HTML, so edit the translations, never the keys. See i18n.js. */
 window.AIS_I18N = window.AIS_I18N || {};
 window.AIS_I18N.fr = Object.assign(window.AIS_I18N.fr || {}, {
- "AI Sponsor · Last updated September 23, 2026": "AI Sponsor · Dernière mise à jour : 23 septembre 2026 · Cette traduction est fournie à titre indicatif : en cas de différence, la version anglaise prévaut.",
+ "AI Sponsor · Last updated November 28, 2026": "AI Sponsor · Dernière mise à jour : 28 novembre 2026 · Cette traduction est fournie à titre indicatif : en cas de différence, la version anglaise prévaut.",
  "1. Who we are": "1. Qui nous sommes",
  "AI Sponsor is operated by Conscious LLC, a company incorporated in Wyoming, United States.": "AI Sponsor est exploité par Conscious LLC, une société immatriculée dans le Wyoming, aux États-Unis.",
  "2. What AI Sponsor is, and what it is not": "2. Ce qu'est AI Sponsor, et ce qu'il n'est pas",
@@ -61,7 +61,6 @@ window.AIS_I18N.fr = Object.assign(window.AIS_I18N.fr || {}, {
  "10. Security": "10. Sécurité",
  "Encryption in transit for all communication with our servers": "Chiffrement en transit de toutes les communications avec nos serveurs",
  "Encryption at rest for message content and conversation summaries, so the database on its own cannot be read": "Chiffrement au repos du contenu des messages et des résumés de conversation, de sorte que la base de données seule est illisible",
- "Access controls limiting who on our team can reach conversation data, and a record kept of each time it is accessed": "Des contrôles d'accès qui limitent qui, dans notre équipe, peut accéder aux données de conversation, et un registre de chaque accès",
  "Secure hosting infrastructure": "Une infrastructure d'hébergement sécurisée",
  "No system is completely secure. If we become aware of a breach affecting your information, we will notify you and any relevant regulator as the law requires.": "Aucun système n'est totalement sûr. Si nous avons connaissance d'une violation touchant vos informations, nous vous en informerons, ainsi que toute autorité compétente, comme la loi l'exige.",
  "11. Children": "11. Mineurs",

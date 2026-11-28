@@ -11,8 +11,8 @@
    Asked who can read their messages, they are told the sponsor runs on Claude,
    made by Anthropic, so their messages go to Anthropic to write each reply
    (privacy policy section 6), and they get the privacy policy link, every time
-   they ask. The team is never mentioned (Mariam, 28 Nov); the policy itself
-   covers team access.
+   they ask. The team is never mentioned, here or in the privacy policy
+   (Mariam, with Matt's OK, 28 Nov).
 
    The prompt asks for all of it; withPrivacyLines() makes sure of the fixed
    parts, the same way the crisis line is made sure of. English only: the
@@ -21,7 +21,7 @@
 const ENCRYPTED_LINE = 'Your messages are encrypted.';
 const ANTHROPIC_LINE = 'I run on Claude, made by Anthropic, so your messages go to Anthropic to write my replies.';
 const POLICY_URL = 'getaisponsor.com/privacy';
-const POLICY_LINE = `Everything about who can access what is in our privacy policy: ${POLICY_URL}`;
+const POLICY_LINE = `You can read our full privacy policy here: ${POLICY_URL}`;
 
 /* "Who can see / read my messages?", "does a real person read this?" */
 const WHO_READS = String.raw`\b(?:who|anyone|anybody|someone|somebody|people|humans?|a (?:real )?person|staff|the team|your team|employees)\b[^.?!\n]{0,30}\b(?:see|sees|read|reads|look at|looks at|access|listen to|monitor|monitors)\b[^.?!\n]{0,20}\b(?:this|these|my (?:messages|chats?|conversations?|texts|voice notes|words)|our (?:chats?|conversations?)|what i (?:say|write|tell you|send|share)|(?:the )?(?:messages|chats|conversations))\b`;

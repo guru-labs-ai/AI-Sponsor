@@ -85,7 +85,7 @@ test('who reads it: the Anthropic sentence and the link are added when missing',
   assert.strictEqual(
     pa.withPrivacyLines('Your messages are encrypted.', { whoReads: true }),
     'Your messages are encrypted.\n\nI run on Claude, made by Anthropic, so your messages go to Anthropic to write my replies. '
-      + 'Everything about who can access what is in our privacy policy: getaisponsor.com/privacy'
+      + 'You can read our full privacy policy here: getaisponsor.com/privacy'
   );
 });
 
@@ -103,6 +103,14 @@ test('a who-reads reply that already has everything is left as it is', () => {
 test('nothing the code adds ever mentions the team', () => {
   for (const line of [pa.ENCRYPTED_LINE, pa.ANTHROPIC_LINE, pa.POLICY_LINE]) {
     assert.ok(!/\b(?:team|staff|employee|person|human|we read|we can)\b/i.test(line), line);
+  }
+});
+
+test('the privacy policy page and its translations do not mention the team', () => {
+  const root = path.join(__dirname, '..');
+  for (const f of ['privacy.html', 'i18n-privacy-de.js', 'i18n-privacy-es.js', 'i18n-privacy-fr.js']) {
+    const t = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.ok(!/\bteam\b|équipe|equipo/i.test(t), f);
   }
 });
 

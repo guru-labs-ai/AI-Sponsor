@@ -2,7 +2,7 @@
    page's own text and HTML, so edit the translations, never the keys. See i18n.js. */
 window.AIS_I18N = window.AIS_I18N || {};
 window.AIS_I18N.de = Object.assign(window.AIS_I18N.de || {}, {
- "AI Sponsor · Last updated September 23, 2026": "AI Sponsor · Zuletzt aktualisiert am 23. September 2026 · Diese Übersetzung dient der Orientierung: Bei Abweichungen gilt die englische Fassung.",
+ "AI Sponsor · Last updated November 28, 2026": "AI Sponsor · Zuletzt aktualisiert am 28. November 2026 · Diese Übersetzung dient der Orientierung: Bei Abweichungen gilt die englische Fassung.",
  "1. Who we are": "1. Wer wir sind",
  "AI Sponsor is operated by Conscious LLC, a company incorporated in Wyoming, United States.": "AI Sponsor wird von Conscious LLC betrieben, einem in Wyoming, USA, eingetragenen Unternehmen.",
  "2. What AI Sponsor is, and what it is not": "2. Was AI Sponsor ist und was nicht",
@@ -61,7 +61,6 @@ window.AIS_I18N.de = Object.assign(window.AIS_I18N.de || {}, {
  "10. Security": "10. Sicherheit",
  "Encryption in transit for all communication with our servers": "Verschlüsselung bei der Übertragung für die gesamte Kommunikation mit unseren Servern",
  "Encryption at rest for message content and conversation summaries, so the database on its own cannot be read": "Verschlüsselung im Ruhezustand für Nachrichteninhalte und Gesprächszusammenfassungen, sodass die Datenbank für sich allein nicht lesbar ist",
- "Access controls limiting who on our team can reach conversation data, and a record kept of each time it is accessed": "Zugriffskontrollen, die begrenzen, wer in unserem Team Gesprächsdaten einsehen kann, und eine Aufzeichnung jedes Zugriffs",
  "Secure hosting infrastructure": "Sichere Hosting-Infrastruktur",
  "No system is completely secure. If we become aware of a breach affecting your information, we will notify you and any relevant regulator as the law requires.": "Kein System ist vollkommen sicher. Wenn wir von einer Verletzung erfahren, die deine Informationen betrifft, benachrichtigen wir dich und die zuständigen Behörden, wie es das Gesetz verlangt.",
  "11. Children": "11. Kinder und Jugendliche",

@@ -2,7 +2,7 @@
    page's own text and HTML, so edit the translations, never the keys. See i18n.js. */
 window.AIS_I18N = window.AIS_I18N || {};
 window.AIS_I18N.es = Object.assign(window.AIS_I18N.es || {}, {
- "AI Sponsor · Last updated September 23, 2026": "AI Sponsor · Última actualización: 23 de septiembre de 2026 · Esta traducción es orientativa: si difiere de la versión en inglés, prevalece la versión en inglés.",
+ "AI Sponsor · Last updated November 28, 2026": "AI Sponsor · Última actualización: 28 de noviembre de 2026 · Esta traducción es orientativa: si difiere de la versión en inglés, prevalece la versión en inglés.",
  "1. Who we are": "1. Quiénes somos",
  "AI Sponsor is operated by Conscious LLC, a company incorporated in Wyoming, United States.": "AI Sponsor es operado por Conscious LLC, una empresa constituida en Wyoming, Estados Unidos.",
  "2. What AI Sponsor is, and what it is not": "2. Qué es AI Sponsor y qué no es",
@@ -61,7 +61,6 @@ window.AIS_I18N.es = Object.assign(window.AIS_I18N.es || {}, {
  "10. Security": "10. Seguridad",
  "Encryption in transit for all communication with our servers": "Cifrado en tránsito en todas las comunicaciones con nuestros servidores",
  "Encryption at rest for message content and conversation summaries, so the database on its own cannot be read": "Cifrado en reposo del contenido de los mensajes y de los resúmenes de conversación, de modo que la base de datos por sí sola no se puede leer",
- "Access controls limiting who on our team can reach conversation data, and a record kept of each time it is accessed": "Controles de acceso que limitan quién de nuestro equipo puede acceder a los datos de conversación, y un registro de cada vez que se accede a ellos",
  "Secure hosting infrastructure": "Infraestructura de alojamiento segura",
  "No system is completely secure. If we become aware of a breach affecting your information, we will notify you and any relevant regulator as the law requires.": "Ningún sistema es completamente seguro. Si tenemos conocimiento de una brecha que afecte a tu información, te lo notificaremos a ti y a cualquier autoridad competente, según exija la ley.",
  "11. Children": "11. Menores",
