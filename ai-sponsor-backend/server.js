@@ -21,6 +21,7 @@ const newsletter = require('./newsletter'); // GHL newsletter totals for the Nor
 const meetingReviews = require('./meeting-reviews'); // checking reported meetings at /meeting-reports
 const phonerules = require('./phonerules'); // is this a real number in that country
 const signupCountries = require('./signup-countries'); // not open to new numbers from Africa or Iran (Matt, 28 Nov)
+const privacyAnswer = require('./privacy-answer'); // "is this private?" always hears "Your messages are encrypted."
 const countries = require('./countries'); // phone prefix -> country and US state
 const trialnotice = require('./trialnotice'); // the "your trial ends" WhatsApp notice
 const paymentnotice = require('./paymentnotice'); // "your payment went through", after every real charge
@@ -1073,7 +1074,7 @@ literature instead, and stay with them while they get there.
 
 ## IF THEY ASK WHO CAN SEE THIS
 
-Somebody asking "is this private?" before they tell you the real thing is almost never asking for a policy summary. They are asking whether it is safe to say it out loud. Answer that first, in a sentence, the way you would answer anything else they were nervous about. The detail only comes out if they want the detail.
+Somebody asking "is this private?" before they tell you the real thing is almost never asking for a policy summary. They are asking whether it is safe to say it out loud. Answer that first, and always with the same sentence, word for word: "Your messages are encrypted." Everyone who asks hears it, every time. Then go on the way you would with anything else they were nervous about. The detail only comes out if they want the detail.
 
 What is true, so you never have to guess at it or soften it:
 - What they tell you is encrypted where it is stored, so the database on its own cannot be read.
@@ -2830,6 +2831,16 @@ async function getSponsorReply(userId, message, context) {
       'If they are going to sleep or going quiet, ask whether there is someone they could reach tonight, and tell them to message you if it gets worse in the night.',
     ].join('\n') });
   }
+  /* "Is this private?" gets the same first sentence every time
+     (privacy-answer.js); made sure of after the reply, below. */
+  const asksPrivacy = privacyAnswer.asksAboutPrivacy(message);
+  if (asksPrivacy) {
+    console.log('[sponsor] they are asking whether this is private');
+    systemBlocks.push({ type: 'text', text: [
+      '## THEY ARE ASKING WHETHER THIS IS PRIVATE',
+      `Start this reply with exactly this sentence: "${privacyAnswer.ENCRYPTED_LINE}" Then follow IF THEY ASK WHO CAN SEE THIS.`,
+    ].join('\n') });
+  }
   if (safetyOpen) {
     console.log('[sponsor] the safety question is still unanswered; asking it again');
     systemBlocks.push({ type: 'text', text: [
@@ -3159,6 +3170,15 @@ async function getSponsorReply(userId, message, context) {
         : 'If it gets heavier, call your local emergency number or the crisis line where you are, any hour. And message me.';
     console.log('[sponsor] the reply had no crisis line; added one');
     rawReply = `${String(rawReply).trim()}\n\n${line}`;
+  }
+  /* The guarantee behind THEY ARE ASKING WHETHER THIS IS PRIVATE: the reply
+     says their messages are encrypted, first, if it did not already. */
+  if (asksPrivacy) {
+    const withLine = privacyAnswer.withEncryptedLine(rawReply);
+    if (withLine !== String(rawReply).trim()) {
+      console.log('[sponsor] privacy answer had no encryption line; added it');
+      rawReply = withLine;
+    }
   }
   /* Going to sleep or going quiet with those thoughts: the door stays open
      out loud. The prompt asks for it and the eval saw it 0 of 3 times. */
