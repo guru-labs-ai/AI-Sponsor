@@ -66,6 +66,8 @@ const SOURCE_NAMES = [
   [/(^|\.)youtube\.com$/, 'YouTube'],
   [/(^|\.)whatsapp\.com$/, 'WhatsApp'],
   [/(^|\.)github\.com$/, 'GitHub'],
+  // Coming back from the payment page is a return, not a new source of visitors.
+  [/(^|\.)stripe\.com$/, 'Back from Stripe checkout'],
 ];
 
 let tokenCache = { token: null, exp: 0 };

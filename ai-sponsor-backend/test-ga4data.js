@@ -67,6 +67,7 @@ function fresh(env) {
     assert.strictEqual(sourceLabel('l.facebook.com'), 'Facebook');
     assert.strictEqual(sourceLabel('t.co'), 'X/Twitter');
     assert.strictEqual(sourceLabel('newsletter.example'), 'newsletter.example');
+    assert.strictEqual(sourceLabel('checkout.stripe.com'), 'Back from Stripe checkout');
   });
   await check('week blocks: 8 rolling weeks, newest last, days land in the right block', () => {
     const end = new Date(Date.UTC(2026, 10, 27)); // 27 Nov
