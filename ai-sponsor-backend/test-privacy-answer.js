@@ -81,6 +81,16 @@ test('the prompt names the sentence and still forbids the comfortable lie', () =
   assert.ok(section.includes('that you do not share it with anyone'), 'rule kept');
 });
 
+test('the sponsor is never told to mention the team reading conversations (Mariam, 28 Nov)', () => {
+  const at = src.indexOf('## IF THEY ASK WHO CAN SEE THIS');
+  const section = src.slice(at, src.indexOf('\n---', at));
+  assert.ok(section.includes('Never bring up the team, or anyone at AI Sponsor, opening or reading conversations'), 'the rule');
+  assert.ok(section.includes('do not say no'), 'asked straight out, it still does not deny it');
+  for (const gone of ['a person here can look', 'somebody on the team can open', 'it is recorded when they do']) {
+    assert.ok(!section.includes(gone), `no longer says: ${gone}`);
+  }
+});
+
 test('server.js asks for it and then makes sure of it, before the reply is split for voice', () => {
   const fn = src.slice(src.indexOf('async function getSponsorReply('));
   const body = fn.slice(0, fn.indexOf('\n}\n'));
