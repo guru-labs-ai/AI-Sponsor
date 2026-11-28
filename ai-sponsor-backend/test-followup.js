@@ -314,6 +314,61 @@ const localH = (zone, d) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 
     assert.strictEqual(followupMessageOf({ content: [{ type: 'text', text: 'note to self\n<message>LATER</message>' }] }), 'LATER', 'tags, if it ever uses them: only the inside');
   });
 
+  /* 27 Nov independent review, findings 1, 3, 4, 5. */
+  await check('review: the hour is checked again when the sweep actually runs (never at night)', async () => {
+    const L = followup.laterInTheirDay;
+    const last = new Date(Date.UTC(2026, 10, 16, 17, 50)); // London 17:50
+    assert.strictEqual(L(last, 'Europe/London', new Date(Date.UTC(2026, 10, 16, 20, 55))), null, '20:55 is still their day');
+    assert.strictEqual(L(last, 'Europe/London', new Date(Date.UTC(2026, 10, 16, 21, 5))).toISOString(), '2026-11-17T09:00:00.000Z', 'a sweep at 21:05 moves it to 9am, still inside the window');
+    const lastLate = new Date(Date.UTC(2026, 10, 16, 8, 0)); // window closes 07:00 next day
+    assert.strictEqual(L(lastLate, 'Europe/London', new Date(Date.UTC(2026, 10, 17, 1, 30))), 'none', 'night, and the window closes before morning');
+    assert.strictEqual(L(last, null, new Date(Date.UTC(2026, 10, 17, 1, 30))), null, 'no zone known: unchanged behaviour');
+
+    const saved = { ...db };
+    const finished = [], moved = [], sent = [];
+    const nightRow = { user_id: 'wa-+447700900000', last_user_at: last, stage: 'look', zone: 'Europe/London' };
+    const lateRow = { user_id: 'wa-+447700900001', last_user_at: lastLate, stage: 'look', zone: 'Europe/London' };
+    Object.assign(db, {
+      enabled: true,
+      claimDueFollowups: async () => [nightRow, lateRow],
+      followupGuards: async (u) => ({ last_user_at: u.endsWith('0') ? last : lastLate, last_followup_at: null, last_outbound_at: null, deletion_pending: false }),
+      finishFollowup: async (u, s, n) => { finished.push([u, s, n]); },
+      rescheduleFollowup: async (u, due, stage) => { moved.push([u, new Date(due).toISOString(), stage]); },
+      recordOutbound: async () => {},
+    });
+    try {
+      const r = await followup.runSweep({
+        write: async () => ({ text: 'should never be written at night' }),
+        send: async (p, t) => { sent.push([p, t]); return { messageId: 'x' }; },
+        after: async () => {},
+      }, { now: new Date(Date.UTC(2026, 10, 17, 1, 30)) });
+      assert.strictEqual(sent.length, 0, 'nothing sent at 01:30 their time');
+      assert.deepStrictEqual(moved, [['wa-+447700900000', '2026-11-17T09:00:00.000Z', 'look']], 'moved to 9am, same stage');
+      assert.deepStrictEqual(finished, [['wa-+447700900001', 'skipped', 'night where they are, and the window closes before morning']]);
+      assert.deepStrictEqual([r.sent, r.later, r.skipped], [0, 1, 1]);
+    } finally { Object.assign(db, saved); }
+  });
+
+  await check('review: a message saved a moment after the plan is not "they wrote since"; a real later one is', () => {
+    const planAt = new Date(Date.UTC(2026, 10, 16, 22, 0, 0));
+    const r = { user_id: 'wa-+447700900000', last_user_at: planAt };
+    const g = (ms) => ({ last_user_at: new Date(planAt.getTime() + ms), last_followup_at: null, last_outbound_at: null, deletion_pending: false });
+    const at = new Date(Date.UTC(2026, 10, 17, 10, 0));
+    assert.strictEqual(followup.verdict(r, g(5 * 1000), at), 'write', 'saved 5 s after the plan: the same message');
+    assert.strictEqual(followup.verdict(r, g(3 * 60 * 1000), at), 'they-wrote-since', 'three minutes later: a new message');
+  });
+
+  await check('review: plans wait for the save, a newer plan always wins, and a sweep takes 10', () => {
+    assert.ok(/const savedExchange = persistExchange\(userId, updatedHistory, \[/.test(srv));
+    assert.ok(/Promise\.resolve\(savedExchange\)\.then\(\(\) => followup\.plan\(/.test(srv), 'planned after the message is saved');
+    const pe = srv.match(/function persistExchange\(userId, updatedHistory, newTurns\) \{[\s\S]*?\n\}/);
+    assert.ok(pe && /return saved;/.test(pe[0]), 'persistExchange hands back the save');
+    assert.ok(/WHERE sponsor_followups\.last_user_at <= EXCLUDED\.last_user_at/.test(dbsrc), 'an older plan never overwrites a newer one');
+    assert.ok(/ADD COLUMN IF NOT EXISTS zone TEXT/.test(dbsrc) && /RETURNING user_id, last_user_at, due_at, closes_at, stage, zone/.test(dbsrc));
+    assert.ok(/async function claimDueFollowups\(limit = 10\)/.test(dbsrc));
+    assert.strictEqual(followup.LOOK_AFTER_H, 3);
+  });
+
   console.log(`\n${failed ? 'FAILED' : 'All good'}: ${passed} passed, ${failed} failed\n`);
   process.exit(failed ? 1 : 0);
 })();

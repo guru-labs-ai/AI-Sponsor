@@ -221,6 +221,9 @@ async function init() {
     /* 'look' (about 3 hours after they go quiet) or 'next-day' (the sponsor
        decided the message belongs to the next day). followup.js. */
     ALTER TABLE sponsor_followups ADD COLUMN IF NOT EXISTS stage TEXT;
+    /* Their time zone when it was planned, so the sweep can check the hour
+       again when it actually runs (followup.js runSweep). */
+    ALTER TABLE sponsor_followups ADD COLUMN IF NOT EXISTS zone TEXT;
   `);
   /* What Claude costs, per day, split by who it was for (spend.js). One row per
      day + who + what for + model, added to as calls finish. Totals only: no
@@ -1276,15 +1279,19 @@ async function resolveSettingsToken(token) {
    first message should be about, and a person who is still talking needs no
    follow-up at all. dueAt null means there is no good moment inside their
    24-hour window, so nothing is planned. */
-async function planFollowup(userId, lastUserAt, dueAt, closesAt) {
+async function planFollowup(userId, lastUserAt, dueAt, closesAt, zone = null) {
   if (!enabled || !userId || !lastUserAt) return;
+  /* Only ever replaced by a NEWER message: two replies close together plan in
+     whatever order their writes land, and the older one must not win (27 Nov
+     review). */
   await pool.query(
-    `INSERT INTO sponsor_followups (user_id, last_user_at, due_at, closes_at, status, updated_at, sent_at, note, stage)
-     VALUES ($1, $2, $3, $4, $5, now(), NULL, NULL, 'look')
+    `INSERT INTO sponsor_followups (user_id, last_user_at, due_at, closes_at, status, updated_at, sent_at, note, stage, zone)
+     VALUES ($1, $2, $3, $4, $5, now(), NULL, NULL, 'look', $6)
      ON CONFLICT (user_id) DO UPDATE SET last_user_at = EXCLUDED.last_user_at, due_at = EXCLUDED.due_at,
        closes_at = EXCLUDED.closes_at, status = EXCLUDED.status, updated_at = now(), sent_at = NULL, note = NULL,
-       stage = 'look'`,
-    [userId, lastUserAt, dueAt || null, closesAt || null, dueAt ? 'pending' : 'none']
+       stage = 'look', zone = EXCLUDED.zone
+     WHERE sponsor_followups.last_user_at <= EXCLUDED.last_user_at`,
+    [userId, lastUserAt, dueAt || null, closesAt || null, dueAt ? 'pending' : 'none', zone || null]
   );
 }
 
@@ -1292,7 +1299,7 @@ async function planFollowup(userId, lastUserAt, dueAt, closesAt) {
    triggers) must never both write to the same person. A row left 'writing'
    by a crash is closed as failed after half an hour rather than retried,
    because the message may already have gone. */
-async function claimDueFollowups(limit = 3) {
+async function claimDueFollowups(limit = 10) {
   if (!enabled) return [];
   await pool.query(
     `UPDATE sponsor_followups SET status = 'failed', note = 'stuck while writing', updated_at = now()
@@ -1308,7 +1315,7 @@ async function claimDueFollowups(limit = 3) {
         SELECT user_id FROM sponsor_followups
          WHERE status = 'pending' AND due_at <= now() AND closes_at > now() + interval '20 minutes'
          ORDER BY due_at LIMIT $1 FOR UPDATE SKIP LOCKED)
-      RETURNING user_id, last_user_at, due_at, closes_at, stage`,
+      RETURNING user_id, last_user_at, due_at, closes_at, stage, zone`,
     [limit]
   );
   return r.rows;
@@ -1317,12 +1324,12 @@ async function claimDueFollowups(limit = 3) {
 /* The sponsor decided the message belongs to the next day: back in the queue
    for one more look then. Only a row this sweep is holding, so a message they
    sent in the meantime (which rewrote the row) is never overwritten. */
-async function rescheduleFollowup(userId, dueAt) {
+async function rescheduleFollowup(userId, dueAt, stage = 'next-day') {
   if (!enabled || !userId || !dueAt) return;
   await pool.query(
-    `UPDATE sponsor_followups SET status = 'pending', due_at = $2, stage = 'next-day', updated_at = now()
+    `UPDATE sponsor_followups SET status = 'pending', due_at = $2, stage = $3, updated_at = now()
       WHERE user_id = $1 AND status = 'writing'`,
-    [userId, dueAt]
+    [userId, dueAt, stage === 'look' ? 'look' : 'next-day']
   );
 }
 

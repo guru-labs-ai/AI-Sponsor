@@ -1968,10 +1968,13 @@ const followupDeps = {
 
 function persistExchange(userId, updatedHistory, newTurns) {
   conversations.set(userId, updatedHistory);
-  db.appendMessages(userId, newTurns)
+  /* Returned so the follow-up plan can wait for the save (27 Nov review): the
+     plan's clock must not run ahead of the message it is about. */
+  const saved = db.appendMessages(userId, newTurns)
     .catch((e) => console.error('[DB] appendMessages failed:', e.message));
   db.recordActivity(userId)
     .catch((e) => console.error('[DB] recordActivity failed:', e.message));
+  return saved;
 }
 
 /* Non-streaming sponsor reply — returns one complete text block.
@@ -3262,14 +3265,15 @@ async function getSponsorReply(userId, message, context) {
      along in order to steer the reply; it was simply never written down, so
      nothing could tell afterwards. The two directions are independent: somebody
      can send a voice note and get text back, or the reverse. */
-  persistExchange(userId, updatedHistory, [
+  const savedExchange = persistExchange(userId, updatedHistory, [
     { role: 'user', content: message, medium: context && context.viaVoice ? 'voice' : 'text' },
     { role: 'assistant', content: replyText, medium: context && context.replyIsSpoken ? 'voice' : 'text' },
   ]);
   maybeUpdateMemory(userId).catch(() => {}); // fire-and-forget; never blocks the reply
   /* Plan the sponsor's next message, if they go quiet (followup.js). Every
      message replaces the plan; a person still talking never gets one. */
-  followup.plan(userId, { zone: userZone, now: new Date(), channel: context && context.channel });
+  /* After their message is saved, so the plan is never earlier than it. */
+  Promise.resolve(savedExchange).then(() => followup.plan(userId, { zone: userZone, now: new Date(), channel: context && context.channel }));
 
   return replyText;
 }

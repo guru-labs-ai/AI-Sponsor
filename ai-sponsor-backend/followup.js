@@ -89,6 +89,8 @@ const DAY_START = 9;        // their local time
 const DAY_END = 21;
 const MIN_DAYS_BETWEEN = 3;
 const QUIET_AFTER_OTHER_H = 6;
+const SAVE_SLACK_MS = 60 * 1000;
+const PER_SWEEP = 10;      // 27 Nov review: 3 per 10 minutes could not keep up with 9am
 const STEP_MS = 15 * 60 * 1000;
 const H = 3600 * 1000;
 
@@ -127,6 +129,22 @@ function pickNextDay(lastUserAt, zone, now = new Date()) {
   return null;
 }
 
+/* When the sweep actually runs, it can be later than planned (the 10-minute
+   interval, a backlog, a restart). 27 Nov review: the 9am-9pm rule was only
+   applied when planning, so a look due at 20:55 could go out at 21:05, and a
+   delayed one in the middle of the night. Now the hour is checked again at
+   sending time. Returns null when it is fine to go now, otherwise the next
+   moment inside their day that is still inside the window, or 'none'. */
+function laterInTheirDay(lastUserAt, zone, now = new Date()) {
+  if (!zone || inTheirDay(zone, now.getTime())) return null;
+  const last = new Date(lastUserAt).getTime();
+  const end = last + LATEST_H * H;
+  for (let t = Math.ceil(now.getTime() / STEP_MS) * STEP_MS; t <= end; t += STEP_MS) {
+    if (inTheirDay(zone, t)) return new Date(t);
+  }
+  return 'none';
+}
+
 /* Somebody being answered right now. Mariam's test, 26 Nov: her first message
    was due the same second she sent a voice note, and went out two seconds before
    the reply to it. The check "have they written since?" reads saved messages,
@@ -163,7 +181,7 @@ function plan(userId, { zone = null, now = new Date(), channel = 'whatsapp' } = 
   if (!ON || !db.enabled || channel !== 'whatsapp' || !allowed(userId)) return Promise.resolve();
   const due = pickDueTime(now, zone);
   const closes = new Date(now.getTime() + 24 * H);
-  return db.planFollowup(userId, now, due, closes)
+  return db.planFollowup(userId, now, due, closes, zone || null)
     .catch((e) => console.warn('[followup] could not plan:', e.message));
 }
 
@@ -173,7 +191,12 @@ function verdict(row, guards, now = new Date(), { minDays = MIN_DAYS_BETWEEN } =
   if (!guards) return 'no-data';
   if (guards.deletion_pending) return 'deletion-pending';
   const lastUser = guards.last_user_at ? new Date(guards.last_user_at).getTime() : 0;
-  if (lastUser > new Date(row.last_user_at).getTime() + 1000) return 'they-wrote-since';
+  /* A minute of slack: the message is saved by the database's clock, the plan
+     by ours, a moment apart (27 Nov review: with one second, a slow save
+     made every check say they had written since, and nothing was sent).
+     A real new message is caught anyway: its own reply replaces the plan,
+     and beingAnswered() covers the seconds in between. */
+  if (lastUser > new Date(row.last_user_at).getTime() + SAVE_SLACK_MS) return 'they-wrote-since';
   if (now.getTime() - lastUser > LATEST_H * H + 30 * 60 * 1000) return 'window-closing';
   if (minDays > 0 && guards.last_followup_at && now.getTime() - new Date(guards.last_followup_at).getTime() < minDays * 24 * H) return 'too-soon-after-the-last-one';
   if (guards.last_outbound_at && now.getTime() - new Date(guards.last_outbound_at).getTime() < QUIET_AFTER_OTHER_H * H) return 'we-sent-something-else-recently';
@@ -185,7 +208,7 @@ function verdict(row, guards, now = new Date(), { minDays = MIN_DAYS_BETWEEN } =
        stage 'look' (3 hours on) may answer later; 'next-day' only text or skip
      send(phone, text)  -> the send result ({ messageId } on Meta)
      after(userId, text, result) -> saves it into their conversation */
-async function runSweep(deps, { limit = 3, now = new Date() } = {}) {
+async function runSweep(deps, { limit = PER_SWEEP, now = new Date() } = {}) {
   if (!ON) return { ok: false, reason: 'followups-off' };
   if (!db.enabled) return { ok: false, reason: 'no-db' };
   const rows = await db.claimDueFollowups(limit).catch((e) => { console.error('[followup] claim failed:', e.message); return []; });
@@ -201,6 +224,12 @@ async function runSweep(deps, { limit = 3, now = new Date() } = {}) {
       const v = verdict(row, await db.followupGuards(userId), now, spacing);
       if (v !== 'write') { out.skipped++; await db.finishFollowup(userId, 'skipped', v); continue; }
       const stage = row.stage === 'next-day' ? 'next-day' : 'look';
+      /* Never at night where they are, however late this sweep runs. Rows
+         planned before the zone was stored fall back to their phone number. */
+      const zone = row.zone || timezones.zoneForPhone(userId);
+      const moveTo = laterInTheirDay(row.last_user_at, zone, now);
+      if (moveTo === 'none') { out.skipped++; await db.finishFollowup(userId, 'skipped', 'night where they are, and the window closes before morning'); continue; }
+      if (moveTo) { out.later++; await db.rescheduleFollowup(userId, moveTo, stage); continue; }
       const w = await deps.write(userId, { stage });
       if (w && w.later) {
         /* The next day is the natural moment: one more look then. Only once. */
@@ -251,6 +280,6 @@ function startInterval(deps) {
 }
 
 module.exports = {
-  enabled: ON, everyone: EVERYONE, allowedBy, onTestListBy, startAnswering, doneAnswering, beingAnswered, plan, pickDueTime, pickNextDay, verdict, runSweep, maybeSweep, startInterval,
+  enabled: ON, everyone: EVERYONE, allowedBy, onTestListBy, laterInTheirDay, startAnswering, doneAnswering, beingAnswered, plan, pickDueTime, pickNextDay, verdict, runSweep, maybeSweep, startInterval,
   LOOK_AFTER_H, NEXT_DAY_H, LATEST_H, DAY_START, DAY_END, MIN_DAYS_BETWEEN, QUIET_AFTER_OTHER_H,
 };
