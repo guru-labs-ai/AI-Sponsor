@@ -1905,8 +1905,13 @@ async function writeFollowup(userId, { stage = 'look' } = {}) {
   const recent = history.slice(-6);
   const wasCrisis = recent.some((m) => m && typeof m.content === 'string'
     && ((m.role === 'assistant' && CRISIS_RESOURCE.test(m.content)) || (m.role === 'user' && RISK_STRONG.test(m.content))));
+  /* Their last message got only the "something went wrong" reply (kept by
+     keepUnansweredMessage): the reason to write now is to answer it. */
+  const unanswered = !!(whatsapp && lastTurn.content === whatsapp.FALLBACK_REPLY);
   followupBlocks.push({ type: 'text', text: FOLLOWUP_BLOCK + (stage === 'next-day' ? `\n${FOLLOWUP_NEXT_DAY}` : '') + (wasCrisis
     ? '\nTheir last conversation was a crisis. Write to them now, never LATER, SKIP or RESEARCH. Ask gently, in plain words, how they are today and whether they are safe, and give the crisis line for where they are again (in the US and Canada call or text 988; in the UK and Ireland Samaritans on 116 123; elsewhere their local emergency number).'
+    : '') + (unanswered
+    ? '\nTheir last message never got a real answer: something broke on our side, and all they got back was the "something went wrong" message after it. Write to them now, never LATER, and answer what they said, the way you would have then. Do not mention what went wrong and do not apologize for it. Answer only SKIP if what they said needed no answer at all.'
     : '') });
   const when = lastAt ? new Date(lastAt).toISOString() : 'a while ago';
   const messages = [...withTimeMarkers(history.slice(-RECENT_TURNS), userZone).map((m) => ({ role: m.role, content: m.content }))];
@@ -1957,6 +1962,32 @@ async function afterFollowup(userId, text) {
   await db.appendMessages(userId, [{ role: 'assistant', content: text, medium: 'text' }]);
   lastReplyAskedSomething.set(userId, ENDS_ON_QUESTION.test(String(text).trim()));
 }
+
+/* A message whose reply failed because the sponsor could not be reached (28 Nov:
+   the API credit ran out; a member's voice note got only the "something went
+   wrong" message, was never saved, and the sponsor's next message walked past
+   it: "Why didn't you answer my previous questions?"). Saved now with the
+   message they actually got back, both turns so the history still alternates,
+   and the sponsor's next look is planned from it (followup.js), so a reply and
+   a first message both know it is still waiting. whatsapp.js decides when. */
+async function keepUnansweredMessage(userId, message, { viaVoice = false, sentText } = {}) {
+  if (!userId || !message || !sentText) return;
+  const { profile } = await loadSession(userId);
+  const now = new Date();
+  const h = conversations.get(userId);
+  if (h) {
+    h.push(db.stampTime({ role: 'user', content: message }, now), db.stampTime({ role: 'assistant', content: sentText }, now));
+    conversations.set(userId, h);
+  }
+  await db.appendMessages(userId, [
+    { role: 'user', content: message, medium: viaVoice ? 'voice' : 'text' },
+    { role: 'assistant', content: sentText, medium: 'text' },
+  ]);
+  lastReplyAskedSomething.set(userId, false);
+  const zone = timezones.validZone(profile && profile.zone) || timezones.zoneForPhone(userId);
+  await followup.plan(userId, { zone, now: new Date(), channel: 'whatsapp' });
+}
+const whatsappHooks = { keepUnanswered: keepUnansweredMessage };
 
 const followupDeps = {
   write: writeFollowup,
@@ -5484,7 +5515,7 @@ if (whatsapp) {
     express.urlencoded({ extended: false }),
     async (req, res) => {
       try {
-        const { twiml, rejected } = await whatsapp.handleIncomingMessage(req, getSponsorReply, app);
+        const { twiml, rejected } = await whatsapp.handleIncomingMessage(req, getSponsorReply, app, whatsappHooks);
         if (rejected) return res.status(403).send('Forbidden');
         res.set('Content-Type', 'text/xml');
         res.status(200).send(twiml);
@@ -5616,7 +5647,7 @@ if (whatsapp && process.env.META_WA_INBOUND === '1') {
            check when it is present. The TwiML it returns is meaningless here
            and is discarded; Meta was already answered above. */
         whatsapp
-          .handleIncomingMessage({ metaMessage }, getSponsorReply, app)
+          .handleIncomingMessage({ metaMessage }, getSponsorReply, app, whatsappHooks)
           .catch((err) => console.error('[Meta] handler error:', err.message));
       }
     }

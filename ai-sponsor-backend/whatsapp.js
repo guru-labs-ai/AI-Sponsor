@@ -56,6 +56,22 @@ const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const FALLBACK_REPLY = "Sorry, something went wrong on my end and I couldn't answer. " +
   'Try again in a little while. If you need to talk right now, please reach out to someone you trust.';
 
+/* Did the reply fail because the sponsor could not be reached at all (the
+   account out of credit, Anthropic overloaded or down, a timeout)? Only then is
+   their message kept for later (hooks.keepUnanswered below). 28 Nov: the credit
+   ran out, a member's voice note got only FALLBACK_REPLY and was never saved,
+   and the sponsor's next message walked straight past it ("Why didn't you
+   answer my previous questions?"). Anything else is left out on purpose: a
+   message that itself breaks the reply, once in their history, would break
+   every reply after it. */
+function sponsorUnreachable(err) {
+  if (!err) return false;
+  const status = Number(err.status || err.statusCode || 0);
+  if (status === 429 || status >= 500) return true;
+  return /credit balance|overloaded|rate[_ ]?limit|timed out|timeout|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|socket hang up|fetch failed|connection error/i
+    .test(String((err && err.message) || err));
+}
+
 /* Twilio client for sending outbound messages (replies).
 
    CONSTRUCTED ONLY IF THERE ARE CREDENTIALS. twilio(undefined, undefined)
@@ -961,9 +977,12 @@ async function markAsRead(messageSid) {
    `getSponsorReply`  = the shared Claude function from server.js
    `expressApp`       = the Express app instance (needed to serve audio files)
    
+   `hooks.keepUnanswered(userId, text, { viaVoice, sentText })` = saves a
+                        message whose reply failed, with what they got instead
+
    Returns TwiML string that server.js must send back to Twilio immediately.
    Claude's reply is sent async via REST API after returning the TwiML. */
-async function handleIncomingMessage(req, getSponsorReply, expressApp) {
+async function handleIncomingMessage(req, getSponsorReply, expressApp, hooks = {}) {
   /* One message, already parsed and already signature-checked, handed over by
      the Meta webhook route in server.js. Everything from step 4 down is about
      the person and the conversation rather than the carrier, so the two paths
@@ -1022,6 +1041,11 @@ async function handleIncomingMessage(req, getSponsorReply, expressApp) {
      Not for a reaction, which is not a message and gets no reply. */
   const answeringId = waUserId(fromPhone);
   if (!isReaction) followup.startAnswering(answeringId);
+  /* What went to the sponsor, and whether its reply came back (and so was
+     saved by getSponsorReply). Read in the catch below. */
+  let heard = null;
+  let heardByVoice = false;
+  let answered = false;
   (async () => {
     try {
       let userMessageText;
@@ -1322,7 +1346,10 @@ async function handleIncomingMessage(req, getSponsorReply, expressApp) {
         sharesNews: !!(read && read.sharesNews),
         zone: livesIn || timezones.validZone(profile && profile.zone),
       };
+      heard = userMessageText;
+      heardByVoice = !!cameByVoice;
       const replyText = await getSponsorReply(userId, userMessageText, ctx);
+      answered = true;
       console.log(`[WhatsApp] Claude reply to ${maskPhone(fromPhone)}: ${String(replyText || '').length} chars`);
 
       /* Quote their message when the reply would otherwise land under an old
@@ -1439,10 +1466,26 @@ async function handleIncomingMessage(req, getSponsorReply, expressApp) {
          a moment, please try again in a few seconds" as not human: it promised
          seconds during an outage that lasted hours. No time promise, and a way
          to reach a person if it cannot wait. */
+      let fallbackSent = false;
       try {
         await sendTextReply(fromPhone, FALLBACK_REPLY);
+        fallbackSent = true;
       } catch (sendErr) {
         console.error('[WhatsApp] Failed to send fallback message:', sendErr.message);
+      }
+      /* Their message never reached a reply. Kept, with the apology they did
+         get, so the next reply and the sponsor's next look (followup.js) know
+         it is still waiting. Only when the apology really went out (both turns
+         are saved, so the history still alternates and stays true) and only
+         when the sponsor was unreachable (sponsorUnreachable). */
+      if (fallbackSent && heard && !answered && !isReaction && sponsorUnreachable(err) &&
+          typeof hooks.keepUnanswered === 'function') {
+        try {
+          await hooks.keepUnanswered(answeringId, heard, { viaVoice: heardByVoice, sentText: FALLBACK_REPLY });
+          console.log(`[WhatsApp] kept the unanswered message from ${maskPhone(fromPhone)}`);
+        } catch (keepErr) {
+          console.error('[WhatsApp] could not keep the unanswered message:', keepErr.message);
+        }
       }
     } finally {
       if (!isReaction) followup.doneAnswering(answeringId);
@@ -1475,6 +1518,7 @@ function clearCapturedNumber(userId) {
 
 module.exports = {
   FALLBACK_REPLY,
+  sponsorUnreachable,
   clearCapturedNumber,
   handleIncomingMessage,
   sendTextReply,
