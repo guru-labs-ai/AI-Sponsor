@@ -1787,7 +1787,7 @@ const FOLLOWUP_BLOCK = [
   '- They were struggling, low or scared, or said something about themselves that worried you, and then went quiet. Ask gently how they are doing now.',
   '- They asked about their program, a meeting or event, a book or other reading, and looking back, your answer was thin, vague or missed what they really asked. Come back with a fuller, more useful answer, as someone who kept thinking about their question would, and say in your own words that you were thinking more about it. Never say your earlier answer was wrong, thin or incomplete. Say only what you are sure of, and say it with confidence: leave out anything you are not sure of rather than telling them so. Never tell them you are not certain, want to be straight with them, or cannot say something with confidence. If you are not sure enough to give them something real, answer only SKIP.',
   '- Something was left hanging between you: you gave them options, offered to do something for them, or asked something simple they never answered. Send a short, light nudge about that one thing that makes it easy to answer (name the options again if there were any), and make clear there is no pressure.',
-  'Answer only the word LATER when the natural moment is the next day: they told you about something they were going to do or face (a call, a meeting, a hard conversation, a first step), and asking how it went belongs to tomorrow.',
+  'Answer only the word LATER when the natural moment is the next day: they told you about something they were going to do or face (a call, a meeting, a hard conversation, a first step), and thinking of them about it belongs to tomorrow.',
   /* 29 Nov: at 9am the sponsor asked a member how her meeting "went today";
      it was that evening, and she had to correct it. */
   'Before you ask how something went, check when it was happening against their time now (above) and when they told you about it. If it may not have happened yet (it is later today, or you do not know when it is), do not ask how it went or talk about it as done: wish them well for it, or ask how they are feeling going in.',
@@ -1885,10 +1885,22 @@ const VOICES_DOUBT = new RegExp([
 ].join('|'), 'i');
 
 /* The second look, the next day, after the sponsor chose LATER: no waiting again. */
-/* "First work out whether it has happened yet": 30 Nov, with only "it is now
-   the next day", 2 of 3 live runs still asked "how did it go?" at 9am about an
-   evening meeting and an interview with no time given (Amanda's case, 29 Nov). */
-const FOLLOWUP_NEXT_DAY = 'It is now the next day. First work out whether what they were going to do or face has happened yet: compare when it was, in their own words read on their clock, with their time now. If it has happened, ask how it went. If it has not happened yet, or you cannot tell when it is, never ask how it went and never talk about it as done: wish them well for it, or ask how they are feeling going in. Or answer only the word SKIP if it no longer fits. LATER and RESEARCH are not options now.';
+/* Words that fit whether or not it has happened yet (Mariam, 1 Dec: "just
+   switch to the safer approach"). 29 Nov at 9am the sponsor asked a member how
+   her evening meeting "went today". In testing, told to work out first whether
+   it had happened, with her clock in words and the time block corrected, it
+   still asked "how did it go?" in 8 of 8 runs where it had not. The next day,
+   it asked by reflex. So the next-day message no longer asks how it went at
+   all, and ASKS_HOW_IT_WENT below keeps it from being sent if it does. */
+const FOLLOWUP_NEXT_DAY = 'It is now the next day. Write about what they were going to do or face in words that are right whether or not it has happened yet, because you cannot tell. Never ask how it went and never talk about it as done or past ("how did it go", "how was it", "hope it went well", "last night"). Say you are thinking of them and it, and ask how they are doing with it. Or answer only the word SKIP if it no longer fits. LATER and RESEARCH are not options now.';
+
+/* The backstop for the next-day message: one that asks how it went is not sent. */
+const ASKS_HOW_IT_WENT = new RegExp([
+  String.raw`\bhow(?:['’]d|\s+did)\b[^.?!\n]{0,80}?\bgo\b`,
+  String.raw`\bhow\s+(?:was|were)\s+(?:it|they|that|the)\b`,
+  String.raw`\bhow\s+(?:it|that|things)\s+went\b`,
+  String.raw`\bwent\s+(?:well|ok|okay|alright|all right|fine|smoothly|good)\b`,
+].join('|'), 'i');
 
 async function writeFollowup(userId, { stage = 'look' } = {}) {
   const { profile, history } = await loadSession(userId);
@@ -1940,7 +1952,7 @@ async function writeFollowup(userId, { stage = 'look' } = {}) {
       return new Date(d).toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit', timeZone: userZone || 'UTC' });
     } catch { return new Date(d).toISOString(); }
   };
-  const nextDayNote = `[A note from the app, not from them: they have not written since ${lastAt ? onTheirClock(lastAt) : 'a while ago'} their time. It is the next day, and where they are it is now ${onTheirClock(new Date())}. Has what they were going to do happened yet? Write the one message you send them first now, or only SKIP.]`;
+  const nextDayNote = `[A note from the app, not from them: they have not written since ${lastAt ? onTheirClock(lastAt) : 'a while ago'} their time. It is the next day, and where they are it is now ${onTheirClock(new Date())}. Write the one message you send them first now, in words that fit whether or not it has happened yet, or only SKIP.]`;
   const messages = [...withTimeMarkers(history.slice(-RECENT_TURNS), userZone).map((m) => ({ role: m.role, content: m.content }))];
   messages.push({ role: 'user', content: stage === 'next-day'
     ? nextDayNote
@@ -1970,6 +1982,7 @@ async function writeFollowup(userId, { stage = 'look' } = {}) {
      about the exact titles to list a stack of them with confidence"). The
      instructions say to leave unsure parts out; this catches it if they do not. */
   if (VOICES_DOUBT.test(text)) { console.warn('[followup] it voiced doubt about its own answer; nothing sent'); return { skip: 'it voiced doubt about its answer' }; }
+  if (stage === 'next-day' && ASKS_HOW_IT_WENT.test(text)) { console.warn('[followup] next-day message asked how it went; nothing sent'); return { skip: 'asked how it went on the next day' }; }
   /* A fuller answer can run to about 200 words (Mariam, 26 Nov: "the first
      message also can be bigger with such questions"); past 250 it is not
      sent at all. */

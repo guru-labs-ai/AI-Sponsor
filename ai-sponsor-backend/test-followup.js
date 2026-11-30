@@ -255,8 +255,35 @@ const localH = (zone, d) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 
     assert.ok(/if \(\/\^\\W\*LATER\\b\/i\.test\(text\)\) return stage === 'look' \? \{ later: true, zone: userZone \}/.test(srv));
     assert.ok(/Write to them now, never LATER, SKIP or RESEARCH/.test(srv), 'a crisis never waits for tomorrow');
     assert.ok(/If it may not have happened yet \(it is later today, or you do not know when it is\), do not ask how it went/.test(srv), 'never "how did it go" before it happened (29 Nov)');
-    assert.ok(/It is now the next day\. First work out whether what they were going to do or face has happened yet/.test(srv), 'the next-day look checks first');
-    assert.ok(/where they are it is now \$\{onTheirClock\(new Date\(\)\)\}\. Has what they were going to do happened yet\?/.test(srv), 'their clock, in words, in the next-day note');
+    assert.ok(/It is now the next day\. Write about what they were going to do or face in words that are right whether or not it has happened yet/.test(srv), 'the next-day message fits either way (1 Dec)');
+    assert.ok(/where they are it is now \$\{onTheirClock\(new Date\(\)\)\}\. Write the one message you send them first now, in words that fit whether or not it has happened yet/.test(srv), 'their clock, in words, in the next-day note');
+    assert.ok(/if \(stage === 'next-day' && ASKS_HOW_IT_WENT\.test\(text\)\) \{[^}]*return \{ skip: 'asked how it went on the next day' \}; \}/.test(srv), 'the next-day backstop');
+    const hw = srv.match(/const ASKS_HOW_IT_WENT = new RegExp\(\[[\s\S]*?\]\.join\('\|'\), 'i'\);/);
+    assert.ok(hw, 'ASKS_HOW_IT_WENT found');
+    const ASKS_HOW_IT_WENT = new Function(`${hw[0]}; return ASKS_HOW_IT_WENT;`)();
+    for (const bad of [
+      // all from the live runs of 30 Nov / 1 Dec, and Amanda's on 29 Nov
+      'How did the PRG go today, Amanda? Thinking of you walking in with your numbers.',
+      'How did the PRG go last night? Thinking about you and that rent gap.',
+      "How'd it go yesterday? Been thinking about you walking in there.",
+      "Morning Theo. How'd the interview go?",
+      'How did it go?',
+      'How did the call with your brother go?',
+      'Hey Dana. Been thinking about you and that 9am call. How did it go with your brother?',
+      'How’d it all go?',
+      'How was the call?',
+      'Hope it went well with your brother.',
+      'Tell me how it went when you can.',
+    ]) assert.ok(ASKS_HOW_IT_WENT.test(bad), `not caught: ${bad}`);
+    for (const fine of [
+      'Morning Nadia. Thinking of you and the PRG today. How are you doing with it?',
+      'Thinking of you and that call with your brother. How are you doing with it all?',
+      'Been thinking about you and the interview. How are you feeling about it?',
+      "How's it sitting with you this morning?",
+      'How is the prep going?',
+      'Hope you got some good sleep. Go gently today.',
+      'How are you feeling going in?',
+    ]) assert.ok(!ASKS_HOW_IT_WENT.test(fine), `wrongly caught: ${fine}`);
     assert.ok(/SET status = \$2, note = \$3[\s\S]{0,160}WHERE user_id = \$1 AND status = 'writing'/.test(dbsrc), 'finish only the claimed row');
     assert.ok(/ADD COLUMN IF NOT EXISTS stage TEXT/.test(dbsrc));
   });
