@@ -5306,7 +5306,7 @@ async function syncStripeToGhl(result) {
       alerts.cancelled({
         name: user.name, email: user.email, phone: user.phone,
         keptAccess: isBeta ? 'Beta' : 'Unpaid', duringTrial: result.duringTrial,
-        customerId: result.customerId,
+        handledAt: result.handledAt, customerId: result.customerId,
       });
       return;
     }

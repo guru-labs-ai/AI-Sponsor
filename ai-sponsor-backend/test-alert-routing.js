@@ -188,6 +188,39 @@ test('cancel after the trial says so', async () => {
   assert.ok(sent[0].text.includes('after the free trial ended'));
 });
 
+test('a cancel handled earlier says so, names the day, and is Info', async () => {
+  // Lindsay's case: cancelled 11 Nov, access ran out 29 Nov.
+  await alerts.cancelled({ email: 'a@example.com', duringTrial: false, handledAt: 1794419640, keptAccess: 'Unpaid' });
+  const t = sent[0].text;
+  assert.ok(t.includes('Access ends today, cancellation already handled'), t);
+  assert.ok(t.includes('*Cancellation handled on:* 11 November 2026. Nothing to do now.'), t);
+  assert.ok(t.includes('*Today:* the time they paid for ran out, so their access has ended and is set to Unpaid.'), t);
+  assert.ok(!t.includes('Paid so far'), t);
+  assert.ok(t.includes('*Severity:* Info'), t);
+  assert.ok(!t.includes('Needs attention'), t);
+});
+
+test('a cancel handled earlier during the trial says the trial ran out', async () => {
+  await alerts.cancelled({ email: 'a@example.com', duringTrial: true, handledAt: 1794419640 });
+  assert.ok(sent[0].text.includes('*Today:* their free trial ran out, so their access has ended'), sent[0].text);
+});
+
+test('a founding member cancelled earlier keeps free access in the wording', async () => {
+  await alerts.cancelled({ email: 'a@example.com', handledAt: 1794419640, keptAccess: 'Beta' });
+  assert.ok(sent[0].text.includes('Founding member, so their free access continues.'), sent[0].text);
+  assert.ok(!sent[0].text.includes('access has ended'), sent[0].text);
+});
+
+test('Stripe: handledAt only when the cancel came well before the end', async () => {
+  const sub = (canceled_at, ended_at) => ({
+    type: 'customer.subscription.deleted',
+    data: { object: { customer: 'cus_1', metadata: { plan: 'monthly' }, trial_end: 2000, canceled_at, ended_at } },
+  });
+  assert.strictEqual((await stripeModule.handleWebhookEvent(sub(1794419640, 1795924140))).handledAt, 1794419640);
+  assert.strictEqual((await stripeModule.handleWebhookEvent(sub(1795924140, 1795924140))).handledAt, null);
+  assert.strictEqual((await stripeModule.handleWebhookEvent(sub(3000, undefined))).handledAt, null);
+});
+
 test('failed payment names the retry date when Stripe gives one', async () => {
   await alerts.paymentFailed({ email: 'a@example.com', attemptCount: 1, amount: 500, nextAttemptAt: 1794700800 });
   assert.ok(/retry automatically on \d+ \w+ 2026\./.test(sent[0].text), sent[0].text);

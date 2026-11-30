@@ -238,6 +238,11 @@ async function handleWebhookEvent(event) {
         // Ended before the trial did, so no charge was ever taken. Null when
         // Stripe did not say, so the alert stays quiet rather than guessing.
         duringTrial: sub.trial_end && endedAt ? endedAt < sub.trial_end : null,
+        // Cancelled well before it ended (set to stop at the end of the time
+        // already paid for), so this event is only the last day, not the
+        // cancel itself. An immediate cancel has canceled_at == ended_at.
+        handledAt: sub.canceled_at && sub.ended_at && sub.ended_at - sub.canceled_at >= 3600
+          ? sub.canceled_at : null,
       };
     }
 

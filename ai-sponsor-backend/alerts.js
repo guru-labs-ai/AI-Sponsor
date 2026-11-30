@@ -428,19 +428,51 @@ const paymentFailed = safeCustomer(({
 ]);
 
 /* duringTrial answers the first thing Matt asked about a cancel (31 Oct): had
-   they paid, or were they still on the free trial? Left out when unknown. */
-const cancelled = safeCustomer(({ name, email, phone, keptAccess, duringTrial, customerId }) => [
-  ':door: *AI Sponsor · Subscription cancelled*',
-  `*Who:* ${who({ name, email })}`,
-  phoneLine(phone),
-  duringTrial === true ? '*Paid so far:* nothing. They cancelled during the 30 day free trial.' : null,
-  duringTrial === false ? '*Paid so far:* they cancelled after the free trial ended.' : null,
-  keptAccess === 'Beta'
-    ? 'Founding member, so their free access continues.'
-    : 'Access set to Unpaid.',
-  triage('Needs attention'),
-  stripeLink('customers', customerId),
-]);
+   they paid, or were they still on the free trial? Left out when unknown.
+
+   handledAt is set when the cancel was done well before the subscription
+   ended: they keep what they already had until it runs out, and Stripe only
+   tells us on that last day. Lindsay (29 Nov) was cancelled on 11 Nov and her
+   alert arrived 18 days later looking like a fresh cancel, so Matt asked why.
+   Mariam, 30 Nov: say it was already handled and that today is the day their
+   access ends. Nothing to do, so Info. A cancel that ends at once keeps the
+   original wording. */
+const cancelled = safeCustomer(({ name, email, phone, keptAccess, duringTrial, handledAt, customerId }) => {
+  const handledOn = fmtDate(handledAt);
+  const paid = [
+    duringTrial === true ? '*Paid so far:* nothing. They cancelled during the 30 day free trial.' : null,
+    duringTrial === false ? '*Paid so far:* they cancelled after the free trial ended.' : null,
+  ];
+  if (handledOn) {
+    const ranOut = duringTrial === true ? 'their free trial ran out'
+      : duringTrial === false ? 'the time they paid for ran out'
+      : 'their subscription ran out';
+    return [
+      ':door: *AI Sponsor · Access ends today, cancellation already handled*',
+      `*Who:* ${who({ name, email })}`,
+      phoneLine(phone),
+      `*Cancellation handled on:* ${handledOn}. Nothing to do now.`,
+      // No "Paid so far" line here: "the time they paid for" or "their free
+      // trial" already says it, and that line is what read as a fresh cancel.
+      keptAccess === 'Beta'
+        ? `*Today:* ${ranOut}. Founding member, so their free access continues.`
+        : `*Today:* ${ranOut}, so their access has ended and is set to Unpaid.`,
+      triage('Info'),
+      stripeLink('customers', customerId),
+    ];
+  }
+  return [
+    ':door: *AI Sponsor · Subscription cancelled*',
+    `*Who:* ${who({ name, email })}`,
+    phoneLine(phone),
+    ...paid,
+    keptAccess === 'Beta'
+      ? 'Founding member, so their free access continues.'
+      : 'Access set to Unpaid.',
+    triage('Needs attention'),
+    stripeLink('customers', customerId),
+  ];
+});
 
 /* Somebody with a deletion counting down has written back. Every leaving
    message ends by inviting exactly this reply, and the reply lands on the
