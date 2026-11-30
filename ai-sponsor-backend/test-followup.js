@@ -255,6 +255,8 @@ const localH = (zone, d) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 
     assert.ok(/if \(\/\^\\W\*LATER\\b\/i\.test\(text\)\) return stage === 'look' \? \{ later: true, zone: userZone \}/.test(srv));
     assert.ok(/Write to them now, never LATER, SKIP or RESEARCH/.test(srv), 'a crisis never waits for tomorrow');
     assert.ok(/If it may not have happened yet \(it is later today, or you do not know when it is\), do not ask how it went/.test(srv), 'never "how did it go" before it happened (29 Nov)');
+    assert.ok(/It is now the next day\. First work out whether what they were going to do or face has happened yet/.test(srv), 'the next-day look checks first');
+    assert.ok(/where they are it is now \$\{onTheirClock\(new Date\(\)\)\}\. Has what they were going to do happened yet\?/.test(srv), 'their clock, in words, in the next-day note');
     assert.ok(/SET status = \$2, note = \$3[\s\S]{0,160}WHERE user_id = \$1 AND status = 'writing'/.test(dbsrc), 'finish only the claimed row');
     assert.ok(/ADD COLUMN IF NOT EXISTS stage TEXT/.test(dbsrc));
   });

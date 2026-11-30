@@ -1871,7 +1871,10 @@ const VOICES_DOUBT = new RegExp([
 ].join('|'), 'i');
 
 /* The second look, the next day, after the sponsor chose LATER: no waiting again. */
-const FOLLOWUP_NEXT_DAY = 'It is now the next day. Write the message about what they were going to do or face, or only the word SKIP if it no longer fits. LATER and RESEARCH are not options now.';
+/* "First work out whether it has happened yet": 30 Nov, with only "it is now
+   the next day", 2 of 3 live runs still asked "how did it go?" at 9am about an
+   evening meeting and an interview with no time given (Amanda's case, 29 Nov). */
+const FOLLOWUP_NEXT_DAY = 'It is now the next day. First work out whether what they were going to do or face has happened yet: compare when it was, in their own words read on their clock, with their time now. If it has happened, ask how it went. If it has not happened yet, or you cannot tell when it is, never ask how it went and never talk about it as done: wish them well for it, or ask how they are feeling going in. Or answer only the word SKIP if it no longer fits. LATER and RESEARCH are not options now.';
 
 async function writeFollowup(userId, { stage = 'look' } = {}) {
   const { profile, history } = await loadSession(userId);
@@ -1917,9 +1920,16 @@ async function writeFollowup(userId, { stage = 'look' } = {}) {
     ? '\nTheir last message never got a real answer: something broke on our side, and all they got back was the "something went wrong" message after it. Write to them now, never LATER, and answer what they said, the way you would have then. Do not mention what went wrong and do not apologize for it. Answer only SKIP if what they said needed no answer at all.'
     : '') });
   const when = lastAt ? new Date(lastAt).toISOString() : 'a while ago';
+  /* The next-day note says their clock in words, right where it decides. */
+  const onTheirClock = (d) => {
+    try {
+      return new Date(d).toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit', timeZone: userZone || 'UTC' });
+    } catch { return new Date(d).toISOString(); }
+  };
+  const nextDayNote = `[A note from the app, not from them: they have not written since ${lastAt ? onTheirClock(lastAt) : 'a while ago'} their time. It is the next day, and where they are it is now ${onTheirClock(new Date())}. Has what they were going to do happened yet? Write the one message you send them first now, or only SKIP.]`;
   const messages = [...withTimeMarkers(history.slice(-RECENT_TURNS), userZone).map((m) => ({ role: m.role, content: m.content }))];
   messages.push({ role: 'user', content: stage === 'next-day'
-    ? `[A note from the app, not from them: they have not written since ${when}. It is the next day. Write the one message you send them first now, or only SKIP.]`
+    ? nextDayNote
     : `[A note from the app, not from them: they have not written since ${when}. Write the one message you send them first now, or only LATER, or only SKIP, or only RESEARCH: and a search.]` });
   const ask = (system, msgs) => client.messages.create({ _kind: 'followup', _who: userId, model: 'claude-opus-4-8', max_tokens: 800, system, messages: msgs });
   let text = followupMessageOf(await ask(followupBlocks, messages));
