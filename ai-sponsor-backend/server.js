@@ -1615,11 +1615,25 @@ async function loadSession(userId) {
    so it is pushed after and never cached. */
 const DAY_MS = 86400000;
 
-function describeGap(lastAt, now) {
+/* Their calendar day, as a number, on their clock (UTC when we do not know it). */
+function dayOnTheirClock(d, tz) {
+  try {
+    const [y, m, day] = new Intl.DateTimeFormat('en-CA', { timeZone: tz || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .format(d).split('-').map(Number);
+    return Math.round(Date.UTC(y, m - 1, day) / DAY_MS);
+  } catch { return Math.floor(d.getTime() / DAY_MS); }
+}
+
+/* Counted in their calendar days, not in hours (1 Dec 2026). By hours, a message
+   from 2pm yesterday was "earlier today" at 9am, while the same block said it
+   was a new day: the sponsor then asked a member at 9am how her evening meeting
+   "went today" (29 Nov), and in testing kept asking how things went before they
+   had happened. */
+function describeGap(lastAt, now, tz = null) {
   if (!lastAt) return null;
   const ms = now.getTime() - new Date(lastAt).getTime();
   if (ms < 0) return null;
-  const days = Math.floor(ms / DAY_MS);
+  const days = Math.max(0, dayOnTheirClock(now, tz) - dayOnTheirClock(new Date(lastAt), tz));
   if (ms < 2 * 3600000) return 'a short time ago, in this same conversation';
   if (days === 0) return 'earlier today';
   if (days === 1) return 'yesterday';
@@ -1646,7 +1660,7 @@ function buildTimeBlock(lastAt, now = new Date(), zone = null, told = false) {
   }).replace(' ', '').toLowerCase();
   const lines = [tz ? `Where they are it is ${date}, ${time}.` : `Today is ${date}.`];
 
-  const gap = describeGap(lastAt, now);
+  const gap = describeGap(lastAt, now, tz);
   if (!gap) {
     lines.push('This is the first time this person has spoken to you.');
   } else {

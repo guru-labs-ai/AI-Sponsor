@@ -53,6 +53,21 @@ const ago = (days, hours = 0) =>
   /* Clock skew must not produce "in -2 days". */
   check('a future timestamp is ignored', describeGap(new Date(NOW.getTime() + 86400000), NOW), null);
 
+  group('counted in their calendar days, on their clock (1 Dec 2026)');
+  /* 9:57am Tuesday in Guadalcanal (UTC+11); they wrote at 2:03pm Monday, 20 hours
+     earlier. By hours that was "earlier today", next to "it is Tuesday". */
+  const tue957 = new Date(Date.UTC(2026, 10, 30, 22, 57));
+  const mon203 = new Date(Date.UTC(2026, 10, 30, 3, 3));
+  check('20 hours, but yesterday on their clock', describeGap(mon203, tue957, 'Pacific/Guadalcanal'), 'yesterday');
+  check('the same two times are one UTC day', describeGap(mon203, tue957), 'earlier today');
+  const block = buildTimeBlock(mon203, tue957, 'Pacific/Guadalcanal', true);
+  has('the block says Tuesday', block, 'Tuesday, 1 December 2026');
+  has('and yesterday, Monday', block, 'They last messaged you yesterday (Monday 30 November)');
+  /* 8am to 11pm the same day in New York: 15 hours, still today. */
+  check('15 hours, the same day', describeGap(new Date(Date.UTC(2026, 10, 30, 13)), new Date(Date.UTC(2026, 11, 1, 4)), 'America/New_York'), 'earlier today');
+  /* Monday 10am to Wednesday 9am in Berlin: 47 hours, two days. */
+  check('47 hours, two days on the calendar', describeGap(new Date(Date.UTC(2026, 10, 30, 9)), new Date(Date.UTC(2026, 11, 2, 8)), 'Europe/Berlin'), '2 days ago');
+
   group('the fortnight case, which is the whole reason for this');
   const fortnight = buildTimeBlock(ago(14), NOW);
   has('names the gap', fortnight, 'about 2 weeks ago');
