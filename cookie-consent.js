@@ -14,7 +14,10 @@
    Deliberately does NOT touch Hyros. Hyros staying unconsented and
    undisclosed is a decided, separate call (Mariam, 18 Sep 2026) — not an
    oversight here. The OpenAI ads pixel (added 23 Sep 2026) IS gated here, and
-   is disclosed in the privacy policy's cookies section alongside the others. */
+   is disclosed in the privacy policy's cookies section alongside the others.
+
+   One thing here runs for everybody: countVisit() below, our own counter,
+   which uses no cookie and stores nothing on the device (1 Dec 2026). */
 (function () {
   const KEY = 'ais_cookie_consent'; // 'accepted' | 'declined'
   const GA4_ID = 'G-S6Y7JPLC0G';
@@ -24,6 +27,35 @@
   // Matt's single one, so DRM's OpenAI tasks will share it. Not yet checked
   // against the conversions tab of ads.openai.com.
   const OPENAI_PIXEL_ID = '4iukkVfNNEGj5wEgftnjoe';
+
+  /* Our own visit counter, sent whatever the banner choice (Mariam, 1 Dec
+     2026: "count people even if they dont accept cookies"). Google Analytics
+     above only ever sees the people who tap Accept. This sends the page's
+     path, the NAME of the site the visitor came from (never the full address),
+     the utm_source / utm_campaign tags if the link had them, and whether this
+     load was a reload or the back button. It sets no cookie and stores
+     nothing on the device, so it needs no consent and cannot follow anyone.
+     What the server keeps: ai-sponsor-backend/visits.js. Not on the chat
+     page: that is members using the product, not people visiting the site. */
+  (function countVisit() {
+    try {
+      const host = location.hostname;
+      if (host !== 'getaisponsor.com' && host !== 'www.getaisponsor.com') return;
+      if (/^\/ai-sponsor-chat/.test(location.pathname)) return;
+      if (!navigator.sendBeacon) return;
+      let from = '';
+      try { from = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+      const q = new URLSearchParams(location.search);
+      const nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+      navigator.sendBeacon('https://ai-sponsor-f7de.onrender.com/api/visit', JSON.stringify({
+        p: location.pathname,
+        r: from,
+        us: q.get('utm_source') || '',
+        uc: q.get('utm_campaign') || '',
+        rl: nav && (nav.type === 'reload' || nav.type === 'back_forward') ? 1 : 0,
+      }));
+    } catch (e) {}
+  })();
 
   function loadGA4() {
     const s = document.createElement('script');

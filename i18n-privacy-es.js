@@ -2,7 +2,7 @@
    page's own text and HTML, so edit the translations, never the keys. See i18n.js. */
 window.AIS_I18N = window.AIS_I18N || {};
 window.AIS_I18N.es = Object.assign(window.AIS_I18N.es || {}, {
- "AI Sponsor · Last updated November 28, 2026": "AI Sponsor · Última actualización: 28 de noviembre de 2026 · Esta traducción es orientativa: si difiere de la versión en inglés, prevalece la versión en inglés.",
+ "AI Sponsor · Last updated December 1, 2026": "AI Sponsor · Última actualización: 1 de diciembre de 2026 · Esta traducción es orientativa: si difiere de la versión en inglés, prevalece la versión en inglés.",
  "1. Who we are": "1. Quiénes somos",
  "AI Sponsor is operated by Conscious LLC, a company incorporated in Wyoming, United States.": "AI Sponsor es operado por Conscious LLC, una empresa constituida en Wyoming, Estados Unidos.",
  "2. What AI Sponsor is, and what it is not": "2. Qué es AI Sponsor y qué no es",

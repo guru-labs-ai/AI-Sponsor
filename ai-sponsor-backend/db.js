@@ -399,6 +399,18 @@ async function init() {
     );
     CREATE INDEX IF NOT EXISTS step_events_user_idx ON step_events (user_id);
     CREATE INDEX IF NOT EXISTS step_events_at_idx ON step_events (at);
+    -- Our own cookie-free visit counter (visits.js). Totals per hour only:
+    -- no IP, no cookie, no id, nothing that ties a row to a person.
+    CREATE TABLE IF NOT EXISTS site_visits (
+      hour     TIMESTAMPTZ NOT NULL,
+      path     TEXT NOT NULL,
+      source   TEXT NOT NULL DEFAULT '',
+      campaign TEXT NOT NULL DEFAULT '',
+      device   TEXT NOT NULL DEFAULT '',
+      entries  INTEGER NOT NULL DEFAULT 0,
+      views    INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (hour, path, source, campaign, device)
+    );
   `);
   console.log('DB connected — users + activity_days tables ready.');
 }
@@ -2161,6 +2173,33 @@ async function getSignupSources({ now = new Date(), weeks = 8 } = {}) {
   };
 }
 
+/* ─── Cookie-free visit counter (visits.js, Mariam 1 Dec 2026) ───────────────
+   One ping = one page view added to this hour's row for that page, source,
+   tag and device; entries counts the ones that arrived from outside the site.
+   The hour is cut in UTC so every row means the same hour whoever reads it. */
+async function recordVisit({ path, source, campaign, device, entry }) {
+  if (!pool) return;
+  await pool.query(`
+    INSERT INTO site_visits (hour, path, source, campaign, device, entries, views)
+    VALUES (date_trunc('hour', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC', $1, $2, $3, $4, $5, 1)
+    ON CONFLICT (hour, path, source, campaign, device)
+    DO UPDATE SET entries = site_visits.entries + EXCLUDED.entries, views = site_visits.views + 1`,
+    [path, source || '', campaign || '', device || '', entry ? 1 : 0]);
+}
+
+/* The rows the traffic page needs (8 weeks and a bit), plus the first hour
+   ever counted, so the page can say when counting started instead of showing
+   the weeks before it as zero visits. */
+async function getSiteVisitRows({ weeks = 8 } = {}) {
+  if (!pool) return null;
+  const [rows, first] = await Promise.all([
+    pool.query(`SELECT hour, path, source, campaign, device, entries, views
+                  FROM site_visits WHERE hour >= now() - make_interval(days => $1)`, [7 * weeks + 2]),
+    pool.query('SELECT MIN(hour) AS since FROM site_visits'),
+  ]);
+  return { rows: rows.rows, since: first.rows[0] ? first.rows[0].since : null };
+}
+
 /* ─── How much each group uses the sponsor ─────────────────────────────────
    Matt, 21 Nov: how are the people from the AA WhatsApp group using it? And
    Mariam: the same for the beta testers and for anyone who pays. The page had
@@ -2696,6 +2735,7 @@ module.exports = {
   getLastMessageAt, recentVoiceReplies, meetingReports, meetingChecks, addMeetingCheck, getWeeklyReviewStats,
   getSteps, saveSteps, stepMetrics,
   enabled, init, upsertUser, recordActivity, getMetrics, getBreakdowns, getSignupSources, getUsageByGroup,
+  recordVisit, getSiteVisitRows,
   recordSpend, isTeamUser, getSpend, SPEND_SOURCES,
   // Exported so the Slack alerts label a signup's source with the SAME rule the
   // dashboard groups on. Two implementations would eventually disagree.

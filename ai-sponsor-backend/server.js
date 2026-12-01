@@ -10,6 +10,7 @@ const ghl = require('./ghl');
 const alerts = require('./alerts'); // Slack alerts → #ai-sponsor-updates
 const gsc = require('./gsc'); // Search Console totals for the North Star (dark until its key is set)
 const ga4data = require('./ga4data'); // GA4 read back: visits, AI tools, blog reads (dark until its key + property id are set)
+const visits = require('./visits');   // our own cookie-free visit counter (counts people who decline cookies too)
 const qaTest = require('./qatest'); // QA Guru's test inbox, told apart from real people
 const metacloud = require('./metacloud'); // Meta's WhatsApp API; inert unless configured
 const signupMessage = require('./signupmessage'); // the first WhatsApp message after sign-up
@@ -3454,6 +3455,21 @@ let metricsCache = { at: 0, data: null };
      google     Search Console: searches and pages, a week ending 3 days ago
      analytics  GA4: visits, sources, AI tools, blog reads, 8 weeks
      signups    our own database: sign-ups by source and first page, 8 weeks */
+/* ─── Cookie-free visit counter (Mariam, 1 Dec 2026) ─────────────────────────
+   cookie-consent.js sends one ping per page load on the marketing pages,
+   whatever the visitor chose on the cookie banner. See visits.js for exactly
+   what is and is not kept. sendBeacon posts text/plain (no CORS preflight),
+   hence the text parser on this one route. Always 204 and never an error
+   message: the page never waits on it and nothing here is for a visitor. */
+const visitLimiter = visits.makeLimiter();
+app.post('/api/visit', express.text({ type: '*/*', limit: '2kb' }), (req, res) => {
+  res.status(204).end();
+  if (!db.enabled) return;
+  const row = visits.parseVisit({ body: req.body, origin: req.get('origin'), userAgent: req.get('user-agent') }, db.resolveSource);
+  if (!row || !visitLimiter(visits.clientIp(req))) return;
+  db.recordVisit(row).catch((e) => console.error('[Visits] record failed:', e.message));
+});
+
 app.get('/api/metrics/traffic', async (req, res) => {
   const settle = async (label, fn) => {
     try {
@@ -3463,10 +3479,15 @@ app.get('/api/metrics/traffic', async (req, res) => {
       return { data: null, error: e.message };
     }
   };
-  const [g, a, s] = await Promise.all([
+  const [g, a, s, v] = await Promise.all([
     settle('Search Console', () => gsc.weekly()),
     settle('GA4', () => ga4data.weekly()),
     settle('Sign-ups', () => (db.enabled ? db.getSignupSources() : null)),
+    settle('Visits', async () => {
+      if (!db.enabled) return null;
+      const { rows, since } = await db.getSiteVisitRows();
+      return visits.summarize(rows, { since });
+    }),
   ]);
   const state = (on, r, gap) => {
     if (!on) return { state: 'off', why: gap };
@@ -3480,10 +3501,12 @@ app.get('/api/metrics/traffic', async (req, res) => {
       google: state(gsc.enabled(), g, 'the Google key is not on the server yet'),
       analytics: state(ga4data.enabled(), a, ga4data.setupGap()),
       signups: state(Boolean(db.enabled), s, 'the database is not connected'),
+      visits: state(Boolean(db.enabled), v, 'the database is not connected'),
     },
     google: g.data,
     analytics: a.data,
     signups: s.data,
+    visits: v.data,
   });
 });
 
