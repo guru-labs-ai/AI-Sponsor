@@ -10,12 +10,12 @@
        falls back to English rather than to a blank. English is the default;
        it only changes on a ?lang= link or when someone picks a language on
        the switcher. English visitors get the switcher and nothing else. -->
-  <script src="i18n.js?v=83425ac596"></script>
+  <script src="i18n.js?v=b464e913d9"></script>
 
   <!-- Cookie consent gate. GA4, the Meta pixel and Clarity (below) all load
        through this instead of firing on their own — nothing sets a cookie
        until somebody has actually accepted. See cookie-consent.js. -->
-  <script src="/cookie-consent.js?v=83425ac596"></script>
+  <script src="/cookie-consent.js?v=b464e913d9"></script>
   <script>AISCookieConsent.init({ clarity: true });</script>
 
   <!-- HYROS Universal Tracking Script -->
@@ -805,6 +805,20 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Somebody who has asked their phone or computer for less motion gets the
+       page already in place: nothing fades up, slides in, pulses or breathes.
+       Everything that starts hidden so it can animate in is shown outright
+       here, otherwise switching its animation off would leave it hidden. */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-eyebrow, .hero h1, .hero-sub, .hero-actions, .hero-stats, .hero-amends-pill,
+      .reveal, .trust-item, .b1g1-card, .b1g1-arrow svg {
+        opacity: 1 !important; transform: none !important;
+        animation: none !important; transition: none !important;
+      }
+      .hero::before, .b1g1-arrow-pulse, .mc-logo::before, .mc-digit span { animation: none !important; }
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       #nav { padding: 16px 20px; }
@@ -1103,7 +1117,7 @@
     <p class="section-sub reveal reveal-delay-2" style="margin:0 auto">Start free. Stay as long as you need to.</p>
     <div class="pricing-card reveal reveal-delay-2">
       <div class="pricing-trial">
-        <div class="trial-days" id="pricingDays">0</div>
+        <div class="trial-days" id="pricingDays">30</div>
         <div class="trial-label">days free</div>
       </div>
       <p class="pricing-then">then just $5 / month. Cancel anytime.</p>
@@ -1439,7 +1453,7 @@
 <section class="final-cta">
   <div class="container">
     <h2 class="reveal">Ready when you are.</h2>
-    <p class="reveal reveal-delay-1">No waiting list. No intake form. Just someone in your corner, starting today.</p>
+    <p class="reveal reveal-delay-1">No waiting list. A few questions, and someone is in your corner from today.</p>
     <a href="ai-sponsor-registration.html" class="btn-primary reveal reveal-delay-2">Start free for 30 days →</a>
   </div>
 </section>
@@ -1665,8 +1679,10 @@
   const b1g1El = document.getElementById('b1g1Visual');
   if (b1g1El) b1g1Observer.observe(b1g1El);
 
-  // Counter animation
+  // Counter animation. Asked for less motion: the number is simply shown.
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function animateCounter(el, target, duration = 1800) {
+    if (reduceMotion) { el.textContent = target; return; }
     let start = 0;
     const startTime = performance.now();
     function update(now) {
@@ -1689,7 +1705,12 @@
   });
 
 
-  // Pricing days counter when section visible
+  // Pricing days counter when section visible. The page itself says 30, which
+  // is what Google, AI search tools and link previews read, since none of them
+  // run this count. It used to say 0, so to all of them this was "0 days free".
+  // Reset to 0 here, before anyone has scrolled down to it, so the count-up
+  // still plays for people.
+  if (!reduceMotion) document.getElementById('pricingDays').textContent = '0';
   let pricingDone = false;
   const pricingObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {

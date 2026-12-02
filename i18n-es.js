@@ -206,7 +206,7 @@ window.AIS_I18N.es = Object.assign(window.AIS_I18N.es || {}, {
   "0 days of recovery and counting": "0 días de recuperación y subiendo",
   "Days of recovery and counting": "Días de recuperación y subiendo",
   "Ready when you are.": "Cuando tú quieras.",
-  "No waiting list. No intake form. Just someone in your corner, starting today.": "Sin lista de espera. Sin formularios de admisión. Solo alguien de tu lado, desde hoy.",
+  "No waiting list. A few questions, and someone is in your corner from today.": "Sin lista de espera. Unas pocas preguntas y desde hoy tienes a alguien de tu lado.",
   "FAQ": "Preguntas",
   "Get Started": "Empezar",
   "AI Sponsor is a private product and is not affiliated with, endorsed by, or connected to Alcoholics Anonymous, Narcotics Anonymous, or any 12-step program or organization. If you are in crisis, please contact the Crisis Text Line (text HOME to 741741) or call 988.": "AI Sponsor es un producto privado y no está afiliado ni respaldado ni conectado con Alcohólicos Anónimos, Narcóticos Anónimos ni con ningún programa u organización de 12 pasos. Si estás en crisis, contacta con la Crisis Text Line (escribe HOME al 741741) o llama al 988.",
