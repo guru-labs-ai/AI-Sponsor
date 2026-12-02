@@ -141,16 +141,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);min-height:100vh;
 .brand-logo span{color:var(--teal)}
 
 /* Progress */
-.prog-wrap{margin-bottom:24px}
 .req-star{color:var(--error);font-size:12px;margin-left:1px}
 .back-home{display:flex;align-items:center;gap:6px;margin-bottom:20px;
   color:var(--sub);font-size:13px;font-weight:500;text-decoration:none;
   transition:color .2s;width:fit-content}
 @media (hover:hover){.back-home:hover{color:var(--blue)}}
 .back-home svg{flex-shrink:0}
-.prog-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
-.prog-fill{height:100%;background:var(--blue);
-  border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1)}
 .prog-label{font-size:12px;color:var(--sub);text-align:right;margin-top:6px;font-weight:500}
 
 /* Card */
@@ -163,8 +159,20 @@ body{font-family:'Inter',sans-serif;background:var(--bg);min-height:100vh;
 .screen.active{display:block}
 @keyframes slideInR{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
 @keyframes slideInL{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:translateX(0)}}
+/* The fade-up that the phone box, the country list, the crisis box, "You're in"
+   and the consent pop-up all ask for. It was referenced five times and never
+   defined, so every one of them just snapped into place. */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .screen.slide-r{animation:slideInR .32s cubic-bezier(.4,0,.2,1)}
 .screen.slide-l{animation:slideInL .32s cubic-bezier(.4,0,.2,1)}
+
+/* Where the keyboard is. Every choice on these screens is a box rather than a
+   real button, so without this somebody tabbing through can't see which one
+   Enter would pick. :focus-visible, so a tap never leaves a ring behind. */
+.prog-card:focus-visible,.gchip:focus-visible,.opt-row:focus-visible,.del-opt:focus-visible,
+.style-card:focus-visible,.voice-card:focus-visible,.plan-opt:focus-visible{
+  outline:3px solid var(--blue);outline-offset:2px}
+.code-opt:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;background:#EFF6FF}
 
 /* Step bubbles */
 .steps-wrap{margin-bottom:24px}
@@ -510,20 +518,10 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
 .consent-dialog .btn-ghost{width:100%;margin-top:4px}
 .wa-number{margin-top:16px;font-size:13.5px}
 .wa-number strong{color:var(--blue);white-space:nowrap}
-.s9-continue{text-align:center;margin-top:18px}
+/* Still used: the "Not right now" button on the consent pop-up. */
 .btn-ghost{background:none;border:none;font-family:inherit;font-size:14px;
   color:var(--sub);cursor:pointer;padding:8px;transition:color .2s}
 @media (hover:hover){.btn-ghost:hover{color:var(--blue)}}
-.reply-wrap{display:flex;gap:10px;align-items:flex-end}
-.reply-input{flex:1;padding:14px 16px;border:1.5px solid var(--border);
-  border-radius:12px;font-size:15px;font-family:inherit;resize:none;outline:none;
-  color:var(--text);background:#FAFCFF;transition:border-color .2s;min-height:52px}
-.reply-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,94,138,0.1)}
-.send-btn{width:52px;height:52px;border-radius:12px;background:var(--blue);
-  border:none;cursor:pointer;display:flex;align-items:center;
-  justify-content:center;transition:background .2s;flex-shrink:0}
-@media (hover:hover){.send-btn:hover{background:var(--blue-dark)}}
-.send-btn svg{width:20px;height:20px;fill:#fff}
 
 @media(max-width:560px){
   .card{padding:28px 20px}
@@ -603,12 +601,6 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
 @media (hover:hover){.scholarship-send:hover{background:#166534;color:#fff}}
 .afford-link{text-align:center;margin-top:14px;font-size:13px;color:var(--sub)}
 .afford-link a{color:var(--blue);font-size:13px;text-decoration:underline}
-.afford-apply{background:#F8FAFF;border:1.5px solid var(--border);border-radius:12px;padding:18px;margin-top:12px;display:none}
-.afford-apply h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px}
-.afford-apply p{font-size:13px;color:var(--sub);line-height:1.5;margin-bottom:14px}
-.afford-apply textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;outline:none;resize:vertical;min-height:70px;box-sizing:border-box;margin-bottom:12px}
-.afford-apply textarea:focus{border-color:var(--blue)}
-.afford-submit{width:100%;padding:11px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
 /* Consent. Sits above both ways out of this screen, because both of them start
    the account. Deliberately plain: this is the last thing somebody reads before
    they hand over what they are here to talk about. */
@@ -620,7 +612,6 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
 .consent-tick input{width:18px;height:18px;accent-color:var(--blue);flex-shrink:0;margin-top:1px;cursor:pointer}
 .consent-tick span{font-size:13px;color:#0F2942}
 .consent-tick a{color:var(--blue);text-decoration:underline}
-.afford-submitted{text-align:center;font-size:14px;color:#166534;font-weight:600;padding:10px 0;display:none}
 
 /* ── Screen 9 — Create Sponsor ── */
 .style-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -1416,6 +1407,15 @@ function restoreState(){
     });
     const btnGoals=document.getElementById('btn-goals');
     if(D.goals&&D.goals.length&&btnGoals)btnGoals.disabled=false;
+    // The count and the "Other" box come back too. Without them a resumed form
+    // said "0 selected" over ticked chips, and whatever they had typed under
+    // Other was hidden where they could neither see nor change it.
+    const gc=document.getElementById('gcount');
+    if(gc&&D.goals)gc.textContent=D.goals.length+' selected';
+    if(D.goals&&D.goals.includes('Other')){
+      document.getElementById('otherGoalWrap').style.display='block';
+      document.getElementById('otherGoalInput').value=D.otherGoal||'';
+    }
 
     // Restore delivery method (screen 6)
     if(D.delivery){
@@ -1606,7 +1606,10 @@ function validate(n){
   setE('fg-name','e-name',!name);
   setE('fg-email','e-email',!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
   // Valid if they typed one now, or set one earlier and left the box alone.
-  setE('fg-pw','e-pw', !(pw.length>=8 || (D.pwSet && !pw)));
+  // Counted without spaces at either end, the same as the green tick counts
+  // it, so eight spaces can no longer pass here while the tick stays off.
+  // The password itself is still sent exactly as typed.
+  setE('fg-pw','e-pw', !(pw.trim().length>=8 || (D.pwSet && !pw)));
   return ok;
 }
 
@@ -1619,7 +1622,7 @@ function collect(n){
        looks exactly the same full or empty, with no way to know why they were
        stuck. A boolean is enough to stop that without keeping a password in
        localStorage, which we are never doing. */
-    if(document.getElementById('f-pw').value.length>=8) D.pwSet=true;
+    if(document.getElementById('f-pw').value.trim().length>=8) D.pwSet=true;
     D.name=document.getElementById('f-name').value.trim();
     D.email=document.getElementById('f-email').value.trim();
     D.gender=document.getElementById('f-gender').value;
@@ -1699,16 +1702,23 @@ function programList(){
   return cards;
 }
 
-function toggleAffordApply(){
-  const el=document.getElementById('affordApply');
-  el.style.display=el.style.display==='block'?'none':'block';
+/* The goals as their sponsor should read them. Picking "Other" opens a box to
+   say what, and that text used to go nowhere: the sponsor was sent the word
+   "Other" and nothing else. Here "Other" is swapped for what they wrote, or
+   left out if they wrote nothing, because "Other" alone tells the sponsor
+   nothing. Same rule as programList(): D.goals stays the chips only, since that
+   is what the chips restore against, and the swap happens on the way out. */
+function goalList(){
+  const chips = Array.isArray(D.goals) ? D.goals : [];
+  const other = (D.otherGoal || '').trim();
+  const out = [];
+  chips.forEach(g => {
+    const v = g === 'Other' ? other : g;
+    if (v && !out.includes(v)) out.push(v);
+  });
+  return out;
 }
-function submitAfford(){
-  const txt=document.getElementById('f-afford').value.trim();
-  if(!txt)return;
-  document.querySelector('.afford-submit').style.display='none';
-  document.getElementById('affordSubmitted').style.display='block';
-}
+
 function showAmendsMore(){
   D.amendsInterest=true;
   document.getElementById('amends-intro').style.display='none';
@@ -1792,10 +1802,41 @@ function selWell(el,needSupport){
   }
 }
 
-function togCS(id,key){
-  const el=document.getElementById(id);
-  const chk=el.classList.toggle('chk');
-  D[key]=chk;
+/* Every choice on these screens is a box you tap, not a real button, so a
+   keyboard could not reach a single one of them, and screens 3 and 7 cannot be
+   passed without picking one. Each box now sits in the Tab order, Enter or
+   Space picks it exactly as a tap would (it calls the same click), and a
+   screen reader is told what it is and whether it is picked. The tap handlers
+   themselves are untouched.
+   The hidden inputs inside are taken out of the Tab order so there is one stop
+   per choice: the checkbox in each programme card was reachable on its own
+   while being invisible, a stop where nothing on screen showed focus. */
+function makeChoicesKeyboardFriendly(){
+  const groups = [
+    ['.prog-card',   'checkbox', 'sel'],
+    ['.gchip',       'checkbox', 'sel'],
+    ['#s3 .opt-row', 'radio',    'sel'],
+    ['#s7 .opt-row', 'radio',    'sel'],
+    ['.del-opt',     'radio',    'sel'],
+    ['.style-card',  'radio',    'sel'],
+    ['.voice-card',  'radio',    'sel'],
+    ['.plan-opt',    'radio',    'active'],
+  ];
+  groups.forEach(([selector, role, onClass]) => {
+    document.querySelectorAll(selector).forEach(el => {
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', role);
+      el.querySelectorAll('input').forEach(i => { i.tabIndex = -1; });
+      // Follows the class the existing handlers already set, so there is one
+      // source for "picked" and it can't drift from what the screen shows.
+      const sync = () => el.setAttribute('aria-checked', String(el.classList.contains(onClass)));
+      sync();
+      new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class'] });
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
+  });
 }
 
 
@@ -2004,7 +2045,7 @@ async function registerUser(paymentStatus) {
     otherProgram: D.otherProgram || '',
     stage:       D.stage        || '',
     why:         D.why          || '',
-    goals:       Array.isArray(D.goals) ? D.goals : [],
+    goals:       goalList(),
     delivery:    D.delivery     || '',
     sponsorName: D.sponsorName  || '',
     sponsorStyle: D.sponsorStyle || '',
@@ -2160,7 +2201,7 @@ const DIAL = "AF:Afghanistan:+93,AX:Åland Islands:+358,AL:Albania:+355,DZ:Alger
   return { f: flag, n: p[1], c: p[2], iso: p[0] };
 });
 
-document.addEventListener('DOMContentLoaded', ()=>{ setupValidation(); restoreState(); });
+document.addEventListener('DOMContentLoaded', ()=>{ setupValidation(); makeChoicesKeyboardFriendly(); restoreState(); });
 
 /* 224 countries cannot be scrolled, so the list gets a search box. Matches on
    country name or dial code, so "morocco", "ma" and "212" all find the same
@@ -2180,7 +2221,20 @@ const fold = (s) => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u03
   search.autocomplete='off';
   // Typing in here must not close the dropdown or submit anything.
   search.onclick=(e)=>e.stopPropagation();
-  search.onkeydown=(e)=>{ e.stopPropagation(); if(e.key==='Enter') e.preventDefault(); };
+  /* Enter picks the top match, so somebody on a keyboard can type "uk" or
+     "44" and be done, instead of tabbing through the list. */
+  search.onkeydown=(e)=>{
+    e.stopPropagation();
+    if(e.key!=='Enter') return;
+    e.preventDefault();
+    const first = search.value.trim() && rows.find(r=>r.el.style.display!=='none');
+    if(first) pickByKeyboard(first.el);
+  };
+  const pickByKeyboard=(el)=>{
+    el.click();
+    const ph=document.getElementById('f-phone');
+    if(ph) ph.focus();
+  };
   dd.appendChild(search);
 
   const list=document.createElement('div');
@@ -2192,6 +2246,10 @@ const fold = (s) => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u03
     el.className='code-opt';
     el.innerHTML=`<span class="cf">${d.f}</span><span class="cn">${d.n}</span><span class="cd">${d.c}</span>`;
     el.onclick=()=>selectDialCode(d.f,d.c);
+    // Reachable by Tab, picked by Enter or Space, then back to the number.
+    el.tabIndex=0;
+    el.setAttribute('role','option');
+    el.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pickByKeyboard(el); } };
     list.appendChild(el);
     /* Read back off the row rather than off d.n, so on a translated page
        somebody can search their own word for their country. The English
@@ -2694,7 +2752,7 @@ async function initSession() {
           program: programList().join(' and '),
           stage: D.stage || '',
           whatBroughtYouHere: D.why || '',
-          goals: Array.isArray(D.goals) ? D.goals : [],
+          goals: goalList(),
           deliveryMethod: D.delivery || '',
           sponsorName: D.sponsorName || '',
           sponsorStyle: D.sponsorStyle || '',
@@ -2715,8 +2773,13 @@ function buildChatOpening() {
   /* The goal is stored in English, so it gets translated here before it
      goes into a sentence. Lower case mid-sentence everywhere except German,
      which capitalises its nouns wherever they sit. */
-  const goalRaw = D.goals && D.goals.length ? D.goals[0] : null;
-  const goals = goalRaw ? (window.AIS_LANG === 'de' ? T(goalRaw) : T(goalRaw).toLowerCase()) : null;
+  const goalRaw = goalList()[0] || null;
+  /* What they wrote under "Other" is their own words, already in their own
+     language, so it goes in exactly as typed. */
+  const isChip = goalRaw && Array.isArray(D.goals) && D.goals.includes(goalRaw);
+  const goals = !goalRaw ? null
+    : !isChip ? goalRaw
+    : (window.AIS_LANG === 'de' ? T(goalRaw) : T(goalRaw).toLowerCase());
 
   /* Whole sentences with placeholders rather than fragments glued together,
      because the word order is not the same in every language. The spacing is
