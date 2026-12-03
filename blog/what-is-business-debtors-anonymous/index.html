@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Site language: shows this article in the language the visitor chose on the
+       homepage or sign-up (?lang= or their saved choice), English otherwise.
+       See i18n.js. -->
+  <script src="/i18n.js?v=de6d3f3f71" data-i18n-extra="blogpost"></script>
+
+  <!-- Cookie consent gate. GA4, the Meta pixel, the OpenAI ads pixel and Clarity
+       all load through this instead of firing on their own: nothing sets a
+       cookie until somebody has actually accepted. See /cookie-consent.js. -->
+  <script src="/cookie-consent.js?v=de6d3f3f71"></script>
+  <script>AISCookieConsent.init({ clarity: true });</script>
+
+  <!-- HYROS Universal Tracking Script -->
+  <script>
+    var head = document.head;
+    var script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = "https://215466.t.hyros.com/v1/lst/universal-script?ph=395a23f1c62bf26a497b91f272b6fc6b27906736d5a140cd7a9e220d722c2456&tag=!ai_sponsor&ref_url=" + encodeURI(document.URL);
+    head.appendChild(script);
+  </script>
+
+  <!-- Attribution: first touch wins. See /blog/index.html for the full note. -->
+  <script>
+  (function(){
+    try{
+      if (localStorage.getItem('ais_attr')) return;
+      var p = new URLSearchParams(location.search);
+      var refHost = '';
+      try {
+        if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./,'');
+      } catch(e){}
+      if (refHost && refHost === location.hostname.replace(/^www\./,'')) refHost = '';
+      localStorage.setItem('ais_attr', JSON.stringify({
+        utmSource:   p.get('utm_source')   || '',
+        utmMedium:   p.get('utm_medium')   || '',
+        utmCampaign: p.get('utm_campaign') || '',
+        referrer:    refHost,
+        landing:     location.pathname,
+        at:          new Date().toISOString()
+      }));
+    }catch(e){}
+  })();
+  </script>
+  <!-- Attribution, THIS visit. ais_attr above is the first visit and never
+       changes. ais_visit is the visit that brought them this time: rewritten
+       whenever they arrive from outside the site, kept while they click
+       around, so a sign-up weeks after the first visit can say what brought
+       them back (Matt asked, 12 Nov 2026). Coming back from Stripe's checkout
+       is not a new visit. Also adds the first page's English title, read from
+       og:title because the language switcher translates <title> but not the
+       meta tag, so the team reads "Blog: What is Debtors Anonymous", not a
+       URL. The source, not the person: no PII. -->
+  <script>
+  (function(){
+    try{
+      var self = location.hostname.replace(/^www\./,'');
+      var refHost = '';
+      try { if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./,''); } catch(e){}
+      var p = new URLSearchParams(location.search);
+      var fromStripe = /(^|\.)stripe\.com$/.test(refHost) || p.has('payment');
+      var visit = null;
+      if (refHost !== self && !fromStripe) {
+        var src = p.get('utm_source') || '';
+        visit = {
+          utmSource:   src,
+          utmMedium:   p.get('utm_medium')   || '',
+          utmCampaign: p.get('utm_campaign') || '',
+          referrer:    refHost,
+          landing:     location.pathname,
+          at:          new Date().toISOString()
+        };
+        localStorage.setItem('ais_visit', JSON.stringify(visit));
+      }
+      document.addEventListener('DOMContentLoaded', function(){
+        try {
+          var m = document.querySelector('meta[property="og:title"]');
+          var title = m ? String(m.getAttribute('content') || '').slice(0, 120) : '';
+          if (!title) return;
+          var a = JSON.parse(localStorage.getItem('ais_attr') || 'null');
+          if (a && !a.title && a.landing === location.pathname && Date.now() - Date.parse(a.at) < 600000) {
+            a.title = title;
+            localStorage.setItem('ais_attr', JSON.stringify(a));
+          }
+          if (visit) { visit.title = title; localStorage.setItem('ais_visit', JSON.stringify(visit)); }
+        } catch(e){}
+      });
+    }catch(e){}
+  })();
+  </script>
+  <title>What Is Business Debtors Anonymous (BDA)? Sponsors, Tools and Meetings | AI Sponsor</title>
+  <meta name="description" content="What Business Debtors Anonymous is, what a BDA sponsor and a Pressure Relief Group do, BDA's tools, and how to find BDA meetings online, from DA's own pages.">
+  <link rel="canonical" href="https://getaisponsor.com/blog/what-is-business-debtors-anonymous/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Sponsor">
+  <meta property="og:title" content="What is Business Debtors Anonymous (BDA), and how does a sponsor help?">
+  <meta property="og:description" content="BDA is the part of Debtors Anonymous for business owners. What a BDA sponsor and a Pressure Relief Group do, BDA's tools, and how to find meetings.">
+  <meta property="og:url" content="https://getaisponsor.com/blog/what-is-business-debtors-anonymous/">
+  <meta property="og:image" content="https://getaisponsor.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:modified_time" content="2026-12-03">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What is Business Debtors Anonymous (BDA), and how does a sponsor help?">
+  <meta name="twitter:description" content="BDA is the part of Debtors Anonymous for business owners. What a BDA sponsor and a Pressure Relief Group do, BDA's tools, and how to find meetings.">
+  <meta name="twitter:image" content="https://getaisponsor.com/og-card.png">
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css?v=de6d3f3f71">
+
+  <!-- A "what the sources say" post, like the 12-step sponsor one: every fact
+       comes from Debtors Anonymous's own pages (US and UK), in our own words,
+       with a link so readers and search engines can check it. -->
+  <style>
+    .art { margin: 8px 0 28px; border-radius: 16px; overflow: hidden; background: var(--blue-pale); }
+    .art svg { display: block; width: 100%; height: auto; }
+    .checked { font-size: 14px; color: var(--sub); font-style: italic; }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="nav-logo">AI Sponsor</a>
+  <div class="nav-right">
+    <a href="/blog/" class="nav-link">Blog</a>
+    <a href="/#pricing" class="nav-link">Pricing</a>
+    <a href="/#faq" class="nav-link">FAQ</a>
+    <a href="/ai-sponsor-registration.html" class="nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="article">
+
+    <div class="breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; What is Business Debtors Anonymous?
+    </div>
+
+    <h1>What is Business Debtors Anonymous (BDA), and how does a sponsor help?</h1>
+
+    <div class="byline">
+      <span>By the <strong>AI Sponsor team</strong></span>
+      <span class="sep">&bull;</span>
+      <span>Published <time datetime="2026-12-03">December 3, 2026</time></span>
+      <span class="sep">&bull;</span>
+      <span>7 min read</span>
+    </div>
+
+    <div class="answer">
+      <div class="answer-label">The short answer</div>
+      <p>Business Debtors Anonymous (BDA) is the part of Debtors Anonymous for people who own a business, including the self-employed. It isn't a separate fellowship, so there's nothing extra to join. Members work DA's Twelve Steps with a sponsor who has more experience with them, and use BDA's own tools to run their business without taking on unsecured debt.</p>
+    </div>
+
+    <!-- Illustration drawn for this post. No fellowship logos or photos of people. -->
+    <div class="art" role="img" aria-label="Illustration of a briefcase, a ledger and a phone with messages on it">
+      <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="640" height="240" fill="#E8F4FD"/>
+        <circle cx="580" cy="30" r="70" fill="#D6EAF8"/>
+        <circle cx="50" cy="220" r="60" fill="#D6EAF8"/>
+        <g transform="translate(120 88)">
+          <rect x="34" y="-22" width="60" height="26" rx="8" fill="none" stroke="#0066B3" stroke-width="8"/>
+          <rect width="128" height="96" rx="14" fill="#0066B3"/>
+          <rect y="40" width="128" height="8" fill="#0080D4"/>
+          <rect x="54" y="34" width="20" height="20" rx="4" fill="#D97706"/>
+        </g>
+        <g transform="translate(290 62)">
+          <rect width="120" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+          <g stroke="#CBD5E1" stroke-width="5" stroke-linecap="round">
+            <line x1="20" y1="30" x2="72" y2="30"/>
+            <line x1="20" y1="56" x2="72" y2="56"/>
+            <line x1="20" y1="82" x2="72" y2="82"/>
+            <line x1="20" y1="108" x2="72" y2="108"/>
+          </g>
+          <g stroke="#0080D4" stroke-width="5" stroke-linecap="round">
+            <line x1="86" y1="30" x2="100" y2="30"/>
+            <line x1="86" y1="56" x2="100" y2="56"/>
+            <line x1="86" y1="82" x2="100" y2="82"/>
+            <line x1="86" y1="108" x2="100" y2="108"/>
+          </g>
+        </g>
+        <g transform="translate(456 86)">
+          <rect width="56" height="100" rx="11" fill="#FFFFFF" stroke="#0080D4" stroke-width="3"/>
+          <rect x="9" y="14" width="38" height="62" rx="3" fill="#E8F4FD"/>
+          <rect x="14" y="24" width="26" height="12" rx="6" fill="#D97706"/>
+          <rect x="16" y="44" width="26" height="12" rx="6" fill="#0080D4"/>
+          <circle cx="28" cy="87" r="4" fill="#0080D4"/>
+        </g>
+      </svg>
+    </div>
+
+    <p>Owing money in a business doesn't feel like personal debt. Payroll is due while a client still hasn't paid, and other people are counting on you. Business Debtors Anonymous was set up for exactly that. We went through what Debtors Anonymous says about BDA and sponsorship on its US and UK websites, and linked to each page so you can read it in full.</p>
+
+    <h2>What is BDA?</h2>
+
+    <p><a href="https://debtorsanonymous.org/getting-started/business-debtors-anonymous/" target="_blank" rel="noopener">DA's own page on BDA</a> calls it a "distinct and dynamic but not separate part of D.A." It was created for members who own businesses, including sole proprietors, so they can help each other apply the program's principles and BDA's tools to their work.</p>
+
+    <p>Because BDA is part of DA, there's no separate membership. DA's Third Tradition says the only requirement for membership is a desire to stop incurring unsecured debt. <a href="https://debtorsanonymous.org.uk/business-debtors/" target="_blank" rel="noopener">DA's UK site</a> adds that this applies to business and personal debt alike, and that paying your bills on the terms you agreed isn't debting. It also says BDA meetings are about the business, and suggests bringing personal debt to regular DA groups.</p>
+
+    <h2>How to get started in BDA</h2>
+
+    <p>DA's BDA page suggests a few first actions, based on what has worked for members:</p>
+
+    <ul>
+      <li>Stop incurring unsecured business debt, one day at a time.</li>
+      <li>Go to meetings regularly.</li>
+      <li>Get phone numbers from other members and call them with questions.</li>
+      <li>Get a sponsor and start working the Twelve Steps.</li>
+      <li>Keep your numbers, meaning a written record of what comes in and what goes out.</li>
+      <li>Get a Pressure Relief Group, and bring at least one month of your numbers to the first one.</li>
+    </ul>
+
+    <p>Some BDA meetings are set up for newcomers and walk through DA's Steps and tools from the beginning.</p>
+
+    <h2>What a sponsor does in BDA</h2>
+
+    <p>BDA describes a sponsor as someone with more experience in the Twelve Steps who practices BDA's principles in their personal or business life.</p>
+
+    <p>DA's pamphlet on <a href="https://debtorsanonymous.org/download/sponsorship/?wpdmdl=853" target="_blank" rel="noopener">sponsorship</a> explains why most members want one. Asking questions at meetings usually isn't enough. You need someone to talk to between meetings who knows your situation. There are no written rules about what a sponsor can and can't do, and each one decides how available to be.</p>
+
+    <p>In practice, a sponsor shares their own experience and makes suggestions. They take you through the Steps, explain the program and help you see your own debting patterns. You can call them before and after a hard task, which DA calls bookending. If you both agree, they can also sit on your Pressure Relief Group.</p>
+
+    <p>The pamphlet is just as clear about what a sponsor isn't. They won't bail you out of debt, and they aren't your therapist, lawyer, investment advisor or banker. They offer suggestions rather than orders, and the decisions stay yours. For the step work itself, BDA points to the <em>Twelve Steps Study Guide for D.A. and B.D.A.</em>, which you can work through with a sponsor or a step study group.</p>
+
+    <h2>What a Pressure Relief Group is</h2>
+
+    <p>Many people come into BDA under heavy financial pressure, with unpaid bills, creditors calling and taxes owed. A Pressure Relief Group is two members with experience in the Steps who sit down with you, look at your numbers and offer hope, possible options and solutions based on what worked for them.</p>
+
+    <p>Your sponsor doesn't have to be one of the two. DA's pamphlet leaves that up to you, though it suggests checking your reasons if you'd rather keep your sponsor out of it. There can be good reasons too, like making room for a member who really understands your situation. Our post on <a href="/blog/what-is-debtors-anonymous/">how Debtors Anonymous works</a> goes into Pressure Relief Groups in more detail.</p>
+
+    <h2>The tools of BDA</h2>
+
+    <p>BDA has its own tools for running a business, on top of DA's. These are a few of them, and the full list is on DA's BDA page:</p>
+
+    <ul>
+      <li>Keep business and personal money in separate accounts and records.</li>
+      <li>Write a one-year business plan with goals you can measure.</li>
+      <li>Keep clean, current records, with every tax and bill due date on your calendar.</li>
+      <li>Pay yourself a salary, including benefits, sick days and vacation.</li>
+      <li>Know the overhead and the profit margin on everything you sell.</li>
+      <li>Put every business agreement in writing.</li>
+      <li>Bookend before and after big commitments and hard decisions.</li>
+    </ul>
+
+    <p>One tool is a good reminder for anyone who has handed their finances to someone else. The accountants, lawyers and consultants who work for you aren't your Higher Power, and you're still the one in charge of your business. DA's page also mentions that some BDA members go to Spiritually Sustainable Earning meetings.</p>
+
+    <h2>How to find BDA meetings and a sponsor</h2>
+
+    <p><a href="https://debtorsanonymous.org/meeting-info/" target="_blank" rel="noopener">DA's online directory</a> lists BDA meetings, including ones held by video, phone or email. In the UK, the <a href="https://debtorsanonymous.org.uk/meetings-list" target="_blank" rel="noopener">DA meetings list</a> also marks which ones focus on BDA.</p>
+
+    <p>If you'd like somewhere to start, these are open BDA meetings on Zoom that welcome newcomers. We checked each one on DA's directory on December 3, 2026, but meetings change, so look at the listing before you go.</p>
+
+    <ul>
+      <li><a href="https://www.debtorsanonymous.org/meeting-search-detail/?mid=3029" target="_blank" rel="noopener">Thursday BDA Zoom</a>: Thursdays, 6:45 to 8 p.m. UK time, with a different focus each week of the month, like the Steps, the tools or a Tradition.</li>
+      <li><a href="https://www.debtorsanonymous.org/meeting-search-detail/?mid=3104" target="_blank" rel="noopener">Menlo Park BDA</a>: Tuesdays, noon to 1 p.m. Pacific time.</li>
+      <li><a href="https://www.debtorsanonymous.org/meeting-search-detail/?mid=3267" target="_blank" rel="noopener">Front Range BDA</a>: Saturdays, 9 to 10:15 a.m. Mountain time.</li>
+      <li><a href="https://www.debtorsanonymous.org/meeting-search-detail/?mid=3434" target="_blank" rel="noopener">Miami International BDA</a>: Saturdays, 10:30 to 11:30 a.m. Eastern time. You can also join by phone.</li>
+    </ul>
+
+    <p>Finding a sponsor works the way it does in the rest of DA. You have to ask someone. DA's pamphlet suggests choosing a member whose recovery you admire and who you feel comfortable talking to, and they don't need to be in the same situation as you. Sponsorship isn't a lifelong commitment, so if it stops working, either of you can end it.</p>
+
+    <h2>BDA workshops and recordings</h2>
+
+    <p>DA's BDA committee runs online workshops for business owners, and they're open to anyone. This year it held a two-part workshop in March on working the Steps with the <em>Twelve Steps Study Guide for D.A. and B.D.A.</em>, where people wrote their answers and shared them with the group. In October it ran one on believing in your business vision and trusting your Higher Power, using BDA's Steps, tools and Pressure Relief Groups.</p>
+
+    <p>You can watch the March workshop for free, in <a href="https://drive.google.com/file/d/1HW3_ObZej1sEN-lZZMFN_uvTz12jUZSW/view" target="_blank" rel="noopener">Part 1</a> and <a href="https://drive.google.com/file/d/1zPaZXGHp4wXHbbCdLdygKCh78bk00C-_/view" target="_blank" rel="noopener">Part 2</a>. Both are listed on <a href="https://debtorsanonymous.org/2025-2026-conference-year/" target="_blank" rel="noopener">DA's recordings page for 2025-2026</a>. If you'd rather listen, the <a href="https://debtorsanonymous.org/2024-2025-conference-year/" target="_blank" rel="noopener">2024-2025 page</a> has all three parts of DA's BDA Speaker Series from early 2025. DA's 50th anniversary convention also had a Business Debtors Anonymous session, which we linked to in our post on <a href="/blog/da-convention-recordings-and-gatherings/">DA's convention talks</a>.</p>
+
+    <p>New workshops go up on <a href="https://debtorsanonymous.org/events-and-news/" target="_blank" rel="noopener">DA's events page</a>, usually with a Zoom link and a flyer.</p>
+
+    <h2>Where an AI sponsor comes in</h2>
+
+    <p>An AI sponsor isn't the kind DA has in mind. It has no recovery of its own, and it doesn't replace your sponsor, your Pressure Relief Group or a meeting. It's there for the hours in between, like the night before a hard call with a creditor, or the weeks before you've found someone to ask.</p>
+
+    <p>AI Sponsor knows BDA by name. You can choose Business Debtors Anonymous as your program when you sign up, and it understands what running a business involves, like payroll, credit lines, paying contractors and people depending on you. It works the program's tools with you, like keeping your numbers and staying solvent one day at a time. It won't give investment, tax, debt settlement or bankruptcy advice, and when you need a professional, it'll say so. It can also find BDA meetings online, from DA's own directory, and tell you when they start in your time zone. Of the AI sponsor apps we've compared, it's the only one that covers BDA.</p>
+
+    <p>It works on WhatsApp, so you don't need another app. It isn't affiliated with Debtors Anonymous. DA's Sixth Tradition says a DA group should never endorse an outside enterprise, and that includes us.</p>
+
+    <p>If you are in crisis, call or text 988, or text HOME to 741741.</p>
+
+    <p class="checked">We checked every source on its own website on December 3, 2026, and linked to each one so you can read it in full.</p>
+
+    <p><em>If you'd like to read more, try <a href="/blog/what-is-debtors-anonymous/">how Debtors Anonymous works</a>, <a href="/blog/what-is-underearners-anonymous/">what Underearners Anonymous is</a> or <a href="/blog/what-does-a-12-step-sponsor-do/">what a 12-step sponsor does</a>.</em></p>
+
+    <div class="article-cta">
+      <h3>Someone who gets the business side</h3>
+      <p>A private companion for BDA and DA, and for AA, NA, Al-Anon, UA and more. It knows your program, remembers what you tell it and answers whenever you need it. Use it alongside your sponsor and your meetings. For every subscription sold, we give one away to someone who can't afford it.</p>
+      <a class="btn" href="/ai-sponsor-registration.html">Get your AI sponsor</a>
+    </div>
+
+  </article>
+</main>
+
+<footer>
+  <a href="/" class="footer-logo">AI Sponsor</a>
+  <nav class="footer-nav">
+    <a href="/#how" class="footer-nav-link">How It Works</a>
+    <a href="/#pricing" class="footer-nav-link">Pricing</a>
+    <a href="/#faq" class="footer-nav-link">FAQ</a>
+    <a href="/blog/" class="footer-nav-link">Blog</a>
+    <a href="/ai-sponsor-registration.html" class="footer-nav-link">Get Started</a>
+    <a href="/privacy" class="footer-nav-link">Privacy</a>
+    <a href="/terms" class="footer-nav-link">Terms</a>
+    <a href="#" class="footer-nav-link" onclick="AISCookieConsent.reset({clarity:true});return false;">Cookie preferences</a>
+  </nav>
+  <p class="footer-disclaimer">AI Sponsor is a private product and is not affiliated with, endorsed by, or connected to Alcoholics Anonymous, Narcotics Anonymous, Overeaters Anonymous, Underearners Anonymous, Debtors Anonymous, Adult Children of Alcoholics, or any 12-step program or organization. If you are in crisis, please contact the Crisis Text Line (text HOME to 741741) or call 988.</p>
+</footer>
+<div style="background:#060E1A;text-align:center;padding:16px 24px;border-top:1px solid rgba(255,255,255,.06);">
+  <p style="font-size:12px;color:rgba(255,255,255,.25);">&copy; 2026 Conscious LLC. All rights reserved.</p>
+  <p style="font-size:12px;color:rgba(255,255,255,.25);">AI Sponsor is a service of Conscious LLC.</p>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://getaisponsor.com/blog/what-is-business-debtors-anonymous/#post",
+      "headline": "What is Business Debtors Anonymous (BDA), and how does a sponsor help?",
+      "description": "What Business Debtors Anonymous is, what a BDA sponsor and a Pressure Relief Group do, BDA's tools, and how to find BDA meetings online, from DA's own pages.",
+      "url": "https://getaisponsor.com/blog/what-is-business-debtors-anonymous/",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://getaisponsor.com/#org",
+        "name": "AI Sponsor",
+        "url": "https://getaisponsor.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://getaisponsor.com/#org",
+        "name": "AI Sponsor",
+        "url": "https://getaisponsor.com/",
+        "logo": "https://getaisponsor.com/logo.png"
+      },
+      "isPartOf": {
+        "@id": "https://getaisponsor.com/blog/#blog",
+        "name": "AI Sponsor Blog",
+        "url": "https://getaisponsor.com/blog/"
+      },
+      "mainEntityOfPage": "https://getaisponsor.com/blog/what-is-business-debtors-anonymous/",
+      "image": "https://getaisponsor.com/logo.png",
+      "about": [
+        { "@type": "Thing", "name": "Business Debtors Anonymous" },
+        { "@type": "Organization", "name": "Debtors Anonymous", "sameAs": "https://debtorsanonymous.org/" },
+        { "@type": "Thing", "name": "12-step sponsorship" }
+      ],
+      "citation": [
+        { "@type": "CreativeWork", "name": "What is Business Debtors Anonymous (B.D.A.)?", "url": "https://debtorsanonymous.org/getting-started/business-debtors-anonymous/" },
+        { "@type": "CreativeWork", "name": "Sponsorship (D.A. Conference-Approved Literature)", "url": "https://debtorsanonymous.org/download/sponsorship/?wpdmdl=853" },
+        { "@type": "CreativeWork", "name": "Business Debtors Anonymous (BDA), Debtors Anonymous UK", "url": "https://debtorsanonymous.org.uk/business-debtors/" },
+        { "@type": "CreativeWork", "name": "The Twelve Steps and Twelve Traditions of Debtors Anonymous", "url": "https://debtorsanonymous.org/getting-started/12-steps-12-traditions/" },
+        { "@type": "CreativeWork", "name": "2025-2026 Conference Year recordings (BDA Step-Study Webinar Parts 1 and 2)", "url": "https://debtorsanonymous.org/2025-2026-conference-year/" },
+        { "@type": "CreativeWork", "name": "2024-2025 Conference Year recordings (BDA Speaker Series Parts 1 to 3)", "url": "https://debtorsanonymous.org/2024-2025-conference-year/" },
+        { "@type": "CreativeWork", "name": "D.A. Events and News", "url": "https://debtorsanonymous.org/events-and-news/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Business Debtors Anonymous?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Business Debtors Anonymous (BDA) is the part of Debtors Anonymous for people who own a business, including the self-employed. It isn't a separate fellowship, so there's nothing extra to join. Members work DA's Twelve Steps with a sponsor who has more experience with them, and use BDA's own tools to run their business without taking on unsecured debt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a separate membership for BDA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. BDA is part of Debtors Anonymous, so there's no separate membership. DA's Third Tradition says the only requirement for membership is a desire to stop incurring unsecured debt, and that covers business debt as well as personal debt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a sponsor do in BDA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A BDA sponsor is a member with more experience in the Twelve Steps who practices BDA's principles in their personal or business life. They share their own experience, make suggestions, take you through the Steps and can be someone to call before and after a hard task. They won't bail you out of debt, and they aren't a therapist, lawyer, investment advisor or banker."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a Pressure Relief Group in BDA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Pressure Relief Group is two members with experience in the Steps who sit down with you, look at your numbers and offer hope, possible options and solutions based on what worked for them. DA suggests bringing at least one month of your income and expenses to the first one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I find BDA meetings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Debtors Anonymous's online directory at debtorsanonymous.org lists BDA meetings, including ones held by video, phone or email. In the UK, the DA meetings list also marks which ones focus on BDA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there BDA workshops or recordings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. DA's BDA committee runs online workshops for business owners that are open to anyone. Recordings of its March 2026 step-study workshop and its 2025 BDA Speaker Series are free on debtorsanonymous.org, and new workshops are posted on DA's events page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an AI sponsor for Business Debtors Anonymous?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AI Sponsor lets you choose Business Debtors Anonymous as your program. It understands what running a business involves, like payroll, credit lines and paying contractors, works the program's tools with you, finds BDA meetings online from DA's own directory and works on WhatsApp. It doesn't replace a sponsor, a Pressure Relief Group or meetings, and it isn't affiliated with Debtors Anonymous."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AI Sponsor", "item": "https://getaisponsor.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://getaisponsor.com/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "What is Business Debtors Anonymous?", "item": "https://getaisponsor.com/blog/what-is-business-debtors-anonymous/" }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

@@ -504,6 +504,7 @@ window.AIS_I18N.de = Object.assign(window.AIS_I18N.de || {}, {
 /* Homepage links to the blog: program cards + the line under the FAQ (26 Nov 2026). */
 window.AIS_I18N.de = Object.assign(window.AIS_I18N.de || {}, {
  "Read more about DA": "Mehr über DA lesen",
+ "Read more about BDA": "Mehr über BDA lesen",
  "Read more about UA": "Mehr über UA lesen",
  "Read more about AA": "Mehr über AA lesen",
  "Read more about OA": "Mehr über OA lesen",
