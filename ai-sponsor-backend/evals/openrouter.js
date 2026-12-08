@@ -21,13 +21,14 @@
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
 
 /* Dollars per million tokens, read on each model's OpenRouter page on
-   4 Dec 2026. A model that is not listed still runs; its cost shows as
+   4 Dec 2026 (Granite on 8 Dec 2026). A model that is not listed still runs; its cost shows as
    unknown unless --price-in and --price-out are given, or OpenRouter
    reports the cost of the call itself. */
 const PRICES = {
   'qwen/qwen3.5-9b': { input: 0.07644, output: 0.11172 },
   'mistralai/ministral-8b-2512': { input: 0.15, output: 0.15 },
   'mistralai/ministral-3b-2512': { input: 0.1, output: 0.1 },
+  'ibm-granite/granite-4.2-8b': { input: 0.06, output: 0.15 },
 };
 
 /* Text of an Anthropic content value: a string, or a list of blocks. */
