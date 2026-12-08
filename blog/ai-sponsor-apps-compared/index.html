@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Site language: shows this article in the language the visitor chose on the
+       homepage or sign-up (?lang= or their saved choice), English otherwise.
+       See i18n.js. -->
+  <script src="/i18n.js?v=de6d3f3f71" data-i18n-extra="blogpost"></script>
+
+  <!-- Cookie consent gate. GA4, the Meta pixel, the OpenAI ads pixel and Clarity
+       all load through this instead of firing on their own: nothing sets a
+       cookie until somebody has actually accepted. See /cookie-consent.js. -->
+  <script src="/cookie-consent.js?v=de6d3f3f71"></script>
+  <script>AISCookieConsent.init({ clarity: true });</script>
+
+  <!-- HYROS Universal Tracking Script -->
+  <script>
+    var head = document.head;
+    var script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = "https://215466.t.hyros.com/v1/lst/universal-script?ph=395a23f1c62bf26a497b91f272b6fc6b27906736d5a140cd7a9e220d722c2456&tag=!ai_sponsor&ref_url=" + encodeURI(document.URL);
+    head.appendChild(script);
+  </script>
+
+  <!-- Attribution: first touch wins. See /blog/index.html for the full note. -->
+  <script>
+  (function(){
+    try{
+      if (localStorage.getItem('ais_attr')) return;
+      var p = new URLSearchParams(location.search);
+      var refHost = '';
+      try {
+        if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./,'');
+      } catch(e){}
+      if (refHost && refHost === location.hostname.replace(/^www\./,'')) refHost = '';
+      localStorage.setItem('ais_attr', JSON.stringify({
+        utmSource:   p.get('utm_source')   || '',
+        utmMedium:   p.get('utm_medium')   || '',
+        utmCampaign: p.get('utm_campaign') || '',
+        referrer:    refHost,
+        landing:     location.pathname,
+        at:          new Date().toISOString()
+      }));
+    }catch(e){}
+  })();
+  </script>
+  <!-- Attribution, THIS visit. ais_attr above is the first visit and never
+       changes. ais_visit is the visit that brought them this time: rewritten
+       whenever they arrive from outside the site, kept while they click
+       around, so a sign-up weeks after the first visit can say what brought
+       them back (Matt asked, 12 Nov 2026). Coming back from Stripe's checkout
+       is not a new visit. Also adds the first page's English title, read from
+       og:title because the language switcher translates <title> but not the
+       meta tag, so the team reads "Blog: What is Debtors Anonymous", not a
+       URL. The source, not the person: no PII. -->
+  <script>
+  (function(){
+    try{
+      var self = location.hostname.replace(/^www\./,'');
+      var refHost = '';
+      try { if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./,''); } catch(e){}
+      var p = new URLSearchParams(location.search);
+      var fromStripe = /(^|\.)stripe\.com$/.test(refHost) || p.has('payment');
+      var visit = null;
+      if (refHost !== self && !fromStripe) {
+        var src = p.get('utm_source') || '';
+        visit = {
+          utmSource:   src,
+          utmMedium:   p.get('utm_medium')   || '',
+          utmCampaign: p.get('utm_campaign') || '',
+          referrer:    refHost,
+          landing:     location.pathname,
+          at:          new Date().toISOString()
+        };
+        localStorage.setItem('ais_visit', JSON.stringify(visit));
+      }
+      document.addEventListener('DOMContentLoaded', function(){
+        try {
+          var m = document.querySelector('meta[property="og:title"]');
+          var title = m ? String(m.getAttribute('content') || '').slice(0, 120) : '';
+          if (!title) return;
+          var a = JSON.parse(localStorage.getItem('ais_attr') || 'null');
+          if (a && !a.title && a.landing === location.pathname && Date.now() - Date.parse(a.at) < 600000) {
+            a.title = title;
+            localStorage.setItem('ais_attr', JSON.stringify(a));
+          }
+          if (visit) { visit.title = title; localStorage.setItem('ais_visit', JSON.stringify(visit)); }
+        } catch(e){}
+      });
+    }catch(e){}
+  })();
+  </script>
+  <title>Best AI Sponsor App? 8 AI Sponsor Apps Compared | AI Sponsor</title>
+  <meta name="description" content="We compared 8 AI sponsor apps, from AI Sponsor on WhatsApp to OpenRecovery and Twelva: programs, meetings, voice, prices and whether any is free.">
+  <link rel="canonical" href="https://getaisponsor.com/blog/ai-sponsor-apps-compared/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Sponsor">
+  <meta property="og:title" content="Best AI sponsor app? We compared 8 AI sponsor apps">
+  <meta property="og:description" content="AI Sponsor and 7 other AI sponsor apps side by side: what each one does, which programs it covers, what it costs and whether there's a free one.">
+  <meta property="og:url" content="https://getaisponsor.com/blog/ai-sponsor-apps-compared/">
+  <meta property="og:image" content="https://getaisponsor.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:modified_time" content="2026-12-08">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Best AI sponsor app? We compared 8 AI sponsor apps">
+  <meta name="twitter:description" content="AI Sponsor and 7 other AI sponsor apps side by side: what each one does, which programs it covers, what it costs and whether there's a free one.">
+  <meta name="twitter:image" content="https://getaisponsor.com/og-card.png">
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css?v=de6d3f3f71">
+
+  <!-- A comparison post: one short section per app, then a small table that
+       fits a 305px phone without scrolling sideways. -->
+  <style>
+    .art { margin: 8px 0 28px; border-radius: 16px; overflow: hidden; background: var(--blue-pale); }
+    .art svg { display: block; width: 100%; height: auto; }
+    .checked { font-size: 14px; color: var(--sub); font-style: italic; }
+    .article h2 a, .article h3 a { color: var(--blue); }
+    .cmp-wrap { margin: 18px 0 28px; }
+    .cmp { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; table-layout: fixed; }
+    .cmp th, .cmp td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+    .cmp th { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--sub); }
+    .cmp th:first-child, .cmp td:first-child { width: 30%; font-weight: 600; color: var(--navy); }
+    .cmp th:last-child, .cmp td:last-child { width: 28%; }
+    .cmp tr.ours td { background: var(--blue-pale); }
+    .cmp td:first-child, .cmp td:last-child { overflow-wrap: normal; }
+    @media (max-width: 380px) {
+      .cmp { font-size: 12.5px; }
+      .cmp th, .cmp td { padding: 9px 4px; }
+      .cmp th:first-child, .cmp td:first-child { width: 36%; }
+      .cmp th:last-child, .cmp td:last-child { width: 27%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="nav-logo">AI Sponsor</a>
+  <div class="nav-right">
+    <a href="/blog/" class="nav-link">Blog</a>
+    <a href="/#pricing" class="nav-link">Pricing</a>
+    <a href="/#faq" class="nav-link">FAQ</a>
+    <a href="/ai-sponsor-registration.html" class="nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="article">
+
+    <div class="breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; AI sponsor apps compared
+    </div>
+
+    <h1>Best AI sponsor app? We compared 8 AI sponsor apps</h1>
+
+    <div class="byline"><span>By the <strong>AI Sponsor team</strong></span> <span class="sep">&bull;</span> <span>Published <time datetime="2026-12-08">December 8, 2026</time></span> <span class="sep">&bull;</span> <span>5 min read</span></div>
+
+    <div class="answer">
+      <div class="answer-label">The short answer</div>
+      <p>An AI sponsor app is something you can message about your recovery at any hour. We compared eight: AI Sponsor, Alchie AI, My AI Sponsor, OpenRecovery, Second Sponsor, SoberAI, Sunflower and Twelva. Most cost between nothing and about $10 a month. AI Sponsor is the one that works on WhatsApp, by text or voice message, across 11 programs. None of them replaces a human sponsor.</p>
+    </div>
+
+    <!-- Illustration drawn for this post. No app logos or screenshots. -->
+    <div class="art" role="img" aria-label="Illustration of three phones side by side, each showing a chat">
+    <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="640" height="220" fill="#E8F4FD"/>
+      <circle cx="590" cy="24" r="64" fill="#D6EAF8"/>
+      <circle cx="40" cy="206" r="56" fill="#D6EAF8"/>
+      <g transform="translate(150 30)">
+      <rect width="96" height="164" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+      <rect x="14" y="28" width="56" height="18" rx="9" fill="#E2E8F0"/>
+      <rect x="30" y="56" width="52" height="18" rx="9" fill="#0080D4"/>
+      <rect x="14" y="84" width="44" height="18" rx="9" fill="#E2E8F0"/>
+      </g>
+      <g transform="translate(272 18)">
+      <rect width="96" height="176" rx="16" fill="#FFFFFF" stroke="#0066B3" stroke-width="3"/>
+      <rect x="14" y="30" width="60" height="18" rx="9" fill="#E2E8F0"/>
+      <rect x="24" y="58" width="58" height="18" rx="9" fill="#0066B3"/>
+      <rect x="14" y="86" width="50" height="18" rx="9" fill="#E2E8F0"/>
+      <rect x="34" y="114" width="48" height="18" rx="9" fill="#0066B3"/>
+      </g>
+      <g transform="translate(394 30)">
+      <rect width="96" height="164" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+      <rect x="14" y="28" width="48" height="18" rx="9" fill="#E2E8F0"/>
+      <rect x="28" y="56" width="54" height="18" rx="9" fill="#D97706"/>
+      <rect x="14" y="84" width="58" height="18" rx="9" fill="#E2E8F0"/>
+      </g>
+    </svg>
+    </div>
+
+    <h2><a href="/">AI Sponsor (ours)</a></h2>
+    <p><a href="/">AI Sponsor</a> is an AI sponsor you text on WhatsApp, the same way you'd text a friend. There's nothing to download, and it answers at any hour.</p>
+    <ul>
+      <li>Send a text or a voice message. It replies with a voice message of its own, in a voice you pick.</li>
+      <li>It knows 11 programs: AA, NA, Al-Anon, OA, DA, BDA, UA, GA, ACA, SLAA and WA.</li>
+      <li>Ask for a meeting and it sends real online meetings from your program's own directory, with start times where you live. That works for 10 of the 11 programs. For GA, it points you to GA's official meeting finder.</li>
+      <li>At sign-up you tell it your program, where you are in recovery and what you hope for. You give it a name and choose how it should be with you.</li>
+      <li>It remembers what you've told it, keeps track of where you are in the Steps, and sends you a short note on your week every Sunday.</li>
+      <li>It talks with you in 17 languages, including English, Spanish, Portuguese, French and German, by text or voice.</li>
+      <li>If you're in crisis, it gives you crisis lines like 988.</li>
+      <li>Your conversations are <a href="/privacy">encrypted when they're stored</a>. Nothing is sold or used for advertising, and you can delete everything whenever you want.</li>
+      <li>It's $5 a month or $49 a year after 30 days free, voice included. For every subscription sold, we give one free to someone who can't afford it.</li>
+    </ul>
+    <p>It's for the hours in between, like the middle of the night or the day you've already called your sponsor three times. It doesn't replace a human sponsor, meetings or a therapist (see <a href="/blog/what-does-a-12-step-sponsor-do/">what a 12-step sponsor does</a>). It's for adults 18 and over and isn't affiliated with AA or any fellowship.</p>
+
+    <h3>What we're working on next</h3>
+    <ul>
+      <li>Connecting members with human sponsors and fellows in their own program, so the conversation you start with AI Sponsor leads you to people who've worked the same steps.</li>
+      <li>Our own small AI model, built specifically for 12-step programs, so the support fits your program even more closely.</li>
+    </ul>
+
+    <h2>What other AI sponsor apps are there?</h2>
+    <p>Next to AI Sponsor, we looked at seven other AI sponsor apps, listed alphabetically.</p>
+
+    <h3><a href="https://newcomerskeepcoming.org/alchie-ai-%2F-alchie-al" target="_blank" rel="noopener">Alchie AI</a></h3>
+    <ul>
+      <li>An AA chatbot that runs inside ChatGPT, made by Newcomers Keep Coming (NKC), a group that runs an AA meeting on Zoom.</li>
+      <li>Focused on AA and the Twelve Steps, and it points you to NKC's own Zoom meeting.</li>
+      <li>NKC says it isn't a replacement for a real-life sponsor, meetings or therapy. Its page lists no price and asks for 7th Tradition contributions to keep the meeting going.</li>
+    </ul>
+
+    <h3><a href="https://myaiaasponsor.com/" target="_blank" rel="noopener">My AI Sponsor</a></h3>
+    <ul>
+      <li>Built for AA. It runs in your web browser, so there's nothing to install.</li>
+      <li>Text chat with the AI, plus voice calls on a separate plan.</li>
+      <li>An AA meeting finder by location, and a free plan with five AI messages a day.</li>
+    </ul>
+
+    <h3><a href="https://www.openrecovery.com/recovery-mobile-app" target="_blank" rel="noopener">OpenRecovery</a></h3>
+    <ul>
+      <li>An iPhone and Android app with an AI assistant named Kai that you can type or talk to.</li>
+      <li>Lists 27 fellowships, plus SMART Recovery and CBT.</li>
+      <li>Free to download and use, with a Premium plan, plus Communities where you can connect with real people.</li>
+    </ul>
+
+    <h3><a href="https://secondsponsor.ai" target="_blank" rel="noopener">Second Sponsor</a></h3>
+    <ul>
+      <li>An iPhone and Android app built around 12-step recovery, free on the App Store.</li>
+      <li>Daily check-ins, 12-step progress tracking and voice calls with the AI.</li>
+      <li>GPS check-ins to confirm you went to a meeting. It's also offered to sober living houses, treatment centers and drug courts.</li>
+    </ul>
+
+    <h3><a href="https://apps.apple.com/us/app/id6502186815" target="_blank" rel="noopener">SoberAI</a></h3>
+    <ul>
+      <li>An iPhone and iPad app for anyone who wants to manage their drinking.</li>
+      <li>You pick your AI sponsor's style, from a compassionate listener to a strict motivator or a guide through the Twelve Steps.</li>
+      <li>Paid by subscription, with extra credit packs sold separately.</li>
+    </ul>
+
+    <h3><a href="https://apps.apple.com/us/app/id1547099435" target="_blank" rel="noopener">Sunflower</a></h3>
+    <ul>
+      <li>A sobriety tracker for iPhone and Android, for quitting alcohol, nicotine, weed and other substances.</li>
+      <li>It comes with an AI sponsor named Sam. Unlimited messages with Sam need a subscription.</li>
+      <li>It has an online community and a support group, and its App Store page lists AA and NA meetings on Zoom.</li>
+    </ul>
+
+    <h3><a href="https://twelva.app/" target="_blank" rel="noopener">Twelva</a></h3>
+    <ul>
+      <li>A recovery companion for iPhone and Android that doesn't assume the Twelve Steps.</li>
+      <li>It supports the Steps alongside Al-Anon, SMART Recovery, Refuge Recovery and a secular path.</li>
+      <li>The free version comes with usage limits, and Twelva Plus adds unlimited messages.</li>
+    </ul>
+
+    <h2>How much does an AI sponsor app cost, and is there a free one?</h2>
+    <p>Where a price comes from an app store, it's the US price.</p>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th scope="col">App</th><th scope="col">Price</th><th scope="col">Free option</th></tr>
+        </thead>
+        <tbody>
+          <tr class="ours"><td><a href="/">AI Sponsor (ours)</a></td><td>$5/month or $49/year</td><td>30 days free</td></tr>
+          <tr><td>Alchie AI</td><td>No price listed</td><td>Runs inside ChatGPT</td></tr>
+          <tr><td>My AI Sponsor</td><td>$9.99/month or $79.99/year; voice calls $19.99/month</td><td>5 AI messages a day; 15-day trial</td></tr>
+          <tr><td>OpenRecovery</td><td>Premium $9.99/month</td><td>Free to use</td></tr>
+          <tr><td>Second Sponsor</td><td>Free on the App Store</td><td>No in-app purchases listed</td></tr>
+          <tr><td>SoberAI</td><td>$9/month, or $39.99 to $89 a year; $4 credit packs</td><td>None stated</td></tr>
+          <tr><td>Sunflower</td><td>$2.95 to $44.95 in-app</td><td>Unlimited chat with Sam is paid</td></tr>
+          <tr><td>Twelva</td><td>$4.99/month or about $36/year</td><td>Free with usage limits</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>So yes, there are free AI sponsor apps, though some free plans limit how many messages you can send. Ours has one plan, with voice included.</p>
+    <p class="checked">We read each app's own website or app store page on December 8, 2026. Prices change, so check the app's own page before you pay.</p>
+
+    <p>If you're looking for an AI sponsor for AA, NA, Al-Anon or any of the 11 programs, and you'd rather text than download another app, try AI Sponsor.</p>
+
+    <p>If you are in crisis, call or text 988, or text HOME to 741741.</p>
+
+    <div class="article-cta">
+      <h3>Meet your AI sponsor tonight</h3>
+      <p>Pick your program, give it a name and send your first message on WhatsApp. Your card is saved at sign-up and the first charge comes on day 31. Cancel before then and you pay nothing.</p>
+      <a class="btn" href="/ai-sponsor-registration.html">Start free for 30 days</a>
+    </div>
+
+    <p><em>If you'd like to read more, try <a href="/blog/ai-sponsor-on-whatsapp/">how an AI sponsor on WhatsApp works</a>, <a href="/blog/what-is-an-ai-sponsor/">what an AI sponsor is good at</a> or <a href="/blog/what-does-a-12-step-sponsor-do/">what a 12-step sponsor does</a>.</em></p>
+
+  </article>
+</main>
+
+<footer>
+  <a href="/" class="footer-logo">AI Sponsor</a>
+  <nav class="footer-nav">
+    <a href="/#how" class="footer-nav-link">How It Works</a>
+    <a href="/#pricing" class="footer-nav-link">Pricing</a>
+    <a href="/#faq" class="footer-nav-link">FAQ</a>
+    <a href="/blog/" class="footer-nav-link">Blog</a>
+    <a href="/ai-sponsor-registration.html" class="footer-nav-link">Get Started</a>
+    <a href="/privacy" class="footer-nav-link">Privacy</a>
+    <a href="/terms" class="footer-nav-link">Terms</a>
+    <a href="#" class="footer-nav-link" onclick="AISCookieConsent.reset({clarity:true});return false;">Cookie preferences</a>
+  </nav>
+  <p class="footer-disclaimer">AI Sponsor is a private product and is not affiliated with, endorsed by, or connected to Alcoholics Anonymous, Narcotics Anonymous, Overeaters Anonymous, Underearners Anonymous, Debtors Anonymous, Adult Children of Alcoholics, or any 12-step program or organization. If you are in crisis, please contact the Crisis Text Line (text HOME to 741741) or call 988.</p>
+</footer>
+<div style="background:#060E1A;text-align:center;padding:16px 24px;border-top:1px solid rgba(255,255,255,.06);">
+  <p style="font-size:12px;color:rgba(255,255,255,.25);">&copy; 2026 Conscious LLC. All rights reserved.</p>
+  <p style="font-size:12px;color:rgba(255,255,255,.25);">AI Sponsor is a service of Conscious LLC.</p>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://getaisponsor.com/blog/ai-sponsor-apps-compared/#post",
+      "headline": "Best AI sponsor app? We compared 8 AI sponsor apps",
+      "description": "We compared 8 AI sponsor apps, from AI Sponsor on WhatsApp to OpenRecovery and Twelva: programs, meetings, voice, prices and whether any is free.",
+      "url": "https://getaisponsor.com/blog/ai-sponsor-apps-compared/",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://getaisponsor.com/#org",
+        "name": "AI Sponsor",
+        "url": "https://getaisponsor.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://getaisponsor.com/#org",
+        "name": "AI Sponsor",
+        "url": "https://getaisponsor.com/",
+        "logo": "https://getaisponsor.com/logo.png"
+      },
+      "isPartOf": {
+        "@id": "https://getaisponsor.com/blog/#blog",
+        "name": "AI Sponsor Blog",
+        "url": "https://getaisponsor.com/blog/"
+      },
+      "mainEntityOfPage": "https://getaisponsor.com/blog/ai-sponsor-apps-compared/",
+      "image": "https://getaisponsor.com/logo.png",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "AI sponsor apps for 12-step recovery"
+        }
+      ],
+      "mentions": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "AI Sponsor",
+          "url": "https://getaisponsor.com/",
+          "applicationCategory": "HealthApplication"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Alchie AI",
+          "url": "https://newcomerskeepcoming.org/alchie-ai-%2F-alchie-al",
+          "applicationCategory": "HealthApplication"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "My AI Sponsor",
+          "url": "https://myaiaasponsor.com/",
+          "applicationCategory": "HealthApplication"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "OpenRecovery",
+          "url": "https://www.openrecovery.com/recovery-mobile-app",
+          "applicationCategory": "HealthApplication"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Second Sponsor",
+          "url": "https://secondsponsor.ai",
+          "applicationCategory": "HealthApplication"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "SoberAI",
+          "url": "https://apps.apple.com/us/app/id6502186815",
+          "applicationCategory": "HealthApplication"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Sunflower",
+          "url": "https://apps.apple.com/us/app/id1547099435",
+          "applicationCategory": "HealthApplication"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Twelva",
+          "url": "https://twelva.app/",
+          "applicationCategory": "HealthApplication"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is the best AI sponsor app?", "acceptedAnswer": { "@type": "Answer", "text": "An AI sponsor app is something you can message about your recovery at any hour. We compared eight: AI Sponsor, Alchie AI, My AI Sponsor, OpenRecovery, Second Sponsor, SoberAI, Sunflower and Twelva. Most cost between nothing and about $10 a month. AI Sponsor is the one that works on WhatsApp, by text or voice message, across 11 programs. None of them replaces a human sponsor." } },
+        { "@type": "Question", "name": "Is there a free AI sponsor app?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenRecovery and Second Sponsor are free to use, and My AI Sponsor has a free plan with five AI messages a day. Some free plans limit how many messages you can send. AI Sponsor is $5 a month or $49 a year after 30 days free, with voice included." } },
+        { "@type": "Question", "name": "Is there an AI sponsor app on WhatsApp?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. AI Sponsor works on WhatsApp, by text or voice message, so there's nothing to download. Of the eight AI sponsor apps we compared, it's the only one that works on WhatsApp." } },
+        { "@type": "Question", "name": "How much does AI Sponsor cost?", "acceptedAnswer": { "@type": "Answer", "text": "$5 a month or $49 a year after 30 days free, with voice included. For every subscription sold, we give one free to someone who can't afford it." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI Sponsor",
+          "item": "https://getaisponsor.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://getaisponsor.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI sponsor apps compared",
+          "item": "https://getaisponsor.com/blog/ai-sponsor-apps-compared/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

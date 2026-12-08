@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Site language: shows this article in the language the visitor chose on the
+       homepage or sign-up (?lang= or their saved choice), English otherwise.
+       See i18n.js. -->
+  <script src="/i18n.js?v=de6d3f3f71" data-i18n-extra="blogpost"></script>
+
+  <!-- Cookie consent gate. GA4, the Meta pixel, the OpenAI ads pixel and Clarity
+       all load through this instead of firing on their own: nothing sets a
+       cookie until somebody has actually accepted. See /cookie-consent.js. -->
+  <script src="/cookie-consent.js?v=de6d3f3f71"></script>
+  <script>AISCookieConsent.init({ clarity: true });</script>
+
+  <!-- HYROS Universal Tracking Script -->
+  <script>
+    var head = document.head;
+    var script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = "https://215466.t.hyros.com/v1/lst/universal-script?ph=395a23f1c62bf26a497b91f272b6fc6b27906736d5a140cd7a9e220d722c2456&tag=!ai_sponsor&ref_url=" + encodeURI(document.URL);
+    head.appendChild(script);
+  </script>
+
+  <!-- Attribution: first touch wins. See /blog/index.html for the full note. -->
+  <script>
+  (function(){
+    try{
+      if (localStorage.getItem('ais_attr')) return;
+      var p = new URLSearchParams(location.search);
+      var refHost = '';
+      try {
+        if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./,'');
+      } catch(e){}
+      if (refHost && refHost === location.hostname.replace(/^www\./,'')) refHost = '';
+      localStorage.setItem('ais_attr', JSON.stringify({
+        utmSource:   p.get('utm_source')   || '',
+        utmMedium:   p.get('utm_medium')   || '',
+        utmCampaign: p.get('utm_campaign') || '',
+        referrer:    refHost,
+        landing:     location.pathname,
+        at:          new Date().toISOString()
+      }));
+    }catch(e){}
+  })();
+  </script>
+  <!-- Attribution, THIS visit. ais_attr above is the first visit and never
+       changes. ais_visit is the visit that brought them this time: rewritten
+       whenever they arrive from outside the site, kept while they click
+       around, so a sign-up weeks after the first visit can say what brought
+       them back (Matt asked, 12 Nov 2026). Coming back from Stripe's checkout
+       is not a new visit. Also adds the first page's English title, read from
+       og:title because the language switcher translates <title> but not the
+       meta tag, so the team reads "Blog: What is Debtors Anonymous", not a
+       URL. The source, not the person: no PII. -->
+  <script>
+  (function(){
+    try{
+      var self = location.hostname.replace(/^www\./,'');
+      var refHost = '';
+      try { if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./,''); } catch(e){}
+      var p = new URLSearchParams(location.search);
+      var fromStripe = /(^|\.)stripe\.com$/.test(refHost) || p.has('payment');
+      var visit = null;
+      if (refHost !== self && !fromStripe) {
+        var src = p.get('utm_source') || '';
+        visit = {
+          utmSource:   src,
+          utmMedium:   p.get('utm_medium')   || '',
+          utmCampaign: p.get('utm_campaign') || '',
+          referrer:    refHost,
+          landing:     location.pathname,
+          at:          new Date().toISOString()
+        };
+        localStorage.setItem('ais_visit', JSON.stringify(visit));
+      }
+      document.addEventListener('DOMContentLoaded', function(){
+        try {
+          var m = document.querySelector('meta[property="og:title"]');
+          var title = m ? String(m.getAttribute('content') || '').slice(0, 120) : '';
+          if (!title) return;
+          var a = JSON.parse(localStorage.getItem('ais_attr') || 'null');
+          if (a && !a.title && a.landing === location.pathname && Date.now() - Date.parse(a.at) < 600000) {
+            a.title = title;
+            localStorage.setItem('ais_attr', JSON.stringify(a));
+          }
+          if (visit) { visit.title = title; localStorage.setItem('ais_visit', JSON.stringify(visit)); }
+        } catch(e){}
+      });
+    }catch(e){}
+  })();
+  </script>
+  <title>Is There an AI Sponsor on WhatsApp? How AI Sponsor Works | AI Sponsor</title>
+  <meta name="description" content="Yes. AI Sponsor is built for 12-step recovery and works on WhatsApp, by text or voice message. How to start, what it does, what it costs and what it isn't.">
+  <link rel="canonical" href="https://getaisponsor.com/blog/ai-sponsor-on-whatsapp/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Sponsor">
+  <meta property="og:title" content="Is there an AI sponsor you can text on WhatsApp?">
+  <meta property="og:description" content="Yes. AI Sponsor works on WhatsApp, by text or voice message, for AA, NA, Al-Anon and 8 more programs. How it works and what it costs.">
+  <meta property="og:url" content="https://getaisponsor.com/blog/ai-sponsor-on-whatsapp/">
+  <meta property="og:image" content="https://getaisponsor.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:modified_time" content="2026-12-08">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Is there an AI sponsor you can text on WhatsApp?">
+  <meta name="twitter:description" content="Yes. AI Sponsor works on WhatsApp, by text or voice message, for AA, NA, Al-Anon and 8 more programs. How it works and what it costs.">
+  <meta name="twitter:image" content="https://getaisponsor.com/og-card.png">
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css?v=de6d3f3f71">
+
+  <!-- The answer to "is there an AI sponsor on WhatsApp?", which AI search
+       tools were answering without us (Claude said it couldn't find one,
+       3 Dec 2026). Every product claim here is checked against the live
+       code and homepage. -->
+  <style>
+    .art { margin: 8px 0 28px; border-radius: 16px; overflow: hidden; background: var(--blue-pale); }
+    .art svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="nav-logo">AI Sponsor</a>
+  <div class="nav-right">
+    <a href="/blog/" class="nav-link">Blog</a>
+    <a href="/#pricing" class="nav-link">Pricing</a>
+    <a href="/#faq" class="nav-link">FAQ</a>
+    <a href="/ai-sponsor-registration.html" class="nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="article">
+
+    <div class="breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; An AI sponsor on WhatsApp
+    </div>
+
+    <h1>Is there an AI sponsor you can text on WhatsApp?</h1>
+
+    <div class="byline">
+      <span>By the <strong>AI Sponsor team</strong></span>
+      <span class="sep">&bull;</span>
+      <span>Published <time datetime="2026-12-08">December 8, 2026</time></span>
+      <span class="sep">&bull;</span>
+      <span>3 min read</span>
+    </div>
+
+    <div class="answer">
+      <div class="answer-label">The short answer</div>
+      <p>Yes. AI Sponsor is built for 12-step recovery and works on WhatsApp. You sign up on our website, then text it or send voice messages on WhatsApp, the same way you'd message a friend. It knows 11 programs, finds online meetings and costs $5 a month after 30 days free. It doesn't replace a human sponsor or meetings.</p>
+    </div>
+
+    <!-- Illustration drawn for this post. No logos or photos of people. -->
+    <div class="art" role="img" aria-label="Illustration of a phone with a chat open, showing a text message and a voice message">
+      <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="640" height="240" fill="#E8F4FD"/>
+        <circle cx="580" cy="30" r="70" fill="#D6EAF8"/>
+        <circle cx="50" cy="220" r="60" fill="#D6EAF8"/>
+        <g transform="translate(250 22)">
+          <rect width="140" height="200" rx="20" fill="#FFFFFF" stroke="#0080D4" stroke-width="3"/>
+          <rect x="12" y="22" width="116" height="150" rx="6" fill="#E8F4FD"/>
+          <rect x="22" y="36" width="72" height="20" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="46" y="66" width="72" height="20" rx="10" fill="#0080D4"/>
+          <g transform="translate(22 96)">
+            <rect width="84" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+            <circle cx="14" cy="12" r="6" fill="#D97706"/>
+            <g stroke="#0066B3" stroke-width="3" stroke-linecap="round">
+              <line x1="28" y1="12" x2="28" y2="12"/>
+              <line x1="36" y1="8" x2="36" y2="16"/>
+              <line x1="44" y1="5" x2="44" y2="19"/>
+              <line x1="52" y1="9" x2="52" y2="15"/>
+              <line x1="60" y1="6" x2="60" y2="18"/>
+              <line x1="68" y1="10" x2="68" y2="14"/>
+            </g>
+          </g>
+          <rect x="54" y="132" width="64" height="20" rx="10" fill="#0080D4"/>
+          <circle cx="70" cy="186" r="6" fill="#0080D4"/>
+        </g>
+      </svg>
+    </div>
+
+    <p>Most AI sponsor apps are one more thing to download and learn. When we compared eight of them, AI Sponsor was the only one that works on WhatsApp. If WhatsApp is already on your phone, there's nothing new to install, and reaching out at 2 a.m. feels like sending any other message.</p>
+
+    <h2>How do you start?</h2>
+
+    <p>You sign up on <a href="/">getaisponsor.com</a>:</p>
+
+    <ul>
+      <li>Pick your program, then tell it where you are in recovery and what you hope for.</li>
+      <li>Give your sponsor a name, choose how it should be with you and pick the voice it uses.</li>
+      <li>Add the phone number you use for WhatsApp. Your card is saved at sign-up, and the first charge comes on day 31. Cancel before then and you pay nothing.</li>
+      <li>Tap "Message me on WhatsApp" and say hello.</li>
+    </ul>
+
+    <h2>What can you do with it on WhatsApp?</h2>
+
+    <ul>
+      <li>Text it or send a voice message, at any hour. It can answer out loud too, in the voice you picked.</li>
+      <li>Ask for a meeting. It sends real online meetings from your program's own directory, with start times where you live. That works for 10 of the 11 programs. For GA, it points you to GA's official meeting finder.</li>
+      <li>Pick up where you left off. It remembers what you've told it and keeps track of where you are in the Steps.</li>
+      <li>Look back on your week. Every Sunday, it sends you a short note about it.</li>
+      <li>Talk in your own language. It works in 17 languages, including English, Spanish, Portuguese, French and German.</li>
+      <li>Get help fast in a crisis. If you're in danger, it gives you crisis lines like 988.</li>
+    </ul>
+
+    <h2>Which programs does it know?</h2>
+
+    <p>AI Sponsor knows 11 programs: AA, NA, Al-Anon, OA, DA, BDA, UA, GA, ACA, SLAA and WA. It uses each program's own language, so it won't talk to someone in <a href="/blog/what-is-debtors-anonymous/">Debtors Anonymous</a> as if they were in AA. If you're new to a program, our posts on <a href="/blog/what-is-overeaters-anonymous/">Overeaters Anonymous</a>, <a href="/blog/what-is-underearners-anonymous/">Underearners Anonymous</a> and <a href="/blog/what-is-business-debtors-anonymous/">Business Debtors Anonymous</a> explain how each one works.</p>
+
+    <h2>Is it private?</h2>
+
+    <p>Your conversations are encrypted when they're stored. Nothing is sold or used for advertising, and you can delete everything whenever you want. Our <a href="/privacy">privacy policy</a> has the details. AI Sponsor is for adults 18 and over.</p>
+
+    <h2>What it isn't</h2>
+
+    <p>An AI sponsor isn't a sponsor in the way AA uses the word. It has no recovery of its own, and it doesn't replace a human sponsor, meetings or a therapist. It's for the hours in between, like a hard night when you don't want to wake anyone, or the weeks before you've found someone to ask. If you already have a sponsor, use it alongside them. Our post on <a href="/blog/what-does-a-12-step-sponsor-do/">what a 12-step sponsor does</a> explains the difference.</p>
+
+    <p>It isn't affiliated with AA or any other fellowship. AA's Sixth Tradition says it doesn't endorse outside enterprises, and that includes us.</p>
+
+    <h2>How much does it cost?</h2>
+
+    <p>$5 a month or $49 a year after 30 days free, with voice included. For every subscription sold, we give one free to someone who can't afford it. If you'd like to see how that compares, we put <a href="/blog/ai-sponsor-apps-compared/">eight AI sponsor apps side by side</a>, with their prices and free options.</p>
+
+    <p>If you are in crisis, call or text 988, or text HOME to 741741.</p>
+
+    <p><em>If you'd like to read more, try <a href="/blog/ai-sponsor-apps-compared/">our comparison of AI sponsor apps</a>, <a href="/blog/what-is-an-ai-sponsor/">what an AI sponsor is good at</a> or <a href="/blog/what-does-a-12-step-sponsor-do/">what a 12-step sponsor does</a>.</em></p>
+
+    <div class="article-cta">
+      <h3>Your sponsor, in the app you already use</h3>
+      <p>Pick your program, give it a name and send your first message on WhatsApp. Your card is saved at sign-up and the first charge comes on day 31. Cancel before then and you pay nothing.</p>
+      <a class="btn" href="/ai-sponsor-registration.html">Start free for 30 days</a>
+    </div>
+
+  </article>
+</main>
+
+<footer>
+  <a href="/" class="footer-logo">AI Sponsor</a>
+  <nav class="footer-nav">
+    <a href="/#how" class="footer-nav-link">How It Works</a>
+    <a href="/#pricing" class="footer-nav-link">Pricing</a>
+    <a href="/#faq" class="footer-nav-link">FAQ</a>
+    <a href="/blog/" class="footer-nav-link">Blog</a>
+    <a href="/ai-sponsor-registration.html" class="footer-nav-link">Get Started</a>
+    <a href="/privacy" class="footer-nav-link">Privacy</a>
+    <a href="/terms" class="footer-nav-link">Terms</a>
+    <a href="#" class="footer-nav-link" onclick="AISCookieConsent.reset({clarity:true});return false;">Cookie preferences</a>
+  </nav>
+  <p class="footer-disclaimer">AI Sponsor is a private product and is not affiliated with, endorsed by, or connected to Alcoholics Anonymous, Narcotics Anonymous, Overeaters Anonymous, Underearners Anonymous, Debtors Anonymous, Adult Children of Alcoholics, or any 12-step program or organization. If you are in crisis, please contact the Crisis Text Line (text HOME to 741741) or call 988.</p>
+</footer>
+<div style="background:#060E1A;text-align:center;padding:16px 24px;border-top:1px solid rgba(255,255,255,.06);">
+  <p style="font-size:12px;color:rgba(255,255,255,.25);">&copy; 2026 Conscious LLC. All rights reserved.</p>
+  <p style="font-size:12px;color:rgba(255,255,255,.25);">AI Sponsor is a service of Conscious LLC.</p>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://getaisponsor.com/blog/ai-sponsor-on-whatsapp/#post",
+      "headline": "Is there an AI sponsor you can text on WhatsApp?",
+      "description": "Yes. AI Sponsor is built for 12-step recovery and works on WhatsApp, by text or voice message. How to start, what it does, what it costs and what it isn't.",
+      "url": "https://getaisponsor.com/blog/ai-sponsor-on-whatsapp/",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en",
+      "author": { "@type": "Organization", "@id": "https://getaisponsor.com/#org", "name": "AI Sponsor", "url": "https://getaisponsor.com/" },
+      "publisher": { "@type": "Organization", "@id": "https://getaisponsor.com/#org", "name": "AI Sponsor", "url": "https://getaisponsor.com/", "logo": "https://getaisponsor.com/logo.png" },
+      "isPartOf": { "@id": "https://getaisponsor.com/blog/#blog", "name": "AI Sponsor Blog", "url": "https://getaisponsor.com/blog/" },
+      "mainEntityOfPage": "https://getaisponsor.com/blog/ai-sponsor-on-whatsapp/",
+      "image": "https://getaisponsor.com/logo.png",
+      "about": [
+        { "@type": "SoftwareApplication", "name": "AI Sponsor", "url": "https://getaisponsor.com/", "applicationCategory": "HealthApplication", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "USD", "description": "$5/month after a 30-day free trial; $49/year also available." } },
+        { "@type": "Thing", "name": "WhatsApp" },
+        { "@type": "Thing", "name": "12-step recovery" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is there an AI sponsor on WhatsApp?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. AI Sponsor is built for 12-step recovery and works on WhatsApp. You sign up on our website, then text it or send voice messages on WhatsApp, the same way you'd message a friend. It knows 11 programs, finds online meetings and costs $5 a month after 30 days free. It doesn't replace a human sponsor or meetings." } },
+        { "@type": "Question", "name": "How do I start with AI Sponsor on WhatsApp?", "acceptedAnswer": { "@type": "Answer", "text": "Sign up on getaisponsor.com: pick your program, tell it where you are in recovery and what you hope for, give your sponsor a name and pick its voice, then add the phone number you use for WhatsApp. Tap \"Message me on WhatsApp\" and say hello." } },
+        { "@type": "Question", "name": "Can I send voice messages to my AI sponsor?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can text it or send a voice message at any hour, and it can answer out loud too, in the voice you picked." } },
+        { "@type": "Question", "name": "Can an AI sponsor find 12-step meetings?", "acceptedAnswer": { "@type": "Answer", "text": "AI Sponsor sends real online meetings from your program's own directory, with start times where you live. That works for 10 of its 11 programs. For GA, it points you to GA's official meeting finder." } },
+        { "@type": "Question", "name": "Which programs does AI Sponsor know?", "acceptedAnswer": { "@type": "Answer", "text": "AA, NA, Al-Anon, OA, DA, BDA, UA, GA, ACA, SLAA and WA." } },
+        { "@type": "Question", "name": "How much does AI Sponsor cost?", "acceptedAnswer": { "@type": "Answer", "text": "$5 a month or $49 a year after 30 days free, with voice included. For every subscription sold, we give one free to someone who can't afford it." } },
+        { "@type": "Question", "name": "Does an AI sponsor replace a human sponsor?", "acceptedAnswer": { "@type": "Answer", "text": "No. An AI sponsor has no recovery of its own, and it doesn't replace a human sponsor, meetings or a therapist. It's for the hours in between. If you already have a sponsor, use it alongside them." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AI Sponsor", "item": "https://getaisponsor.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://getaisponsor.com/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "An AI sponsor on WhatsApp", "item": "https://getaisponsor.com/blog/ai-sponsor-on-whatsapp/" }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
