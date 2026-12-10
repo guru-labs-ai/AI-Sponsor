@@ -40,6 +40,7 @@
 const db = require('./db');
 const stripeModule = require('./stripe');
 const ghl = require('./ghl');
+const window24 = require('./window24');
 
 // Tags that belong to AI Sponsor. Any tag on a GHL contact that doesn't match
 // one of these means another product still has a legitimate reason to keep
@@ -50,14 +51,14 @@ function isForeignTag(tag) {
 }
 
 /* ── Step 1: Stripe — cancel and confirm ─────────────────────────────────── */
-async function resolveStripeForDeletion(user) {
+async function resolveStripeForDeletion(user, by = 'admin-delete') {
   const subscriptionId = user && user.stripe_subscription_id;
   if (!subscriptionId) {
     return { ok: true, detail: 'no_subscription_on_record' };
   }
 
   try {
-    const status = await stripeModule.cancelSubscription(subscriptionId);
+    const status = await stripeModule.cancelSubscription(subscriptionId, by);
     if (status === 'canceled') return { ok: true, detail: 'cancelled_now' };
     // Stripe's synchronous response is supposed to be final — a non-canceled
     // status back from a successful cancel call is an anomaly, not a green
@@ -160,8 +161,11 @@ async function deleteUserIdentity(userId, { requestedBy } = {}) {
      Checking them one at a time as we purge would risk deleting the first
      record and then stopping on a subscription found under the second, leaving
      the person half gone and still being billed. */
+  /* Which door this came through rides on the Stripe cancel, so the Slack
+     cancel alert can say it in words (stripe.js CANCELLED_BY_TEXT). */
+  const cancelledBy = requestedBy === 'deletion-sweep' ? 'deletion-sweep' : 'admin-delete';
   for (const u of users) {
-    const stripeResult = await resolveStripeForDeletion(u);
+    const stripeResult = await resolveStripeForDeletion(u, cancelledBy);
     log(`stripe (${u.user_id}): ${JSON.stringify(stripeResult)}`);
     if (!stripeResult.ok) {
       log('STOPPED — Stripe not confirmed cancelled. Nothing was deleted. Needs manual review.');
@@ -193,6 +197,15 @@ async function deleteUserIdentity(userId, { requestedBy } = {}) {
   return { userId, identities, stopped: false, stripe: { ok: true }, db: 'purged', ghl: ghlResults };
 }
 
+/* Lazily required, the same way notices.js does it, so this module loads on a
+   box with no Meta credentials and the tests can hand it a stub. Meta rejects
+   an empty variable, and plenty of people never gave a name. */
+async function sendDeletedTemplate({ metacloud, phone, theirName }) {
+  const mc = metacloud || require('./metacloud');
+  if (!mc.enabled || !mc.sendTemplate) throw new Error('Meta WhatsApp is not configured');
+  return mc.sendTemplate(`whatsapp:${phone}`, DELETED_TEMPLATE, [String(theirName || '').trim() || 'there']);
+}
+
 /* ── The sweep ───────────────────────────────────────────────────────────────
    What closes the loop. Before this, a request raised a Slack ping and then
    waited on a human remembering: the person had been told "someone on the team
@@ -217,6 +230,24 @@ async function deleteUserIdentity(userId, { requestedBy } = {}) {
    twice. */
 const SWEEP_ON = String(process.env.DELETION_SWEEP || '').toLowerCase() === 'on';
 
+/* ── The confirmation, for somebody outside WhatsApp's 24-hour window ──────
+   Free text only reaches somebody who wrote to us in the last day, and on
+   Meta's Cloud API a text outside it is accepted and refused minutes later, so
+   no error ever reaches the catch below (window24.js, 11 Oct 2026). The people
+   who ask to be deleted are mostly people who have gone quiet, so until now
+   most of them never got the message the Privacy Policy promises.
+
+   Outside the window it goes as this approved template instead. Meta approves
+   a fixed shape, so it says less than the warm text: it is an account notice,
+   not the sponsor talking. ⚠️ Change approved wording through Meta's API (edit
+   in place); never delete and recreate the name. Until Meta approves it the
+   send fails, is logged, and the deletion is unaffected. */
+const DELETED_TEMPLATE = 'account_deleted';
+const DELETED_TEMPLATE_TEXT =
+  'Hi {{1}}, a quick note about your account, not a message from your sponsor. ' +
+  'Your AI Sponsor account and everything in it have now been deleted, as you asked. ' +
+  'Nothing was kept, and there is nothing more you need to do.';
+
 function confirmationText(theirName) {
   const hi = theirName ? `${theirName}, ` : '';
   return `${hi}this is done. Everything you told me has been deleted, and I do not have any of it any more.
@@ -224,7 +255,7 @@ function confirmationText(theirName) {
 If you ever want to start again, you can, and I will not know you from before. No need to reply to this one.`;
 }
 
-async function runDeletionSweep({ limit = 5, whatsapp = null, notify = null } = {}) {
+async function runDeletionSweep({ limit = 5, whatsapp = null, notify = null, metacloud = null } = {}) {
   if (!SWEEP_ON) return { ok: false, reason: 'sweep-disabled' };
   if (!db.enabled) return { ok: false, reason: 'no-db' };
 
@@ -252,6 +283,10 @@ async function runDeletionSweep({ limit = 5, whatsapp = null, notify = null } = 
     const phone = (userId.startsWith('wa-') ? userId.slice(3) : '') ||
       String(user.phone || '').trim();
     const theirName = String(user.name || '').trim().split(/\s+/)[0];
+    /* Also before destroying: whether they are inside the 24-hour window is
+       read off their messages, which the purge removes. Asked afterwards, the
+       answer would always be "no". null = cannot tell, which keeps the text. */
+    const inside = phone ? await window24.insideWindow(db, phone).catch(() => null) : null;
 
     let result;
     try {
@@ -278,7 +313,11 @@ async function runDeletionSweep({ limit = 5, whatsapp = null, notify = null } = 
     /* Best effort, and deliberately after the row is closed. If the message
        fails the deletion still happened, and retrying it would mean keeping
        the number in order to try again, which is the opposite of the ask. */
-    if (phone && whatsapp && whatsapp.sendTextReply) {
+    if (phone && inside === false) {
+      await sendDeletedTemplate({ metacloud, phone, theirName })
+        .then(() => console.log(`[delete-sweep] confirmation sent to ${userId} as the ${DELETED_TEMPLATE} template`))
+        .catch((e) => console.warn(`[delete-sweep] confirmation template not sent to ${userId}: ${e.message}`));
+    } else if (phone && whatsapp && whatsapp.sendTextReply) {
       try {
         await whatsapp.sendTextReply(`whatsapp:${phone}`, confirmationText(theirName));
       } catch (e) {
@@ -374,4 +413,5 @@ function maybeSweep(whatsapp, notify) {
 module.exports = {
   deleteUserIdentity, runDeletionSweep, maybeSweep, enabled: SWEEP_ON,
   runRetentionSweep, retentionEnabled: RETENTION_ON, RETENTION_MONTHS,
+  DELETED_TEMPLATE, DELETED_TEMPLATE_TEXT,
 };

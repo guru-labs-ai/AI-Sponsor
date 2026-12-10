@@ -62,7 +62,10 @@ for (const label of ['trial started', 'paid', 'trial ending', 'payment failed', 
 for (const label of Object.keys(customerAlerts)) {
   test(`${label} says severity and owner (Matt, 20 Oct)`, async () => {
     await customerAlerts[label]();
-    const want = ['payment failed', 'cancelled'].includes(label) ? 'Needs attention' : 'Info';
+    /* Mariam, 10 Dec 2026: a cancel is Info, nothing has to be done about
+       somebody leaving. Only money going wrong is Needs attention
+       (test-leaving-alerts.js covers the payment-failed and dispute endings). */
+    const want = ['payment failed'].includes(label) ? 'Needs attention' : 'Info';
     assert.ok(sent[0].text.includes(`*Severity:* ${want} · *Owner:* Mariam`), sent[0].text);
   });
 }
@@ -180,12 +183,13 @@ test('QA Guru test sign-ups still post nothing anywhere', async () => {
 
 test('cancel during the free trial says nothing was paid', async () => {
   await alerts.cancelled({ email: 'a@example.com', duringTrial: true });
-  assert.ok(sent[0].text.includes('nothing. They cancelled during the 30 day free trial'));
+  // "It ended", not "They cancelled": the team may have done it (Tosh, 9 Dec).
+  assert.ok(sent[0].text.includes('nothing. It ended during the 30 day free trial'), sent[0].text);
 });
 
-test('cancel after the trial says so', async () => {
+test('cancel after the trial says so when the amount could not be read', async () => {
   await alerts.cancelled({ email: 'a@example.com', duringTrial: false });
-  assert.ok(sent[0].text.includes('after the free trial ended'));
+  assert.ok(sent[0].text.includes('could not be read from Stripe. It ended after the free trial'), sent[0].text);
 });
 
 test('a cancel handled earlier says so, names the day, and is Info', async () => {

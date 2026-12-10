@@ -427,6 +427,46 @@ const paymentFailed = safeCustomer(({
   stripeLink('invoices', invoiceId) || stripeLink('customers', customerId),
 ]);
 
+/* Mariam, 10 Dec 2026, after Tosh and Kiki: the alert has to say who ended it
+   and what they actually paid, and "Needs attention" only when somebody has to
+   do something. Tosh's read "They cancelled during the 30 day free trial" when
+   the team had cancelled it in Stripe, and Kiki's read "they cancelled after
+   the free trial ended" when what mattered was that they had paid $5.
+
+   endedBy comes from stripe.endedBy(): which of our own doors the cancel came
+   through, or that it came from Stripe itself. Left out when Stripe did not
+   say. paid is stripe.paidSoFar(): what this subscription took, net of
+   refunds. When it could not be read, the older trial wording stands in.
+
+   Severity: a cancel is Info, because nothing has to be done about somebody
+   leaving. Only an ending that means money went wrong (payments kept failing,
+   a dispute with their bank) is Needs attention. */
+const MONEY_WENT_WRONG = new Set(['payment-failed', 'disputed']);
+
+function endedByLine(endedBy) {
+  const { CANCELLED_BY_TEXT } = require('./stripe');
+  const text = endedBy && CANCELLED_BY_TEXT[endedBy];
+  return text ? `*How it ended:* ${text}` : null;
+}
+
+function paidLine(paid, duringTrial) {
+  if (paid && Number.isFinite(Number(paid.paid))) {
+    if (Number(paid.paid) <= 0) {
+      return duringTrial === true
+        ? '*Paid so far:* nothing. It ended during the 30 day free trial.'
+        : '*Paid so far:* nothing.';
+    }
+    const refunded = Number(paid.refunded || 0);
+    const refundedText = refunded > 0
+      ? (refunded >= Number(paid.paid) ? ', all of it refunded' : `, of which ${fmtMoney(refunded, paid.currency)} was refunded`)
+      : '';
+    return `*Paid so far:* ${fmtMoney(paid.paid, paid.currency)}${refundedText}.`;
+  }
+  if (duringTrial === true) return '*Paid so far:* nothing. It ended during the 30 day free trial.';
+  if (duringTrial === false) return '*Paid so far:* could not be read from Stripe. It ended after the free trial.';
+  return null;
+}
+
 /* duringTrial answers the first thing Matt asked about a cancel (31 Oct): had
    they paid, or were they still on the free trial? Left out when unknown.
 
@@ -437,12 +477,10 @@ const paymentFailed = safeCustomer(({
    Mariam, 30 Nov: say it was already handled and that today is the day their
    access ends. Nothing to do, so Info. A cancel that ends at once keeps the
    original wording. */
-const cancelled = safeCustomer(({ name, email, phone, keptAccess, duringTrial, handledAt, customerId }) => {
+const cancelled = safeCustomer(({
+  name, email, phone, keptAccess, duringTrial, handledAt, customerId, endedBy = null, paid = null,
+}) => {
   const handledOn = fmtDate(handledAt);
-  const paid = [
-    duringTrial === true ? '*Paid so far:* nothing. They cancelled during the 30 day free trial.' : null,
-    duringTrial === false ? '*Paid so far:* they cancelled after the free trial ended.' : null,
-  ];
   if (handledOn) {
     const ranOut = duringTrial === true ? 'their free trial ran out'
       : duringTrial === false ? 'the time they paid for ran out'
@@ -452,12 +490,13 @@ const cancelled = safeCustomer(({ name, email, phone, keptAccess, duringTrial, h
       `*Who:* ${who({ name, email })}`,
       phoneLine(phone),
       `*Cancellation handled on:* ${handledOn}. Nothing to do now.`,
+      endedByLine(endedBy),
       // No "Paid so far" line here: "the time they paid for" or "their free
       // trial" already says it, and that line is what read as a fresh cancel.
       keptAccess === 'Beta'
         ? `*Today:* ${ranOut}. Founding member, so their free access continues.`
         : `*Today:* ${ranOut}, so their access has ended and is set to Unpaid.`,
-      triage('Info'),
+      triage(MONEY_WENT_WRONG.has(endedBy) ? 'Needs attention' : 'Info'),
       stripeLink('customers', customerId),
     ];
   }
@@ -465,11 +504,12 @@ const cancelled = safeCustomer(({ name, email, phone, keptAccess, duringTrial, h
     ':door: *AI Sponsor · Subscription cancelled*',
     `*Who:* ${who({ name, email })}`,
     phoneLine(phone),
-    ...paid,
+    endedByLine(endedBy),
+    paidLine(paid, duringTrial),
     keptAccess === 'Beta'
       ? 'Founding member, so their free access continues.'
       : 'Access set to Unpaid.',
-    triage('Needs attention'),
+    triage(MONEY_WENT_WRONG.has(endedBy) ? 'Needs attention' : 'Info'),
     stripeLink('customers', customerId),
   ];
 });

@@ -58,6 +58,7 @@ const voiceCompare = require('./voice-compare');
 const voices = require('./voices'); // sponsor voice allow-list + previews
 const language = require('./language'); // the languages the sponsor speaks, and each person's
 const deletion = require('./deletion');
+const leavingAlert = require('./leaving-alert'); // the Slack post for a deletion request
 const checkin = require('./checkin'); // "it has been a few days", gated on its own template
 const followup = require('./followup'); // the sponsor texts first, inside the 24-hour window
 const { deleteUserIdentity } = deletion;
@@ -4283,7 +4284,7 @@ app.post('/api/sponsor-settings/cancel-subscription', async (req, res) => {
   }
 
   try {
-    const status = await stripeModule.cancelSubscription(subscriptionId);
+    const status = await stripeModule.cancelSubscription(subscriptionId, 'member-stop-paying');
     db.recordEvent(userId, 'subscription_cancelled', {
       subscriptionId, via: 'settings-plan-pane',
     }, 'settings-link').catch(() => {});
@@ -4326,36 +4327,20 @@ app.post('/api/sponsor-settings/deactivate', async (req, res) => {
       return null;
     });
 
-    const result = await ghl.submitSupport({
-      name: user.name || 'AI Sponsor member',
-      email,
-      subject: 'DELETE MY DATA — deactivation requested',
-      message: `This person asked to deactivate and have their data deleted.\n\nuserId: ${userId}${user.phone ? `\nphone: ${user.phone}` : ''}\nreason: ${reason || '(not given)'}`,
-      source: 'ai-sponsor-deactivate',
-    });
-    notifySupportSlack({
-      name: user.name || userId, email,
-      subject: '🔴 Deactivation + data deletion requested',
-      /* The reason they gave is deliberately NOT in this message. Mariam's
-         call, 1 Sep 2026. It is recovery detail about why somebody is leaving,
-         and this channel is read by more people than need it, including an
-         external contractor. It stays on the GHL contact, where it can be acted
-         on and is deleted along with them. alerts.js has followed this rule
-         since it was written; this call site had not. */
-      message: queued && queued.scheduled_for
-        ? `Scheduled to complete ${new Date(queued.scheduled_for).toISOString().slice(0, 10)}. Their reason, if they gave one, is on the GHL contact.`
-        : 'Their reason, if they gave one, is on the GHL contact.',
-      contactId: result.contactId,
-    }).catch((e) => console.warn('[settings] Slack notify failed:', e.message));
+    /* A repeat tap. Kiki, 10 Dec 2026: three taps two seconds apart posted
+       three identical Slack tickets and raced the WhatsApp notice into being
+       sent twice. Only the tap that opened the window does anything; the rest
+       get the same answer on screen and send nothing. */
+    if (leavingAlert.isRepeatRequest(queued)) {
+      console.log(`[settings] deactivate: ${userId} already has a deletion pending; nothing new sent`);
+      return res.json({ success: true, scheduledFor: queued.scheduled_for, automatic: deletion.enabled });
+    }
 
-    /* Tell them on WhatsApp as well as on the screen they are looking at. The
-       screen is the only confirmation they get today, and seven days of silence
-       after asking to be deleted reads as nothing having happened: that is
-       exactly why somebody asked us twice, four days apart. Keyed on the
-       scheduled date so a repeated tap cannot send it twice. */
+    let when = null;
+    let paying = false;
+    let billing = 'untouched';
     if (queued && queued.scheduled_for) {
-      const when = notices.formatDay(queued.scheduled_for);
-
+      when = notices.formatDay(queued.scheduled_for);
       /* The card can sit on a different row than the one deactivating: a
          registration is keyed reg- and carries the Stripe ids, while the same
          person on WhatsApp is keyed wa- and carries none. Asking only the row
@@ -4368,7 +4353,6 @@ app.post('/api/sponsor-settings/deactivate', async (req, res) => {
           if (other && other.stripe_subscription_id) { subscriptionId = other.stripe_subscription_id; break; }
         }
       }
-
       /* ⭐ BILLING STOPS NOW, THE DATA WAITS OUT THE WINDOW. Mariam's call,
          7 Sep 2026. The deletion sweep cancels Stripe as its first step, which
          used to mean a subscription stayed live for the whole grace period:
@@ -4376,14 +4360,14 @@ app.post('/api/sponsor-settings/deactivate', async (req, res) => {
          31 while waiting for us to delete them. The two windows exist for
          different reasons. The data is held in case they come back. There is
          no reason on earth to keep charging somebody who has asked to go.
-
          The Privacy Policy allows this: it promises nothing is REMOVED during
          the window, and a cancellation removes nothing. The sweep still runs
-         its own cancel later and handles finding it already cancelled. */
-      let paying = false;
+         its own cancel later and handles finding it already cancelled.
+         Done BEFORE the Slack post now, so the post can say billing stopped. */
+      billing = 'none';
       if (subscriptionId) {
         try {
-          await stripeModule.cancelSubscription(subscriptionId);
+          await stripeModule.cancelSubscription(subscriptionId, 'member-deletion');
           paying = true;
         } catch (e) {
           /* Never treat a failed cancel as done: Stripe does not hard-delete
@@ -4401,13 +4385,38 @@ app.post('/api/sponsor-settings/deactivate', async (req, res) => {
             }).catch(() => {});
           }
         }
+        billing = paying ? 'stopped' : 'failed';
         if (paying) {
           db.recordEvent(userId, 'subscription_cancelled', {
             subscriptionId, via: 'deactivate-request',
           }, 'settings-link').catch(() => {});
         }
       }
+    }
 
+    const result = await ghl.submitSupport({
+      name: user.name || 'AI Sponsor member',
+      email,
+      subject: 'DELETE MY DATA — deactivation requested',
+      message: `This person asked to deactivate and have their data deleted.\n\nuserId: ${userId}${user.phone ? `\nphone: ${user.phone}` : ''}\nreason: ${reason || '(not given)'}`,
+      source: 'ai-sponsor-deactivate',
+    });
+    /* The reason they gave is deliberately NOT in the Slack post. Mariam's
+       call, 1 Sep 2026: it is recovery detail about why somebody is leaving,
+       and that channel is read by more people than need it, including an
+       external contractor. It stays on the GHL contact. */
+    notifyLeavingSlack({
+      name: user.name || userId, email,
+      scheduledFor: queued && queued.scheduled_for,
+      billing, contactId: result.contactId,
+    }).catch((e) => console.warn('[settings] Slack notify failed:', e.message));
+
+    /* Tell them on WhatsApp as well as on the screen they are looking at. The
+       screen is the only confirmation they get today, and seven days of silence
+       after asking to be deleted reads as nothing having happened: that is
+       exactly why somebody asked us twice, four days apart. Keyed on the
+       scheduled date so a repeated tap cannot send it twice. */
+    if (queued && queued.scheduled_for) {
       /* If the cancel failed, the message drops to the wording that says
          nothing about a card. Everything in it stays true, and Slack has
          already been told a human needs to finish the job. */
@@ -4418,7 +4427,6 @@ app.post('/api/sponsor-settings/deactivate', async (req, res) => {
          minted is not a reason to hold the message: the reply still works. */
       const token = await db.getOrCreateSettingsToken(userId).catch(() => null);
       const link = token ? `${SITE_URL}/ai-sponsor-settings.html?t=${token}#danger` : null;
-
       const sent = await notices.sendNotice({
         user: Object.assign({ user_id: userId }, user),
         kind: paying ? 'leaving_paid' : 'leaving_beta',
@@ -5004,6 +5012,30 @@ async function notifySupportSlack({ name, email, subject, message, contactId }) 
   });
 }
 
+/* A deletion request, posted once, in words that say whether anybody has to
+   act (leaving-alert.js). Same channel and QA filter as support tickets; the
+   team is only tagged when something needs a person. */
+async function notifyLeavingSlack({ name, email, scheduledFor, billing, contactId }) {
+  const url = process.env.SLACK_SUPPORT_WEBHOOK;
+  if (!url) return;
+  if (qaTest.isQaTest(email)) {
+    console.log('[support] QA Guru test deletion request: no Slack message');
+    return;
+  }
+  const loc = process.env.GHL_LOCATION_ID || 'Mgfec8mT0vXxyhp9SizK';
+  const text = leavingAlert.leavingRequestText({
+    name, email, scheduledFor, billing,
+    automatic: deletion.enabled,
+    ghlUrl: contactId ? `https://app.gohighlevel.com/v2/location/${loc}/contacts/detail/${contactId}` : null,
+    mentions: SUPPORT_SLACK_MENTIONS,
+  });
+  await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+}
+
 // Support-form submission: save to GHL (tagged ai-sponsor-support) + ping the
 // support pool in Slack. Keeps the GHL token server-side (out of the browser).
 app.post('/support', async (req, res) => {
@@ -5396,11 +5428,19 @@ async function syncStripeToGhl(result) {
       await ghl.addTags(user.ghl_contact_id, ['ai-sponsor-cancelled']);
       await ghl.removeTags(user.ghl_contact_id, ['ai-sponsor-paid']);
       await db.setAccess(user.user_id, isBeta ? 'Beta' : 'Unpaid');
-      console.log(`[Stripe→GHL] cancelled: ${user.email} → ${isBeta ? 'Beta' : 'Unpaid'}`);
+      console.log(`[Stripe→GHL] cancelled: ${user.email} → ${isBeta ? 'Beta' : 'Unpaid'}${result.endedBy ? ` (${result.endedBy})` : ''}`);
+      /* What they actually paid, so the alert can say "$5.00 USD" rather than
+         "after the free trial ended". A failed lookup leaves the older trial
+         wording in its place; it never holds the alert back. */
+      const paid = await stripeModule.paidSoFar(result.subscriptionId).catch((e) => {
+        console.warn('[Stripe→GHL] paid-so-far lookup failed:', e.message);
+        return null;
+      });
       alerts.cancelled({
         name: user.name, email: user.email, phone: user.phone,
         keptAccess: isBeta ? 'Beta' : 'Unpaid', duringTrial: result.duringTrial,
         handledAt: result.handledAt, customerId: result.customerId,
+        endedBy: result.endedBy, paid,
       });
       return;
     }

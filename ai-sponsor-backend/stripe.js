@@ -243,6 +243,8 @@ async function handleWebhookEvent(event) {
         // cancel itself. An immediate cancel has canceled_at == ended_at.
         handledAt: sub.canceled_at && sub.ended_at && sub.ended_at - sub.canceled_at >= 3600
           ? sub.canceled_at : null,
+        subscriptionId: sub.id,
+        endedBy: endedBy(sub),
       };
     }
 
@@ -421,10 +423,65 @@ async function findLiveSubscriptions(email, { excludeId } = {}) {
    wrong id or a test/live key mismatch. This lookup is how the caller tells
    the difference between "already cancelled, fine" and "something's wrong,
    stop." Never used on the normal/happy path. ───────────────────────────── */
-async function cancelSubscription(subscriptionId) {
+async function cancelSubscription(subscriptionId, by = null) {
   if (!stripe) throw new Error('Stripe is not configured (STRIPE_SECRET_KEY missing).');
-  const sub = await stripe.subscriptions.cancel(subscriptionId);
+  /* `by` says which of our own doors this came through. It rides on the
+     cancellation itself, so the webhook that announces it in Slack can say who
+     did it instead of guessing. Before this, a cancel the team made in Stripe
+     and one the member made on their settings page posted the same words,
+     "They cancelled", which was wrong for the first (Tosh, 9 Dec 2026). */
+  const params = CANCELLED_BY_TEXT[by]
+    ? { cancellation_details: { comment: `${CANCEL_MARK}${by}` } }
+    : undefined;
+  const sub = await stripe.subscriptions.cancel(subscriptionId, params);
   return sub.status; // 'canceled' on success
+}
+
+/* ── Who ended a subscription ─────────────────────────────────────────────────
+   Every cancel our own code makes carries one of these on Stripe's
+   cancellation_details.comment, prefixed so nothing else is mistaken for one.
+   A cancel without the mark did not come through any of our pages: someone
+   did it in Stripe itself, or Stripe ended it (failed payments, a dispute).
+   The text is what the Slack alert prints, so it is written for Matt reading
+   it on his phone. The comment field itself is never printed: Stripe lets
+   other tools write free text there. */
+const CANCEL_MARK = 'ai-sponsor:';
+const CANCELLED_BY_TEXT = {
+  'member-stop-paying': 'They stopped their plan themselves on their settings page.',
+  'member-deletion': 'They asked to delete their account, which stops billing straight away. The deletion is posted separately.',
+  'deletion-sweep': 'Their account was deleted on the day they asked for, which ended the plan.',
+  'admin-delete': 'The team deleted their account with the admin delete tool.',
+  'stripe-direct': 'Cancelled in Stripe itself, not through our settings page.',
+  'payment-failed': 'Stripe ended it because their payments kept failing.',
+  'disputed': 'Stripe ended it because they disputed a charge with their bank.',
+};
+
+function endedBy(sub) {
+  const details = (sub && sub.cancellation_details) || {};
+  const m = new RegExp(`^${CANCEL_MARK}([a-z-]+)`).exec(String(details.comment || ''));
+  if (m && CANCELLED_BY_TEXT[m[1]]) return m[1];
+  if (details.reason === 'payment_failed') return 'payment-failed';
+  if (details.reason === 'payment_disputed') return 'disputed';
+  if (details.reason === 'cancellation_requested') return 'stripe-direct';
+  return null; // Stripe did not say: the alert leaves the line out
+}
+
+/* What one subscription has actually taken, net of refunds, so the cancel
+   alert can say "$5.00 USD" instead of "after the free trial ended". Paid
+   invoices only: a $0 trial invoice counts as nothing, which is the truth. */
+async function paidSoFar(subscriptionId) {
+  if (!stripe) throw new Error('Stripe is not configured (STRIPE_SECRET_KEY missing).');
+  if (!subscriptionId) return null;
+  const list = await stripe.invoices.list({
+    subscription: subscriptionId, status: 'paid', limit: 100, expand: ['data.charge'],
+  });
+  let paid = 0, refunded = 0, currency = null;
+  for (const inv of list.data || []) {
+    paid += Number(inv.amount_paid || 0);
+    currency = currency || inv.currency;
+    if (inv.charge && typeof inv.charge === 'object') refunded += Number(inv.charge.amount_refunded || 0);
+  }
+  return { paid, refunded, currency: currency || 'usd' };
 }
 
 async function getSubscriptionStatus(subscriptionId) {
@@ -466,6 +523,9 @@ async function getSubscriptionSummary(subscriptionId) {
 module.exports = {
   cancelSubscription,
   getSubscriptionStatus,
+  paidSoFar,
+  endedBy,
+  CANCELLED_BY_TEXT,
   getSubscriptionSummary,
   createCheckoutSession,
   constructWebhookEvent,

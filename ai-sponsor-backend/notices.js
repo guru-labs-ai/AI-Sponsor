@@ -46,9 +46,10 @@
    forms: the warm one, and an approved template for everyone outside the
    window. A notice with no template is a notice that reaches nobody.
 
-   The shape is lifted from trialnotice.js on purpose, including its trick of
-   not asking whether the window is open. Meta is the only thing that knows, so
-   we send, and treat 131047 coming back as the answer.
+   The shape is lifted from trialnotice.js on purpose. It used to share that
+   file's trick of not asking whether the window is open and treating 131047
+   coming back as the answer; on Meta's Cloud API that error never comes back
+   at send time, so this now asks window24.js first, as trialnotice.js does.
 ──────────────────────────────────────────────────────────────────────────── */
 
 /* Meta's code for "outside the 24-hour window" is 131047. 63016 was Twilio's
@@ -60,6 +61,7 @@ const OUTSIDE_WINDOW = /63016|131047/;
    Everyone else, and anyone we know nothing about, gets the English below. */
 const language = require('./language');
 const copy = require('./notice-copy');
+const window24 = require('./window24');
 
 /* "9 September". No year, same reasoning as the trial notice: these dates are
    always days away, and a year makes a note read like a contract. */
@@ -227,6 +229,23 @@ async function sendNotice({
   const body = lang === 'en'
     ? spec.body(filled)
     : copy.leavingBody(lang, kind === 'leaving_paid', filled);
+
+  /* Outside the window, straight to the template. On Meta's Cloud API a text
+     sent outside it is accepted and refused minutes later, so the catch below
+     never sees 131047 and the template was never tried. Kiki, 10 Dec 2026:
+     asked to be deleted a month after last writing, and the notice was logged
+     as sent by text while Meta refused it. paymentnotice.js, trialnotice.js and
+     weekly.js already ask first (window24.js); this module had not. The catch
+     stays for the window closing between the check and the send. */
+  if ((await window24.insideWindow(db, phone)) === false) {
+    if (await sendViaTemplate({ metacloud, phone, spec, lang, filledIn })) {
+      await mark('template');
+      return { sent: true, via: 'template' };
+    }
+    console.warn(`[notice] ${kind} to ${uid} failed (outside 24h window, template not sent)`);
+    await db.recordEvent(uid, 'notice_failed', { kind, key: dedupeKey, reason: 'outside-24h' }, source).catch(() => {});
+    return { sent: false, reason: 'outside-24h' };
+  }
 
   try {
     await whatsapp.sendTextReply(`whatsapp:${phone}`, body);
