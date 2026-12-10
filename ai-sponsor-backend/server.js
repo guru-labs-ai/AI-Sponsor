@@ -59,6 +59,7 @@ const voices = require('./voices'); // sponsor voice allow-list + previews
 const language = require('./language'); // the languages the sponsor speaks, and each person's
 const deletion = require('./deletion');
 const leavingAlert = require('./leaving-alert'); // the Slack post for a deletion request
+const supportSlack = require('./support-slack'); // posts into #ai-sponsor with the app's key (10 Dec 2026)
 const checkin = require('./checkin'); // "it has been a few days", gated on its own template
 const followup = require('./followup'); // the sponsor texts first, inside the 24-hour window
 const { deleteUserIdentity } = deletion;
@@ -4962,9 +4963,9 @@ app.post('/api/redeem-code', async (req, res) => {
   }
 });
 
-// Notify the support pool in Slack about a new ticket. Uses an Incoming Webhook
-// URL (SLACK_SUPPORT_WEBHOOK). If it's not set, this quietly no-ops so the
-// ticket still saves to GHL — the webhook can be added later.
+// Notify the support pool in Slack about a new ticket. Posts with the AI Sponsor
+// Support app's key since 10 Dec 2026 (so posts can be edited or deleted), else
+// the old webhook; see support-slack.js. With neither set it quietly no-ops.
 // Mariam, Mubashir. Abdul taken off on Matt's ask, 6 Nov ("lets remove abdul from those tags").
 const SUPPORT_SLACK_MENTIONS = '<@U0B8NJSJYQH> <@U08V21E9Q8Z>';
 /* What the sweep reports back. Counts and outcomes only: no name, no phone, no
@@ -4984,8 +4985,6 @@ async function notifyDeletionOutcome({ userId, status, note }) {
 }
 
 async function notifySupportSlack({ name, email, subject, message, contactId }) {
-  const url = process.env.SLACK_SUPPORT_WEBHOOK;
-  if (!url) return;
   const loc = process.env.GHL_LOCATION_ID || 'Mgfec8mT0vXxyhp9SizK';
   const link = contactId
     ? `https://app.gohighlevel.com/v2/location/${loc}/contacts/detail/${contactId}`
@@ -5005,19 +5004,13 @@ async function notifySupportSlack({ name, email, subject, message, contactId }) 
     `*Message:* ${message || '(none)'}`,
     link ? `*GHL contact:* ${link}` : '',
   ].filter(Boolean).join('\n');
-  await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text }),
-  });
+  await supportSlack.postToSupportChannel(text);
 }
 
 /* A deletion request, posted once, in words that say whether anybody has to
    act (leaving-alert.js). Same channel and QA filter as support tickets; the
    team is only tagged when something needs a person. */
 async function notifyLeavingSlack({ name, email, scheduledFor, billing, contactId }) {
-  const url = process.env.SLACK_SUPPORT_WEBHOOK;
-  if (!url) return;
   if (qaTest.isQaTest(email)) {
     console.log('[support] QA Guru test deletion request: no Slack message');
     return;
@@ -5029,11 +5022,7 @@ async function notifyLeavingSlack({ name, email, scheduledFor, billing, contactI
     ghlUrl: contactId ? `https://app.gohighlevel.com/v2/location/${loc}/contacts/detail/${contactId}` : null,
     mentions: SUPPORT_SLACK_MENTIONS,
   });
-  await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text }),
-  });
+  await supportSlack.postToSupportChannel(text);
 }
 
 // Support-form submission: save to GHL (tagged ai-sponsor-support) + ping the
