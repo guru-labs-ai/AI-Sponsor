@@ -35,6 +35,30 @@ test('the QA Guru test inbox is recognised, real people are not', () => {
   assert.strictEqual(isQaTest(undefined), false);
 });
 
+test('example.com, .org and .net count as tests too (12 Dec), look-alikes do not', () => {
+  assert.strictEqual(isQaTest('jordan.reyes@example.com'), true);
+  assert.strictEqual(isQaTest(' Jordan.Rivera@Example.COM '), true);
+  assert.strictEqual(isQaTest('x@example.org'), true);
+  assert.strictEqual(isQaTest('x@example.net'), true);
+  assert.strictEqual(isQaTest('x@myexample.com'), false);
+  assert.strictEqual(isQaTest('x@mail.example.com'), false);
+  assert.strictEqual(isQaTest('example.com@gmail.com'), false);
+  assert.strictEqual(isQaTest('x@example.co'), false);
+});
+
+test('the 12 Dec "Jordan Reyes" ticket and the 8 Dec "Jordan Rivera" sign-up post nothing', async () => {
+  sent = [];
+  const t = await alerts.supportTicket({ name: 'Jordan Reyes', email: 'jordan.reyes@example.com',
+    subject: 'Account help', message: "Hi, I'm having trouble accessing my account after a password reset." });
+  const s = await alerts.registered({ name: 'Jordan Rivera', email: 'jordan.rivera@example.com',
+    phone: '+13075550134', access: 'Unpaid' });
+  assert.strictEqual(sent.length, 0, 'nothing sent: ' + JSON.stringify(sent));
+  assert.strictEqual(t.skipped, 'qa-test');
+  assert.strictEqual(s.skipped, 'qa-test');
+  assert.deepStrictEqual(ghl.buildContactBody({ email: 'jordan.rivera@example.com', amendsInterest: true }).tags,
+    ['ai-sponsor', 'qa-test']);
+});
+
 test('a test sign-up via the Amends form is tagged qa-test, never amends-tv', () => {
   const body = ghl.buildContactBody({ name: 'Alex Rivera', email: TEST_EMAIL, amendsInterest: true, source: 'amends-landing-modal' });
   assert.deepStrictEqual(body.tags, ['ai-sponsor', 'qa-test']);
@@ -48,10 +72,10 @@ test('a test sign-up with a beta code is not counted as a beta sign-up', () => {
 
 test('a real person is tagged exactly as before', () => {
   assert.deepStrictEqual(
-    ghl.buildContactBody({ email: 'a@example.com', paymentStatus: 'beta', amendsInterest: true }).tags,
+    ghl.buildContactBody({ email: 'a@mail.test', paymentStatus: 'beta', amendsInterest: true }).tags,
     ['ai-sponsor', 'ai-sponsor-beta', 'amends-tv'],
   );
-  assert.deepStrictEqual(ghl.buildContactBody({ email: 'b@example.com' }).tags, ['ai-sponsor']);
+  assert.deepStrictEqual(ghl.buildContactBody({ email: 'b@mail.test' }).tags, ['ai-sponsor']);
 });
 
 test('a test support ticket is saved with qa-test, a real one without', async () => {
@@ -61,7 +85,7 @@ test('a test support ticket is saved with qa-test, a real one without', async ()
   assert.deepStrictEqual(testUpsert.body.tags, ['ai-sponsor', 'ai-sponsor-support', 'qa-test']);
 
   sent = [];
-  await ghl.submitSupport({ name: 'Real', email: 'real@example.com', subject: 's', message: 'm' });
+  await ghl.submitSupport({ name: 'Real', email: 'real@mail.test', subject: 's', message: 'm' });
   const realUpsert = sent.find((s) => /contacts\/upsert/.test(s.url));
   assert.deepStrictEqual(realUpsert.body.tags, ['ai-sponsor', 'ai-sponsor-support']);
 });
@@ -82,14 +106,14 @@ test('a test support ticket posts nothing to Slack (9 Nov), a real one still doe
   const r = await alerts.supportTicket({ name: 'Sarah M.', email: TEST_EMAIL, subject: 'x', message: 'y' });
   assert.strictEqual(sent.length, 0, 'test ticket sends nothing');
   assert.strictEqual(r.skipped, 'qa-test');
-  await alerts.supportTicket({ name: 'Jen', email: 'jen@example.com', subject: 'Help', message: 'Hi' });
+  await alerts.supportTicket({ name: 'Jen', email: 'jen@mail.test', subject: 'Help', message: 'Hi' });
   assert.strictEqual(sent.length, 1, 'a real ticket is posted');
   assert.ok(sent[0].body.text.includes('New AI Sponsor support ticket'));
 });
 
 test('a real sign-up alert is unchanged', async () => {
   sent = [];
-  await alerts.registered({ name: 'Jen', email: 'jen@example.com', access: 'Beta' });
+  await alerts.registered({ name: 'Jen', email: 'jen@mail.test', access: 'Beta' });
   const t = sent[0].body.text;
   assert.ok(t.includes('New AI Sponsor registration'));
   assert.ok(!t.includes('QA Guru'));

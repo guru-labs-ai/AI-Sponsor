@@ -75,7 +75,7 @@ const THIS_VISIT = { utmSource: '', referrer: '', landing: '/ai-sponsor-registra
 
 test("a returning sign-up reads as a sentence, not raw fields", async () => {
   Date.now = () => SIGNUP;
-  await alerts.registered({ name: 'Sam', email: 't@example.com', access: 'Paid', attribution: { ...FIRST_VISIT, visit: THIS_VISIT } });
+  await alerts.registered({ name: 'Sam', email: 't@mail.test', access: 'Paid', attribution: { ...FIRST_VISIT, visit: THIS_VISIT } });
   const t = lastText();
   assert.ok(t.includes('*Found us:* Google search, 21 October 2026 (22 days ago)'), t);
   assert.ok(t.includes('*First page:* Homepage'), 'the page by name');
@@ -87,10 +87,10 @@ test("a returning sign-up reads as a sentence, not raw fields", async () => {
 
 test("the same sign-up from Stripe's flat snake_case metadata says the same thing", async () => {
   Date.now = () => SIGNUP;
-  await alerts.registered({ email: 't@example.com', access: 'Paid', attribution: { ...FIRST_VISIT, visit: THIS_VISIT } });
+  await alerts.registered({ email: 't@mail.test', access: 'Paid', attribution: { ...FIRST_VISIT, visit: THIS_VISIT } });
   const fromBrowser = lines().filter((l) => /^\*(Found us|First page|Came back through):\*/.test(l));
   await alerts.trialStarted({
-    email: 't@example.com', plan: 'monthly',
+    email: 't@mail.test', plan: 'monthly',
     attribution: {
       plan: 'monthly', userId: 'reg-1', referrer: 'google.com', landing: '/', first_seen: FIRST_VISIT.at,
       visit_landing: THIS_VISIT.landing, visit_at: THIS_VISIT.at,
@@ -104,7 +104,7 @@ test("the same sign-up from Stripe's flat snake_case metadata says the same thin
 test('a sign-up on the first visit has no "came back" line', async () => {
   Date.now = () => SIGNUP;
   await alerts.registered({
-    email: 'x@example.com', access: 'Paid',
+    email: 'x@mail.test', access: 'Paid',
     attribution: { referrer: 'google.com', landing: '/', at: '2026-11-12T03:10:00Z',
       visit: { referrer: 'google.com', landing: '/', at: '2026-11-12T03:10:00Z' } },
   });
@@ -113,11 +113,11 @@ test('a sign-up on the first visit has no "came back" line', async () => {
 });
 
 test('a blog post is named by its title, or by its address before titles existed', async () => {
-  await alerts.registered({ email: 'b@example.com', access: 'Beta', attribution: {
+  await alerts.registered({ email: 'b@mail.test', access: 'Beta', attribution: {
     referrer: 'google.com', landing: '/blog/what-is-debtors-anonymous/', at: '2026-11-01T10:00:00Z',
     title: 'What is Debtors Anonymous, and what helps between meetings?' } });
   assert.ok(lastText().includes('*First page:* Blog: What is Debtors Anonymous, and what helps between meetings?'));
-  await alerts.registered({ email: 'b@example.com', access: 'Beta', attribution: {
+  await alerts.registered({ email: 'b@mail.test', access: 'Beta', attribution: {
     referrer: 'google.com', landing: '/blog/what-is-overeaters-anonymous/', at: '2026-11-01T10:00:00Z' } });
   assert.ok(lastText().includes('*First page:* Blog: What is overeaters anonymous'));
 });

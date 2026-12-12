@@ -76,7 +76,7 @@ test('annual payment formats 49.00 not 4900', async () => {
 
 test('registration alert marks a founding member as free', async () => {
   await alerts.registered({
-    name: 'Freedom', email: 'f@example.com', access: 'Beta',
+    name: 'Freedom', email: 'f@mail.test', access: 'Beta',
     sponsorName: 'Ken', delivery: 'whatsapp', contactId: 'ghl123',
   });
   const t = lastText();
@@ -86,7 +86,7 @@ test('registration alert marks a founding member as free', async () => {
 });
 
 test('re-registration is not announced as a new person', async () => {
-  await alerts.registered({ name: 'Matt', email: 'm@example.com', returning: true });
+  await alerts.registered({ name: 'Matt', email: 'm@mail.test', returning: true });
   assert.ok(lastText().includes('Returning person'));
   assert.ok(!lastText().includes('New AI Sponsor registration'));
 });
@@ -112,7 +112,7 @@ test('cancel keeps founding members on their free access', async () => {
 
 test('browser camelCase attribution is read (a paid Meta click)', async () => {
   await alerts.registered({
-    name: 'Ada', email: 'ada@example.com', access: 'Unpaid',
+    name: 'Ada', email: 'ada@mail.test', access: 'Unpaid',
     attribution: {
       utmSource: 'facebook', utmMedium: 'paid', utmCampaign: 'ais_launch',
       referrer: 'facebook.com', landing: '/ai-sponsor-registration.html',
@@ -157,13 +157,13 @@ test("Lindsay's real 30 Aug metadata reads as a browser visit with no source, no
 });
 
 test('no attribution at all says Unknown, never "no source given"', async () => {
-  await alerts.registered({ email: 'wa@example.com', access: 'Beta' });
+  await alerts.registered({ email: 'wa@mail.test', access: 'Beta' });
   assert.ok(lastText().includes('*Found us:* Unknown (no website visit reached us)'));
   assert.ok(!lastText().includes('No source given'), 'that would claim a visit we never saw');
 });
 
 test('a founding member is flagged as invisible to Stripe', async () => {
-  await alerts.registered({ email: 'f@example.com', access: 'Beta' });
+  await alerts.registered({ email: 'f@mail.test', access: 'Beta' });
   assert.ok(lastText().includes('Stripe never sees this one'));
 });
 

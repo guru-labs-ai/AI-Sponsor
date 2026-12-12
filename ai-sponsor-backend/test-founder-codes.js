@@ -24,17 +24,17 @@ const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 
 test('an AA founding member is tagged with their code in GHL', () => {
-  const tags = ghl.buildContactBody({ email: 'a@example.com', paymentStatus: 'Beta', betaCode: 'AAFOUNDER' }).tags;
+  const tags = ghl.buildContactBody({ email: 'a@mail.test', paymentStatus: 'Beta', betaCode: 'AAFOUNDER' }).tags;
   assert.deepStrictEqual(tags, ['ai-sponsor', 'ai-sponsor-beta', 'ai-sponsor-code-aafounder']);
 });
 
 test('an NA founding member gets the NA tag', () => {
-  const tags = ghl.buildContactBody({ email: 'n@example.com', paymentStatus: 'Beta', betaCode: 'NAFOUNDER' }).tags;
+  const tags = ghl.buildContactBody({ email: 'n@mail.test', paymentStatus: 'Beta', betaCode: 'NAFOUNDER' }).tags;
   assert.ok(tags.includes('ai-sponsor-code-nafounder'));
 });
 
 test('no code, no code tag', () => {
-  const tags = ghl.buildContactBody({ email: 'b@example.com', paymentStatus: 'Beta' }).tags;
+  const tags = ghl.buildContactBody({ email: 'b@mail.test', paymentStatus: 'Beta' }).tags;
   assert.deepStrictEqual(tags, ['ai-sponsor', 'ai-sponsor-beta']);
 });
 
@@ -45,14 +45,14 @@ test('a QA Guru test never gets a code tag', () => {
 
 test('the sign-up alert names the code and its length', async () => {
   sent = [];
-  await alerts.registered({ name: 'Sam', email: 's@example.com', access: 'Beta', code: 'NAFOUNDER', codeDays: 60 });
+  await alerts.registered({ name: 'Sam', email: 's@mail.test', access: 'Beta', code: 'NAFOUNDER', codeDays: 60 });
   const t = sent[0].body.text;
   assert.ok(t.includes('*Code:* NAFOUNDER (60 days free)'), t);
 });
 
 test('a sign-up without a code has no code line', async () => {
   sent = [];
-  await alerts.registered({ name: 'Jen', email: 'j@example.com', access: 'Beta' });
+  await alerts.registered({ name: 'Jen', email: 'j@mail.test', access: 'Beta' });
   assert.ok(!sent[0].body.text.includes('*Code:*'));
 });
 

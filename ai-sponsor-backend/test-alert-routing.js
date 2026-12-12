@@ -34,12 +34,12 @@ const test = (name, fn) => tests.push([name, fn]);
 const PHONE = '+1 203 892 2383';
 
 const customerAlerts = {
-  'sign-up': () => alerts.registered({ name: 'Kiki W', email: 'k@example.com', phone: PHONE, access: 'Paid' }),
-  'trial started': () => alerts.trialStarted({ name: 'Kiki W', email: 'k@example.com', phone: PHONE, plan: 'monthly' }),
-  paid: () => alerts.paid({ name: 'Kiki W', email: 'k@example.com', phone: PHONE, amount: 500, currency: 'usd' }),
-  'trial ending': () => alerts.trialEnding({ name: 'Kiki W', email: 'k@example.com', phone: PHONE, trialEnd: 1796641200 }),
-  'payment failed': () => alerts.paymentFailed({ name: 'Kiki W', email: 'k@example.com', phone: PHONE, amount: 500, currency: 'usd' }),
-  cancelled: () => alerts.cancelled({ name: 'Kiki W', email: 'k@example.com', phone: PHONE }),
+  'sign-up': () => alerts.registered({ name: 'Kiki W', email: 'k@mail.test', phone: PHONE, access: 'Paid' }),
+  'trial started': () => alerts.trialStarted({ name: 'Kiki W', email: 'k@mail.test', phone: PHONE, plan: 'monthly' }),
+  paid: () => alerts.paid({ name: 'Kiki W', email: 'k@mail.test', phone: PHONE, amount: 500, currency: 'usd' }),
+  'trial ending': () => alerts.trialEnding({ name: 'Kiki W', email: 'k@mail.test', phone: PHONE, trialEnd: 1796641200 }),
+  'payment failed': () => alerts.paymentFailed({ name: 'Kiki W', email: 'k@mail.test', phone: PHONE, amount: 500, currency: 'usd' }),
+  cancelled: () => alerts.cancelled({ name: 'Kiki W', email: 'k@mail.test', phone: PHONE }),
 };
 
 for (const [label, fire] of Object.entries(customerAlerts)) {
@@ -48,7 +48,7 @@ for (const [label, fire] of Object.entries(customerAlerts)) {
     assert.strictEqual(sent.length, 1, 'posted once, not copied');
     assert.strictEqual(sent[0].channel, COMMAND_CENTER);
     assert.ok(sent[0].text.includes('AI Sponsor'), 'names the product in a shared channel');
-    assert.ok(sent[0].text.includes('k@example.com'), 'shows the email');
+    assert.ok(sent[0].text.includes('k@mail.test'), 'shows the email');
   });
 }
 
@@ -102,13 +102,13 @@ test('test-mode keys link to the test dashboard', async () => {
 });
 
 test('a real support ticket goes to #realtime-alerts, pings Mariam + Mubashir, needs attention', async () => {
-  await alerts.supportTicket({ name: 'Jen', email: 'jen@example.com', subject: 'Help', message: 'Cannot log in', contactId: 'abc123' });
+  await alerts.supportTicket({ name: 'Jen', email: 'jen@mail.test', subject: 'Help', message: 'Cannot log in', contactId: 'abc123' });
   assert.strictEqual(sent.length, 1);
   assert.strictEqual(sent[0].channel, COMMAND_CENTER);
   const t = sent[0].text;
   assert.ok(t.includes('New AI Sponsor support ticket'));
   assert.ok(t.includes('<@U0B8NJSJYQH> <@U08V21E9Q8Z>'), 'pings the two who answer');
-  assert.ok(t.includes('jen@example.com') && t.includes('Cannot log in'));
+  assert.ok(t.includes('jen@mail.test') && t.includes('Cannot log in'));
   assert.ok(t.includes('*Severity:* Needs attention · *Owner:* Mariam'));
   assert.ok(t.includes('contacts/detail/abc123'), 'links the GHL contact');
 });

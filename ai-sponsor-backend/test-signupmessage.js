@@ -36,7 +36,7 @@ function fakeMeta({ fail = false } = {}) {
 
 const base = {
   waId: 'wa-+14155550123', phone: '+14155550123', name: 'Sam Rivera',
-  email: 'sam@example.com', delivery: 'whatsapp', lang: 'en', returning: false, mirrored: true,
+  email: 'sam@mail.test', delivery: 'whatsapp', lang: 'en', returning: false, mirrored: true,
 };
 
 const tests = [];

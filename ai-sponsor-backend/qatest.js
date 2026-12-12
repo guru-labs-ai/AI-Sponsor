@@ -11,9 +11,18 @@
    carry), never amends-tv. Its Slack alerts first said plainly that it was a
    test and mentioned nobody; since 9 Nov they are not posted at all (Mariam:
    "can we just stop getting these messages").
+
+   Since 8 Dec 2026 the same test robot also signs up and sends tickets from
+   @example.com addresses ("Jordan Rivera" on 8 Dec, "Jordan Reyes" asking for
+   help "after a password reset" on 12 Dec, from the same two test machines).
+   example.com, example.org and example.net are set aside for examples by the
+   internet standards body (RFC 2606): nobody can have a mailbox there, so an
+   address on them is never a member. newsletter.js already leaves them out.
+   This only stops the alerts and tags; the robot keeps testing the site until
+   QA Guru's provider (Replay) takes getaisponsor.com off its list.
 ──────────────────────────────────────────────────────────────────────────── */
 
-const QA_TEST_DOMAINS = ['reloulexei.resend.app'];
+const QA_TEST_DOMAINS = ['reloulexei.resend.app', 'example.com', 'example.org', 'example.net'];
 const QA_TEST_TAG = 'qa-test';
 
 function isQaTest(email) {
