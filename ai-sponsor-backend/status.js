@@ -45,6 +45,7 @@ const crypto = require('crypto');
 const path = require('path');
 const alerts = require('./alerts');
 const db = require('./db');
+const meetings = require('./meetings');
 
 const enabled = true;
 
@@ -222,6 +223,54 @@ function checkMasterPrompt() {
   });
   if (len < 8000) return down(`the master prompt is only ${len} characters, it looks truncated`);
   return ok(`${len.toLocaleString()} characters loaded`);
+}
+
+/* ⛔ THE MEETINGS LIST WENT QUIET FOR THREE WEEKS AND NOTHING SAID SO.
+   The meetings the sponsor hands out, and the public meetings page, come from
+   meetings-data.json, rebuilt every Monday by a GitHub Action ("Meetings list
+   refresh"). A program's list older than 21 days is not used at all. The run
+   failed on 23 Nov, 30 Nov and 7 Dec 2026; the failure only showed on GitHub,
+   so from 7 Dec members got no meetings for any program until Mariam asked on
+   12 Dec. Nobody should have to remember to look.
+
+   Amber once a program misses a weekly update (older than 8 days: a week
+   plus the hours GitHub's scheduler runs late), while members still get its
+   meetings. Red when one passes 21 days, because then they get none. */
+const MEETINGS_LATE_DAYS = 8;
+const DAY_MS = 86400000;
+function checkMeetings(now = Date.now()) {
+  const data = meetings.load();
+  const todo = 'Open the newest "Meetings list refresh" run in the Actions tab of the AI-Sponsor repo on GitHub, see which step failed, fix it, then press "Run workflow" to rebuild the list.';
+  if (!data) return down('no meeting list is loaded', {
+    impact: 'The sponsor gives no meetings at all and the public meetings page is empty.',
+    action: todo,
+  });
+  const programs = data.checked && Object.keys(data.checked).length
+    ? Object.keys(data.checked)
+    : [...new Set(data.meetings.map((m) => m.program))];
+  const ages = programs.map((p) => {
+    const at = (data.checked && data.checked[p]) || data.generatedAt;
+    return { p, at: String(at).slice(0, 10), days: (now - Date.parse(at)) / DAY_MS };
+  });
+  const day = (a) => `${a.p} (updated ${a.at})`;
+  const stale = ages.filter((a) => !(a.days <= meetings.STALE_AFTER_DAYS));
+  if (stale.length) {
+    return down(`no meetings for ${stale.length === ages.length ? 'any program' : stale.map((a) => a.p).join(', ')}: the list is more than ${meetings.STALE_AFTER_DAYS} days old (${stale.map(day).join(', ')})`, {
+      impact: 'Members who ask their sponsor for a meeting get none for these programs, and the public meetings page shows none.',
+      action: todo,
+    });
+  }
+  const late = ages.filter((a) => a.days > MEETINGS_LATE_DAYS);
+  if (late.length) {
+    const oldest = late.reduce((a, b) => (a.days > b.days ? a : b));
+    const cutoff = new Date(Date.parse(oldest.at) + meetings.STALE_AFTER_DAYS * DAY_MS).toISOString().slice(0, 10);
+    return warn(`the weekly update missed ${late.map(day).join(', ')}`, {
+      impact: `Nothing is lost yet: members still get these meetings. If the list is not updated, they stop getting any for ${late.length === 1 ? 'it' : 'them'} from ${cutoff}.`,
+      action: todo,
+    });
+  }
+  const newest = ages.reduce((a, b) => (a.days < b.days ? a : b));
+  return ok(`all ${ages.length} programs updated in the last week, last on ${newest.at}`);
 }
 
 /* ⛔ THE STRIPE ACCOUNT IS SHARED and this check was wrong until it was run.
@@ -569,6 +618,7 @@ async function runChecks() {
     timed('Master prompt', 'The sponsor', async () => checkMasterPrompt()),
     timed('Voice notes in', 'The sponsor', checkOpenAI),
     timed('Sponsor speaks', 'The sponsor', checkXai),
+    timed('Meetings list', 'The sponsor', async () => checkMeetings()),
 
     timed('WhatsApp number', 'WhatsApp', checkWhatsApp),
     timed('WhatsApp token life', 'WhatsApp', checkMetaTokenLife),
@@ -853,4 +903,4 @@ router.post('/check', async (req, res) => {
   }
 });
 
-module.exports = { router, enabled, setContext, runChecks, getStatus, runAndAlert, startInterval, _internals: { timed, holdAmber, checkAndAlert, sinceText } };
+module.exports = { router, enabled, setContext, runChecks, getStatus, runAndAlert, startInterval, _internals: { timed, holdAmber, checkAndAlert, sinceText, checkMeetings } };
