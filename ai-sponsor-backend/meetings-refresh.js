@@ -466,6 +466,33 @@ function markNoPasscode(m) {
   m.passcodeListed = false;
   return m;
 }
+
+/* ── One way in, or it is left out ─────────────────────────────────────────
+   23 Nov, 30 Nov and 7 Dec 2026: each weekly run rebuilt ~7,700 good meetings,
+   then test-meetings.js found ONE meeting with no way in it could open, failed,
+   and the whole list was thrown away. Nothing was saved for three weeks, the
+   list passed 21 days on 7 Dec, and from then on the sponsor and the meetings
+   page had no meetings at all for any program.
+
+   So the run now leaves such a meeting out itself, by the same rule the test
+   holds the file to (test-meetings.js, "every meeting has one way in"), and
+   names it as a yellow warning on the run. One odd listing can no longer cost
+   members every other meeting. The test still checks the written file on its
+   own, so a mistake here still stops the run. */
+const OPENABLE_ZOOM = /^https:\/\/([a-z0-9]+\.)?zoom\.us\/j\/\d{9,11}(\?pwd=[A-Za-z0-9._-]+)?$/;
+function hasWayIn(m) {
+  if (m.phone) return /^\+\d/.test(String(m.phone.number || '')) && /^tel:\+\d+,,/.test(m.link || '');
+  if (m.platform) return /^https:\/\//.test(m.link || '');
+  return OPENABLE_ZOOM.test(m.link || '');
+}
+function dropNoWayIn(list, rejected = []) {
+  return list.filter((m) => {
+    if (hasWayIn(m)) return true;
+    rejected.push([m.program, m.id, `no way in that opens (${m.link || 'no link'})`]);
+    console.log(`::warning::${m.program}: left out "${m.name}" (${m.id}), no way in that opens: ${m.link || 'no link'}`);
+    return false;
+  });
+}
 const DA_CRAWL_DELAY_MS = 5000;
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -1484,8 +1511,10 @@ async function main() {
   const results = await Promise.all(SOURCES.map(async (s) => {
     try { return { programs: s.programs, found: await s.run(now, rejected) }; } catch (e) { return { programs: s.programs, error: e.message }; }
   }));
-  const { meetings, checked, problems } = assemble(results, previous, now);
-  meetings.forEach(markNoPasscode);
+  const assembled = assemble(results, previous, now);
+  const { checked, problems } = assembled;
+  assembled.meetings.forEach(markNoPasscode);
+  const meetings = dropNoWayIn(assembled.meetings, rejected);
   const freshlyChecked = Object.values(checked).filter((iso) => iso === now.toISOString()).length;
   if (!freshlyChecked) {
     console.error(`Not writing: no directory answered properly.\n  ${problems.join('\n  ')}`);
@@ -1523,5 +1552,5 @@ module.exports = {
   zoomFrom, passcodeFrom, whoFrom, aaProblem, alAnonProblem, alAnonWhen, acaProblem, acaMeeting,
   parseIcs, uaProblem, uaMeeting, assemble, FLOOR, naProblem, naMeeting,
   oaIndexProblem, parseOaPage, oaProblem, oaMeeting, parseSlaaCell, slaaProblem, slaaMeeting, textProblem, clean,
-  zoomPageShowsRoom, keepOldIfRoomExists, SCHEDULED_ROOM, markNoPasscode, daUkMeetings, daCanadaMeetings, notAlreadyListed, daOrBda, ONLY_OLD,
+  zoomPageShowsRoom, keepOldIfRoomExists, SCHEDULED_ROOM, markNoPasscode, hasWayIn, dropNoWayIn, daUkMeetings, daCanadaMeetings, notAlreadyListed, daOrBda, ONLY_OLD,
 };

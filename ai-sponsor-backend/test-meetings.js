@@ -895,6 +895,38 @@ check('a week ask is answered day by day, never stopping after two or three days
 check('and it never corrects itself inside a reply', weekAsk.includes('Never correct yourself inside it ("wait"'), true);
 check('every meetings block carries the total across programs', /In all you hold [\d,]+ online meetings a week across \d+ programs \(/.test(weekAsk), true);
 
+/* 23 Nov to 7 Dec 2026: one meeting with no way in failed the check below and
+   the whole weekly list was thrown away three weeks running. The run now
+   leaves such a meeting out itself, by the same rule, and keeps the rest. */
+group('one meeting with no way in is left out, never the whole list (12 Dec)');
+{
+  const zoom = { id: 'aa-1', program: 'AA', name: 'Good Zoom', link: 'https://us02web.zoom.us/j/12345678901?pwd=abc.1' };
+  const plainZoom = { id: 'na-1', program: 'NA', name: 'Plain Zoom', link: 'https://zoom.us/j/123456789' };
+  const phoneMtg = { id: 'da-p', program: 'DA', name: 'Phone', phone: { number: '+16465588656' }, link: 'tel:+16465588656,,123456789#' };
+  const otherPlatform = { id: 'da-o', program: 'DA', name: 'Meet', platform: 'Google Meet', link: 'https://meet.google.com/abc-defg-hij' };
+  const extraParam = { id: 'oa-1', program: 'OA', name: 'Extra', link: 'https://zoom.us/j/12345678901?pwd=abc&uname=x' };
+  const personalRoom = { id: 'oa-2', program: 'OA', name: 'Personal', link: 'https://zoom.us/my/someroom' };
+  const twelveDigits = { id: 'aa-2', program: 'AA', name: 'Long', link: 'https://zoom.us/j/123456789012' };
+  const noLink = { id: 'ua-1', program: 'UA', name: 'Nothing', link: '' };
+  const badPhone = { id: 'da-b', program: 'DA', name: 'Bad phone', phone: { number: '646 558 8656' }, link: 'tel:6465588656' };
+  const httpPlatform = { id: 'da-h', program: 'DA', name: 'Plain http', platform: 'Other', link: 'http://example.org/room' };
+  const good = [zoom, plainZoom, phoneMtg, otherPlatform];
+  const bad = [extraParam, personalRoom, twelveDigits, noLink, badPhone, httpPlatform];
+  check('every kind of good way in is kept', good.map(refresh.hasWayIn), [true, true, true, true]);
+  check('links that cannot be opened as given are not', bad.map(refresh.hasWayIn), [false, false, false, false, false, false]);
+  const rejected = [];
+  const log = console.log; const said = []; console.log = (s) => said.push(String(s));
+  const kept = refresh.dropNoWayIn([...good, ...bad], rejected);
+  console.log = log;
+  check('the good ones are all kept, in order', kept.map((m) => m.id), good.map((m) => m.id));
+  check('each one left out is recorded with its program and id', rejected.map(([p, id]) => `${p}:${id}`), bad.map((m) => `${m.program}:${m.id}`));
+  check('and named on the run as a yellow warning', said.filter((s) => s.startsWith('::warning::')).length, bad.length);
+  check('the run uses it before writing the file', /const meetings = dropNoWayIn\(assembled\.meetings, rejected\);[\s\S]*fs\.writeFileSync\(OUT/.test(require('fs').readFileSync(path.resolve(__dirname, 'meetings-refresh.js'), 'utf8')), true);
+  check('it matches the rule the real list is held to below, case by case',
+    [...good, ...bad].map((m) => refresh.hasWayIn(m) === (m.phone ? /^\+\d/.test(m.phone.number) && /^tel:\+\d+,,/.test(m.link)
+      : m.platform ? /^https:\/\//.test(m.link) : /^https:\/\/([a-z0-9]+\.)?zoom\.us\/j\/\d{9,11}(\?pwd=[A-Za-z0-9._-]+)?$/.test(m.link))).every(Boolean), true);
+}
+
 group('the real list, as written');
 const real = JSON.parse(require('fs').readFileSync(path.resolve(__dirname, 'meetings-data.json'), 'utf8'));
 const ids = new Set(real.meetings.map((m) => m.id));
