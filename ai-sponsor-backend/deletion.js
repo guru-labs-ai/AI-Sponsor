@@ -241,12 +241,17 @@ const SWEEP_ON = String(process.env.DELETION_SWEEP || '').toLowerCase() === 'on'
    a fixed shape, so it says less than the warm text: it is an account notice,
    not the sponsor talking. ⚠️ Change approved wording through Meta's API (edit
    in place); never delete and recreate the name. Until Meta approves it the
-   send fails, is logged, and the deletion is unaffected. */
+   send fails, is logged, and the deletion is unaffected.
+
+   Submitted to Meta on 14 Dec 2026 (en_US, UTILITY, id 1928479811473275), the
+   first time it existed there. The wording no longer says "Nothing was kept":
+   the Privacy Policy keeps billing records as long as tax law requires, so
+   it names what is actually gone instead. Keep this text identical to Meta's. */
 const DELETED_TEMPLATE = 'account_deleted';
 const DELETED_TEMPLATE_TEXT =
   'Hi {{1}}, a quick note about your account, not a message from your sponsor. ' +
-  'Your AI Sponsor account and everything in it have now been deleted, as you asked. ' +
-  'Nothing was kept, and there is nothing more you need to do.';
+  'Your AI Sponsor account, your conversations and everything you shared with your sponsor have now been deleted, as you asked. ' +
+  'There is nothing more you need to do.';
 
 function confirmationText(theirName) {
   const hi = theirName ? `${theirName}, ` : '';
