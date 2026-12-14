@@ -27,14 +27,21 @@ const list = (checked) => ({
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 
-test('every program updated this week is OK, and says when', () => {
-  meetings._setData(list({ AA: ago(2), NA: ago(2), DA: ago(6.5) }));
+test('every program updated by the last run is OK, and says when', () => {
+  meetings._setData(list({ AA: ago(2), NA: ago(2), DA: ago(4.5) }));
   const r = checkMeetings(NOW);
   assert.strictEqual(r.state, 'ok');
-  assert.strictEqual(r.detail, `all 3 programs updated in the last week, last on ${ago(2).slice(0, 10)}`);
+  assert.strictEqual(r.detail, `all 3 programs up to date, last updated ${ago(2).slice(0, 10)}`);
 });
 
-test('a missed week is amber, names the program, and says when members would lose it', () => {
+test('one missed run (Monday and Thursday runs, so over 5 days) is already amber', () => {
+  meetings._setData(list({ AA: ago(2), NA: ago(5.5) }));
+  const r = checkMeetings(NOW);
+  assert.strictEqual(r.state, 'warn');
+  assert.ok(r.detail.startsWith('the last update missed NA'), r.detail);
+});
+
+test('a long-missed program is amber, named, and says when members would lose it', () => {
   meetings._setData(list({ AA: ago(2), OA: ago(10) }));
   const r = checkMeetings(NOW);
   assert.strictEqual(r.state, 'warn');
@@ -45,9 +52,15 @@ test('a missed week is amber, names the program, and says when members would los
   assert.ok(r.action.includes('Meetings list refresh'), r.action);
 });
 
-test('just over a week, as GitHub runs late, is still OK', () => {
-  meetings._setData(list({ AA: ago(7.6) }));
+test('Thursday to Monday with GitHub running hours late (4.9 days) is still OK', () => {
+  meetings._setData(list({ AA: ago(4.9) }));
   assert.strictEqual(checkMeetings(NOW).state, 'ok');
+});
+
+test('the refresh runs twice a week, so one failed run is retried by itself', () => {
+  const yml = require('fs').readFileSync(require('path').join(__dirname, '..', '.github', 'workflows', 'meetings-refresh.yml'), 'utf8');
+  const crons = [...yml.matchAll(/cron:\s*'([^']+)'/g)].map((m) => m[1].split(/\s+/)[4]);
+  assert.deepStrictEqual(crons.sort(), ['1', '4'], 'Monday and Thursday: ' + crons.join(','));
 });
 
 test('past 21 days is red, because members get no meetings at all', () => {

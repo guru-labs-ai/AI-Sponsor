@@ -227,16 +227,19 @@ function checkMasterPrompt() {
 
 /* ⛔ THE MEETINGS LIST WENT QUIET FOR THREE WEEKS AND NOTHING SAID SO.
    The meetings the sponsor hands out, and the public meetings page, come from
-   meetings-data.json, rebuilt every Monday by a GitHub Action ("Meetings list
-   refresh"). A program's list older than 21 days is not used at all. The run
-   failed on 23 Nov, 30 Nov and 7 Dec 2026; the failure only showed on GitHub,
-   so from 7 Dec members got no meetings for any program until Mariam asked on
-   12 Dec. Nobody should have to remember to look.
+   meetings-data.json, rebuilt every Monday and Thursday by a GitHub Action
+   ("Meetings list refresh"). A program's list older than 21 days is not used
+   at all. The run failed on 23 Nov, 30 Nov and 7 Dec 2026; the failure only
+   showed on GitHub, so from 7 Dec members got no meetings for any program
+   until it was noticed on 12 Dec. Mariam, 14 Dec: this has to happen
+   automatically, without anybody asking or remembering.
 
-   Amber once a program misses a weekly update (older than 8 days: a week
-   plus the hours GitHub's scheduler runs late), while members still get its
-   meetings. Red when one passes 21 days, because then they get none. */
-const MEETINGS_LATE_DAYS = 8;
+   Amber as soon as a program misses ONE run (older than 5 days: the longest
+   normal gap is Thursday to Monday, 4 days, plus the hours GitHub's scheduler
+   runs late), while members still get its meetings and the next run may well
+   fix it by itself. Red when one passes 21 days, because then they get none.
+   Either way the all-clear posts by itself once it is fixed. */
+const MEETINGS_LATE_DAYS = 5;
 const DAY_MS = 86400000;
 function checkMeetings(now = Date.now()) {
   const data = meetings.load();
@@ -264,13 +267,13 @@ function checkMeetings(now = Date.now()) {
   if (late.length) {
     const oldest = late.reduce((a, b) => (a.days > b.days ? a : b));
     const cutoff = new Date(Date.parse(oldest.at) + meetings.STALE_AFTER_DAYS * DAY_MS).toISOString().slice(0, 10);
-    return warn(`the weekly update missed ${late.map(day).join(', ')}`, {
+    return warn(`the last update missed ${late.map(day).join(', ')}`, {
       impact: `Nothing is lost yet: members still get these meetings. If the list is not updated, they stop getting any for ${late.length === 1 ? 'it' : 'them'} from ${cutoff}.`,
       action: todo,
     });
   }
   const newest = ages.reduce((a, b) => (a.days < b.days ? a : b));
-  return ok(`all ${ages.length} programs updated in the last week, last on ${newest.at}`);
+  return ok(`all ${ages.length} programs up to date, last updated ${newest.at}`);
 }
 
 /* ⛔ THE STRIPE ACCOUNT IS SHARED and this check was wrong until it was run.

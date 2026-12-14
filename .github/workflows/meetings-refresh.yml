@@ -3,6 +3,12 @@
 # the fellowships' own directories every week, well inside that window: a
 # missed week or two just means a slightly older list, never a wrong one.
 #
+# Twice a week since 14 Dec 2026 (Monday and Thursday). The Monday-only run
+# failed 23 Nov, 30 Nov and 7 Dec and nobody saw it until members had no
+# meetings at all. Now one failed run is retried by itself three or four days
+# later, and the status check (status.js "Meetings list") posts to Slack as
+# soon as a run is missed. Mariam: no one should have to ask or remember.
+#
 # Ten programs from nine directories (DA, BDA, WA, AA, Al-Anon, ACA, UA, NA,
 # OA, SLAA); OA reads ~1,100 meeting pages, so a run takes about 7 minutes. When
 # one directory fails or comes back thin (a layout change, not a quiet week),
@@ -14,6 +20,7 @@ name: Meetings list refresh
 on:
   schedule:
     - cron: '23 5 * * 1'
+    - cron: '23 5 * * 4'
   workflow_dispatch:
 
 permissions:
