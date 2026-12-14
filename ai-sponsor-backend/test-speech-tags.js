@@ -125,7 +125,7 @@ check('the spoken copy is put on the context', server.includes('context.spokenTe
    it (stripEmojiNearCrisis was added Sep 2026) and tightly enough that dropping
    the strip, or feeding it something other than markerFree, still fails here. */
 check('the returned copy is the clean one',
-  /const replyText = [^;]*voices\.stripSpeechTags\(markerFree\)/.test(server), true);
+  /(?:const|let) replyText = [^;]*voices\.stripSpeechTags\(markerFree\)/.test(server), true);
 check('direction is given when the reply is already spoken',
   /if \(context\.replyIsSpoken\) systemBlocks\.push\(\{ type: 'text', text: SPEAKING_DIRECTION \}\)/.test(server), true);
 check('direction is given when the sponsor can choose to speak',

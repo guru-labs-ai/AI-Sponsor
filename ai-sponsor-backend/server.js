@@ -22,6 +22,7 @@ const newsletter = require('./newsletter'); // GHL newsletter totals for the Nor
 const meetingReviews = require('./meeting-reviews'); // checking reported meetings at /meeting-reports
 const phonerules = require('./phonerules'); // is this a real number in that country
 const signupCountries = require('./signup-countries'); // not open to new numbers from Africa or Iran (Matt, 28 Nov)
+const invite = require('./invite'); // the sign-up page, for a member who wants to bring a friend (14 Dec)
 const privacyAnswer = require('./privacy-answer'); // "is this private?" always hears "Your messages are encrypted."
 const countries = require('./countries'); // phone prefix -> country and US state
 const trialnotice = require('./trialnotice'); // the "your trial ends" WhatsApp notice
@@ -2702,6 +2703,7 @@ async function getSponsorReply(userId, message, context) {
   if (userContext) systemBlocks.push({ type: 'text', text: userContext });
   if (memoryBlock) systemBlocks.push({ type: 'text', text: memoryBlock });
   if (settingsBlock) systemBlocks.push({ type: 'text', text: settingsBlock });
+  systemBlocks.push({ type: 'text', text: invite.buildInviteBlock(userId) });
   /* Stable between messages: the record only changes when the step work moves
      on, so both sit above the cache marker. The rules for keeping it come
      only on this path, because this is the one that takes the [[step: ...]]
@@ -3121,8 +3123,25 @@ async function getSponsorReply(userId, message, context) {
     if (fixedReply) {
       rawReply = fixedReply;
     } else {
-      console.log('[meetings] second draft still made one up (or failed); sending the plain line instead');
-      rawReply = meetings.NO_MADE_UP_MEETING;
+      /* Real meetings in front of it: those, written out, rather than a line
+         asking them which program (14 Dec). */
+      const real = meetings.fallbackFromBlock(meetingsBlock);
+      console.log(`[meetings] second draft still made one up (or failed); sending ${real ? 'the soonest real ones' : 'the plain line'} instead`);
+      rawReply = real || meetings.NO_MADE_UP_MEETING;
+    }
+  }
+
+  /* A promise instead of a meeting ("let me find you one, I'll drop the link
+     right here") when it was holding real ones. The person cannot be written
+     to again until they write, so the promise is never kept: on 3 Dec a member
+     who asked for a meeting right now got three of those in a row and no link,
+     and has not written since. The soonest real ones go out instead. */
+  if (/^## RECOVERY MEETINGS YOU CAN OFFER/.test(meetingsBlock || '') && meetings.asksAboutMeetings(message)
+      && meetings.promisesInsteadOfGiving(rawReply)) {
+    const fixed = meetings.givingNotPromising(rawReply, meetingsBlock);
+    if (fixed) {
+      console.log('[meetings] reply promised a meeting without giving one; the soonest real ones go in its place');
+      rawReply = fixed;
     }
   }
 

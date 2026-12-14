@@ -927,6 +927,65 @@ group('one meeting with no way in is left out, never the whole list (12 Dec)');
       : m.platform ? /^https:\/\//.test(m.link) : /^https:\/\/([a-z0-9]+\.)?zoom\.us\/j\/\d{9,11}(\?pwd=[A-Za-z0-9._-]+)?$/.test(m.link))).every(Boolean), true);
 }
 
+group('a meeting right now: ones already on count, and a promise is never sent instead (14 Dec)');
+{
+  // The real asks, word for word (30 Nov, 3 Dec), and talk that only mentions a meeting.
+  check('"happening right now ... already started" is a right-now ask',
+    meetings.asksForNow("I'm looking for a zoom meeting happening right now at 5pm eastern and I don't care if it's already started"), true);
+  check('"a meeting of any fellowship right now?" is too', meetings.asksForNow('Is there a meeting of any fellowship right now?'), true);
+  check('"a DA or SLAA meeting right now?" is too', meetings.asksForNow('Can u tell me of a DA or SLAA meeting right now?'), true);
+  check('"right now I\'m struggling, I went to a meeting" is not a request', meetings.asksForNow("Right now I'm struggling. I went to a meeting yesterday."), false);
+  check('a meeting tomorrow is not a right-now ask', meetings.asksForNow('can you find me a DA meeting tomorrow?'), false);
+  check('askIn carries it', meetings.askIn('any WA meeting on now?').now, true);
+
+  // WA_DAILY: every day 18:00 London. 18:20 London on Tue 20 Oct (BST) = 17:20 UTC.
+  meetings._setData(fresh('2026-10-20T08:00:00Z'));
+  const twenty = at('2026-10-20T17:20:00Z');
+  const nowBlock = meetings.buildMeetingsBlock({ message: 'is there a WA meeting on right now? I can join late', programField: 'WA', userZone: 'Europe/London', now: twenty });
+  check('asked for now, the one that began 20 minutes ago is offered', nowBlock.includes('started 20 minutes ago'), true);
+  check('with the line telling it to give the soonest now, not later', nowBlock.includes(meetings.NOW_LINE), true);
+  const plainBlock = meetings.buildMeetingsBlock({ message: 'can you find me a WA meeting', programField: 'WA', userZone: 'Europe/London', now: twenty });
+  check('asked plainly, a meeting 20 minutes in is not offered (as before)', plainBlock.includes('started 20 minutes ago'), false);
+  check('and the right-now line is not there', plainBlock.includes(meetings.NOW_LINE), false);
+  const late = meetings.buildMeetingsBlock({ message: 'is there a WA meeting on right now?', programField: 'WA', userZone: 'Europe/London', now: at('2026-10-20T17:50:00Z') });
+  check('50 minutes in is too late to offer as on now', late.includes('started 50 minutes ago'), false);
+  const noZone = meetings.buildMeetingsBlock({ message: 'is there a WA meeting on right now?', programField: 'WA', userZone: null, now: twenty });
+  check('without their time zone it is still offered, once', (noZone.match(/started 20 minutes ago/g) || []).length, 1);
+
+  // The 3 Dec replies, word for word: promises, no link.
+  const promised = [
+    'Let me grab one on now. The nearest live ones I\'m holding run later this morning, nothing of mine is on right at 6:45. Want the next one up, with the link?',
+    'You\'re welcome, SG. Want me to send you the next one up this morning, with the link?',
+    'Let me find you the next one and I\'ll drop the link right here.',
+  ];
+  check('each 3 Dec reply is caught as a promise instead of a meeting', promised.map(meetings.promisesInsteadOfGiving), [true, true, true]);
+  check('a reply that gives a meeting is not', meetings.promisesInsteadOfGiving('Here is one: https://zoom.us/j/98765432100?pwd=xyz, starting in 10 minutes.'), false);
+  check('a phone meeting given is not either', meetings.promisesInsteadOfGiving("Let me know how it goes. It's by phone: call +16465588656, access code 123."), false);
+  check('"let me know how the meeting goes" is not a promise of a link', meetings.promisesInsteadOfGiving('Let me know how the meeting goes tonight.'), false);
+
+  const fixed = meetings.givingNotPromising(promised[2] + ' Walking in late is fine.', nowBlock);
+  check('the promise is replaced by the real meeting, link included', fixed.includes('https://zoom.us/j/98765432100?pwd=xyz') && fixed.includes('"Underscheduling"'), true);
+  check('and the promise itself is gone', /drop the link/.test(fixed), false);
+  check('what else it said stays', fixed.startsWith('Walking in late is fine.'), true);
+  check('it says the one on now started 20 minutes ago', fixed.includes('started 20 minutes ago'), true);
+  check('nothing to give: no change', meetings.givingNotPromising(promised[2], '## RECOVERY MEETINGS\nnothing here'), null);
+  check('the fallback copies only what the block holds', meetings.fallbackFromBlock(nowBlock).split('\n').filter((l) => /https?:/.test(l)).every((l) => nowBlock.includes(l.split(',')[0].split(' (')[0])), true);
+}
+
+group('a friend who wants a sponsor too: the sign-up page, or the plain truth (14 Dec)');
+{
+  const invite = require(path.resolve(__dirname, 'invite.js'));
+  const us = invite.buildInviteBlock('wa-+12035550123');
+  check('a member gets the sign-up page to pass on', us.includes('https://getaisponsor.com/ai-sponsor-registration.html'), true);
+  check('given only when asked', us.includes('When, and only when, they ask'), true);
+  check('and never pushed', us.includes('Never bring this up yourself'), true);
+  const ke = invite.buildInviteBlock('wa-+254700000000');
+  check('a member in Kenya is told plainly it is not open there yet', ke.includes('not taking new people from Kenya yet'), true);
+  check('a web member (no number) gets the page', invite.buildInviteBlock('reg-1234').includes('Give them that link'), true);
+  check('the server gives it to the sponsor on every reply', /systemBlocks\.push\(\{ type: 'text', text: invite\.buildInviteBlock\(userId\) \}\)/.test(require('fs').readFileSync(path.resolve(__dirname, 'server.js'), 'utf8')), true);
+  check('no dashes in what it tells members', /[—–]/.test(us + ke), false);
+}
+
 group('the real list, as written');
 const real = JSON.parse(require('fs').readFileSync(path.resolve(__dirname, 'meetings-data.json'), 'utf8'));
 const ids = new Set(real.meetings.map((m) => m.id));

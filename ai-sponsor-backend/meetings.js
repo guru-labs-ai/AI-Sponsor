@@ -620,6 +620,23 @@ const CONTINUES = /\b(any ?more|more|another|others?|else|again|also|too|continu
 const MORE_DAYS =/\b(this|next|the|whole|coming) week\b|\b(following|next|coming|other) (few |couple of )?days\b|\brest of the week\b|\blater (in|this) (the )?week\b|\bdays after\b|\bweek ahead\b/i;
 const WEEKEND = /\bweekends?\b/i;
 
+/* "A meeting right now". On 30 Nov a member asked for one "happening right
+   now... I don't care if it's already started", and on 3 Dec for "a meeting of
+   any fellowship right now". The list only held meetings starting from ten
+   minutes before, so the sponsor had nothing on, sent them to the finder
+   sites, and they said "I want u to find it". Asked like this, meetings that
+   began in the last NOW_LOOKBACK_MS count too: joining late is normal.
+   Only when they are asking for one: "right now I'm struggling, I went to a
+   meeting" is not a request for a meeting that is on now. */
+const NOW_ASK = /\b(?:now|on now|in progress|already (?:started|begun|going|running|on)|started already|join(?:ing)? (?:it |one )?late|mid[- ]?meeting|this (?:minute|moment)|as we speak)\b/i;
+const MEETING_WORD = /\b(?:meetings?|zoom|groups?|fellowships?|rooms?)\b/i;
+const NOW_REQUEST = /\?|\b(?:find|give|send|get|show|tell|need|want|looking for|is there|are there|any)\b/i;
+const NOW_LOOKBACK_MS = 45 * 60000;
+function asksForNow(text) {
+  const t = String(text || '');
+  return MEETING_WORD.test(t) && NOW_REQUEST.test(t) && NOW_ASK.test(t);
+}
+
 function askIn(text) {
   return {
     days: [...weekdaysIn(text), ...(WEEKEND.test(String(text || '')) ? [6, 0] : [])],
@@ -627,6 +644,7 @@ function askIn(text) {
     want: genderAsked(text),
     week: MORE_DAYS.test(String(text || '')),
     all: ALL_ASK.test(String(text || '').replace(/\ball genders?\b/gi, '')),
+    now: asksForNow(text),
   };
 }
 
@@ -916,6 +934,17 @@ function windowDay(list, want = null, week = false, win = null, most = null) {
   return picked.sort((a, b) => a.at - b.at);
 }
 
+// The same meeting at the same time once: one on now can also be a day's pick.
+function withoutRepeats(list) {
+  const seen = new Set();
+  return list.filter(({ m, at }) => {
+    const k = `${m.id}@${at}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
 /* Each program's picks, and, when they named days, how many of everything
    held fit what they asked on each of those days (counts), so a "none" the
    sponsor says is checked against every meeting, not the few it was shown. */
@@ -932,12 +961,22 @@ function upcoming(programs, now, data, userZone, ask = {}) {
   const counts = {};
   for (const p of programs) {
     const mine = data.meetings.filter((m) => m.program === p);
+    /* Asked for one now: what is on this minute (begun in the last 45 minutes)
+       and what starts in the next two hours, soonest first, open before
+       women- or men-only. Not when they named other days than today. */
+    const today = dayKey(dateIn(frame || 'UTC', now));
+    const rightNow = ask.now && (!wanted || wanted.has(today))
+      ? mine.flatMap((m) => starts(m, now - NOW_LOOKBACK_MS, 1).map((at) => ({ m, at })))
+        .filter((x) => x.at >= now - NOW_LOOKBACK_MS && x.at <= now + LATE_NIGHT_WINDOW_MS)
+        .filter(fits(ask.want))
+        .sort((a, b) => (a.m.who ? 1 : 0) - (b.m.who ? 1 : 0) || a.at - b.at)
+      : [];
     if (!userZone) {
-      out[p] = mine
+      const next = mine
         .map((m) => ({ m, at: nextStart(m, now) }))
         .filter((x) => x.at !== null)
-        .sort((a, b) => a.at - b.at)
-        .slice(0, PER_PROGRAM);
+        .sort((a, b) => a.at - b.at);
+      out[p] = withoutRepeats([...rightNow.slice(0, 2), ...next]).slice(0, PER_PROGRAM);
       continue;
     }
     const days = new Map(); // their calendar day -> its meetings in waking hours, in time order
@@ -966,7 +1005,7 @@ function upcoming(programs, now, data, userZone, ask = {}) {
       : [];
     // Open before women- or men-only, and not two starting at the same time.
     const soonest = [];
-    for (const x of [...night.filter((n) => !n.m.who), ...night.filter((n) => n.m.who)]) {
+    for (const x of [...rightNow, ...night.filter((n) => !n.m.who), ...night.filter((n) => n.m.who)]) {
       if (soonest.length >= 2) break;
       if (soonest.every((s) => Math.abs(s.at - x.at) >= 30 * 60000)) soonest.push(x);
     }
@@ -977,7 +1016,7 @@ function upcoming(programs, now, data, userZone, ask = {}) {
       .map(([key, day]) => [key, ask.all && !perDayFew
         ? windowDay(day.list, ask.want, false, win || { from: WAKING.from * 60, to: WAKING.to * 60 }, PER_ALL)
         : win ? windowDay(day.list, ask.want, perDayFew, win) : spreadDay(day.list, ask.want, perDayFew, usedThisWeek)]));
-    out[p] = [...soonest, ...[...picks.values()].flat()];
+    out[p] = withoutRepeats([...soonest, ...[...picks.values()].flat()]);
     // Per day: how many fit, and how many of those are shown, so it never takes the few for all.
     if (wanted) {
       counts[p] = dates.map(({ key, label }) => ({
@@ -1188,7 +1227,8 @@ function buildMeetingsBlock({ message, programField, userZone, zoneTold = false,
       : null;
     if (!fresh.length) return ['## RECOVERY MEETINGS', staleLine, ...otherLines, ...standingLines()].join('\n');
 
-    const ask = userZone ? { ...askIn(message), zone: zoneIn(message, userZone) } : { days: weekdaysIn(message) };
+    // "Right now" needs no time zone: now is the same instant everywhere.
+    const ask = userZone ? { ...askIn(message), zone: zoneIn(message, userZone) } : { days: weekdaysIn(message), now: asksForNow(message) };
     /* A follow-up keeps what they asked for just before: "anymore the
        following days" after "AA tomorrow after 7pm" still means after 7pm.
        A time carried over keeps the zone it was asked in. */
@@ -1345,6 +1385,7 @@ function buildMeetingsBlock({ message, programField, userZone, zoneTold = false,
            meetings (one starting in an hour and a half), and got one, with
            "Nothing left tonight". */
         : '- Offer two or three that fit what they asked for (one only when just one fits), never the whole list, and always include the soonest one here that fits them. Never say there is nothing left tonight, today or soon when a line here starts then: offer it.',
+      ...(ask.now ? [NOW_LINE] : []),
       ...(Object.keys(counts).length ? ['- The count by day was checked against every meeting you hold. A day it gives as none really has none that fit what they asked: say so plainly, then offer the nearest other time or day, or the official finder. A day with a number has that many, so never say it has none.'] : []),
       ...(Object.keys(counts).length ? ['- When you give a count, say what it covers, as the count line says: the day, the hours and the time zone (for example "32 start between 9am and noon New York time that Saturday", or "53 between 7am and 10pm your time"). A count for some of the hours, whether a time they asked for or 7am to 10pm, is never "the whole day", "any hour" or "overall". If they question a count you gave earlier, say what each count covered and why they differ. Every count you gave came from a count line like this one and was right for what it covered, so never call it a slip or a mistake, and never say it came from another day.'] : []),
       '- You hold every meeting in the count, and the picks here are only some of them. If they ask for all of them or for more, say how many there are, give the picks here, and offer more by narrowing the time (or the official finder). Never give none, and never say the picks are all you have, that you are not holding more, or that your list is only a working set.',
@@ -1427,8 +1468,60 @@ function inventedLinks(reply, { given = '', theirWords = [], data = load() } = {
    whole reply is replaced by one that promises nothing it cannot keep. */
 const NO_MADE_UP_MEETING = "I don't want to send you a meeting link I can't stand behind. Tell me which program you're looking for and I'll search the real list for you.";
 
+/* Told to the sponsor when they want a meeting now (see NOW_ASK). */
+const NOW_LINE = '- They want a meeting right now. Give the soonest here in this reply, with its link: a line that says "started N minutes ago" is still running and they can join it now, so say so plainly (walking in late is normal). Never send them to a finder site instead of a meeting from here, and never promise to look, find or send one later: the meetings are in front of you, so give them.';
+
+/* A reply that promises a meeting instead of giving one. On 3 Dec, after the
+   made-up-link check had the sponsor write again, a member asking for a
+   meeting right now got "Let me find you the next one and I'll drop the link
+   right here", three times, and no link: the next message is only ever theirs,
+   so a promise is never kept. */
+const PROMISE = /\b(?:I'?ll|I will|let me|lemme|give me a (?:sec|second|moment|minute)|hang on|hold on|one (?:sec|second|moment))\b[^.?!\n]{0,60}\b(?:find|grab|look|search|send|drop|pull|get|check|dig)\b|\b(?:want me to|shall I|should I|would you like me to)\b[^.?!\n]{0,50}\b(?:send|find|grab|give|pull|drop)\b/i;
+function promisesInsteadOfGiving(reply) {
+  const t = String(reply || '');
+  if (/zoom\.us\/j\/|https?:\/\/\S*(?:meet|zoom|webex|teams)\S*|\bcall \+\d/i.test(t)) return false;
+  return PROMISE.test(t) && /\b(meetings?|link|zoom|one)\b/i.test(t);
+}
+
+/* When the sponsor would still send no meeting although the block holds some:
+   the first few lines of the block, written out plainly. Never invents
+   anything: every name, time, link and passcode is copied from the block,
+   which was built from the list. */
+function fallbackFromBlock(block, max = 2) {
+  if (!/^## RECOVERY MEETINGS YOU CAN OFFER/.test(String(block || ''))) return null;
+  const items = [];
+  for (const line of String(block).split('\n')) {
+    if (items.length >= max) break;
+    if (!line.startsWith('- ') || !/ \| "/.test(line)) continue;
+    const parts = line.slice(2).split(' | ');
+    const name = (parts.find((x) => /^".*"$/.test(x)) || '').slice(1, -1);
+    const way = parts.find((x) => /^https?:\/\//.test(x) || /^on [^:]+: https?:\/\//.test(x) || /^by phone: /.test(x));
+    if (!name || !way) continue;
+    const pass = parts.find((x) => /^passcode /.test(x));
+    const noPass = parts.some((x) => /^no passcode listed/.test(x));
+    const way2 = way.replace(/^by phone: /, 'by phone, ').replace(/^on ([^:]+): /, 'on $1: ');
+    items.push(`"${name}", ${parts[0]}\n${way2}${pass ? `, ${pass}` : noPass ? ' (no passcode is listed; if it asks for one, its listing says who to contact)' : ''}`);
+  }
+  if (!items.length) return null;
+  return `Here ${items.length === 1 ? 'is the soonest one' : 'are the soonest ones'} I have:\n\n${items.join('\n\n')}`;
+}
+
+/* The reply with its promise taken out and the real meetings put in its
+   place, so whatever else it said to them (the warmth, the answer) stays.
+   Null when the block holds nothing to give. */
+function givingNotPromising(reply, block) {
+  const real = fallbackFromBlock(block);
+  if (!real) return null;
+  const kept = String(reply || '')
+    .split(/(?<=[.?!])\s+|\n+/)
+    .filter((s) => s.trim() && !PROMISE.test(s))
+    .join(' ')
+    .trim();
+  return kept ? `${kept}\n\n${real}` : real;
+}
+
 module.exports = {
-  inventedLinks, NO_MADE_UP_MEETING,
+  inventedLinks, NO_MADE_UP_MEETING, NOW_LINE, asksForNow, promisesInsteadOfGiving, fallbackFromBlock, givingNotPromising, withoutRepeats,
   plentyCounts, plentyExample,
   buildMeetingsBlock, asksAboutMeetings, programsOf, programsIn, nextStart, starts, describeWhen, instantFor,
   cleanName, weekdaysIn, alreadyGiven, startsIn, timeWindowIn, genderAsked, askIn, datesIn, namedIn, zoneIn,
