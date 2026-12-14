@@ -23,6 +23,7 @@ const meetingReviews = require('./meeting-reviews'); // checking reported meetin
 const phonerules = require('./phonerules'); // is this a real number in that country
 const signupCountries = require('./signup-countries'); // not open to new numbers from Africa or Iran (Matt, 28 Nov)
 const invite = require('./invite'); // the sign-up page, for a member who wants to bring a friend (14 Dec)
+const weblock = require('./weblock'); // the website chat answers only someone with an account (14 Dec)
 const privacyAnswer = require('./privacy-answer'); // "is this private?" always hears "Your messages are encrypted."
 const countries = require('./countries'); // phone prefix -> country and US state
 const trialnotice = require('./trialnotice'); // the "your trial ends" WhatsApp notice
@@ -3857,10 +3858,31 @@ app.post('/api/admin/spend', requireAdminKey, async (req, res) => {
   }
 });
 
+/* The website chat answers only someone with an account (weblock.js). Refused,
+   the page gets one plain line in the same stream a reply comes in, so every
+   chat page shows it as it would any message. */
+async function webChatLocked(req, res, userId, { stream = true } = {}) {
+  const adminOk = !!process.env.ADMIN_API_KEY && req.headers['x-admin-key'] === process.env.ADMIN_API_KEY;
+  const no = await weblock.refusal(userId, { db, adminOk });
+  if (!no) return false;
+  console.log(`[weblock] ${weblock.maskId(userId)} refused on the website (${req.path}): ${no.reason}`);
+  if (!stream) {
+    res.status(403).json({ error: no.reason, message: no.message });
+    return true;
+  }
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.write(`data: ${JSON.stringify({ text: no.message })}\n\n`);
+  res.write('data: [DONE]\n\n');
+  res.end();
+  return true;
+}
+
 // Save user profile from onboarding + optionally clear history
-app.post('/api/session', (req, res) => {
+app.post('/api/session', async (req, res) => {
   const { userId, profile } = req.body;
   if (!userId) return res.status(400).json({ error: 'userId required' });
+  if (await webChatLocked(req, res, userId, { stream: false })) return;
 
   userProfiles.set(userId, profile || {});
   if (db.enabled) {
@@ -5088,6 +5110,7 @@ app.get('/api/history/:userId', requireAdminKey, async (req, res) => {
 app.post('/api/first-message', async (req, res) => {
   const { userId, profile } = req.body;
   if (!userId) return res.status(400).json({ error: 'userId required' });
+  if (await webChatLocked(req, res, userId)) return;
 
   // Store profile (durable when the DB is on; first-message always starts fresh)
   userProfiles.set(userId, profile || {});
@@ -5160,6 +5183,7 @@ app.post('/api/chat', async (req, res) => {
   if (!userId || !message) {
     return res.status(400).json({ error: 'userId and message required' });
   }
+  if (await webChatLocked(req, res, userId)) return;
 
   const { profile, history, memory } = await loadSession(userId);
 
