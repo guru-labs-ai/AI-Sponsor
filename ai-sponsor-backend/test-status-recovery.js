@@ -30,6 +30,10 @@ db.recordEvent = async (u, event, detail) => { events.unshift({ user: u, event, 
 
 const status = require('./status');
 const run = (data) => status._internals.checkAndAlert(data);
+/* status.js compares the last alert's date with Date.now(). Without this the
+   test's 20 Nov dates look weeks old next to the real clock, so from 21 Nov the
+   test failed on its own (4 of 9) while the live alert was fine. Found 14 Dec. */
+Date.now = () => clock;
 const at = (iso) => { clock = Date.parse(iso); return iso; };
 const down = (iso) => ({ checkedAt: at(iso), overall: 'down', checks: [
   { name: 'WhatsApp number', group: 'WhatsApp', state: 'down', detail: 'token rejected: An error has occurred.' },
