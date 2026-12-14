@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-14T09:56:28.966Z",
+ "generatedAt": "2026-12-14T22:59:12.231Z",
  "checked": {
-  "DA": "2026-12-14T09:56:28.966Z",
-  "BDA": "2026-12-14T09:56:28.966Z",
-  "NA": "2026-12-14T09:56:28.966Z",
-  "OA": "2026-12-14T09:56:28.966Z",
-  "SLAA": "2026-12-14T09:56:28.966Z",
-  "WA": "2026-12-14T09:56:28.966Z",
-  "AA": "2026-12-14T09:56:28.966Z",
-  "Al-Anon": "2026-12-14T09:56:28.966Z",
-  "ACA": "2026-12-14T09:56:28.966Z",
-  "UA": "2026-12-14T09:56:28.966Z"
+  "DA": "2026-12-14T22:59:12.231Z",
+  "BDA": "2026-12-14T22:59:12.231Z",
+  "NA": "2026-12-14T22:59:12.231Z",
+  "OA": "2026-12-14T22:59:12.231Z",
+  "SLAA": "2026-12-14T22:59:12.231Z",
+  "WA": "2026-12-14T22:59:12.231Z",
+  "AA": "2026-12-14T22:59:12.231Z",
+  "Al-Anon": "2026-12-14T22:59:12.231Z",
+  "ACA": "2026-12-14T22:59:12.231Z",
+  "UA": "2026-12-14T22:59:12.231Z"
  },
  "rules": "weekly, online with a direct Zoom link and a known passcode, English, no ask-for-access, not a service meeting, listing updated within 730 days (Al-Anon publishes no such date)",
  "meetings": [
@@ -13590,6 +13590,63 @@
    "focus": "",
    "source": "https://aa-intergroup.org/meetings/experience-strength-hope-beyond-india-1",
    "sourceUpdated": "2025-03-09"
+  },
+  {
+   "id": "aa-faith-freedom",
+   "program": "AA",
+   "name": "Faith & Freedom",
+   "days": [
+    1
+   ],
+   "start": "19:30",
+   "end": null,
+   "zone": "America/Chicago",
+   "link": "https://us06web.zoom.us/j/6614100045?pwd=Kcz1qLvo56A5XdwaHX2JrsvAh5faKb.1",
+   "meetingId": "6614100045",
+   "passcode": null,
+   "access": "open",
+   "who": null,
+   "focus": "",
+   "source": "https://aa-intergroup.org/meetings/faith-freedom",
+   "sourceUpdated": "2026-12-14"
+  },
+  {
+   "id": "aa-faith-freedom-1",
+   "program": "AA",
+   "name": "Faith & Freedom",
+   "days": [
+    3
+   ],
+   "start": "19:30",
+   "end": null,
+   "zone": "America/Chicago",
+   "link": "https://us06web.zoom.us/j/6614100045?pwd=Kcz1qLvo56A5XdwaHX2JrsvAh5faKb.1",
+   "meetingId": "6614100045",
+   "passcode": null,
+   "access": "open",
+   "who": null,
+   "focus": "",
+   "source": "https://aa-intergroup.org/meetings/faith-freedom-1",
+   "sourceUpdated": "2026-12-14"
+  },
+  {
+   "id": "aa-faith-freedom-2",
+   "program": "AA",
+   "name": "Faith & Freedom",
+   "days": [
+    5
+   ],
+   "start": "19:30",
+   "end": null,
+   "zone": "America/Chicago",
+   "link": "https://us06web.zoom.us/j/6614100045?pwd=Kcz1qLvo56A5XdwaHX2JrsvAh5faKb.1",
+   "meetingId": "6614100045",
+   "passcode": null,
+   "access": "open",
+   "who": null,
+   "focus": "",
+   "source": "https://aa-intergroup.org/meetings/faith-freedom-2",
+   "sourceUpdated": "2026-12-14"
   },
   {
    "id": "aa-faith-hope-love-and-unity",
@@ -44122,6 +44179,26 @@
    "sourceUpdated": "2025-12-21"
   },
   {
+   "id": "aca-2752-6-1000",
+   "program": "ACA",
+   "name": "CNY Zoom Group (Formerly known as Spiritual Renewal, Syracuse, NY)",
+   "days": [
+    6
+   ],
+   "start": "10:00",
+   "end": null,
+   "zone": "America/New_York",
+   "link": "https://zoom.us/j/302304629?pwd=Tkt4Rys2Q2pZWFh1VGxjdWFDNTJ1Zz09",
+   "meetingId": "302304629",
+   "passcode": null,
+   "access": "open",
+   "who": null,
+   "focus": "Discussion",
+   "source": "https://adultchildren.org/meeting-search/?meeting=NY0181",
+   "listingNumber": "NY0181",
+   "sourceUpdated": "2026-12-14"
+  },
+  {
    "id": "aca-279-5-1230",
    "program": "ACA",
    "name": "Laundry List Workbook Study/Journaling",
@@ -45494,6 +45571,27 @@
    "source": "https://adultchildren.org/meeting-search/?meeting=WEB0233",
    "listingNumber": "WEB0233",
    "sourceUpdated": "2026-06-29"
+  },
+  {
+   "id": "aca-584-0-1030",
+   "program": "ACA",
+   "name": "Beyond Mere Survival",
+   "days": [
+    0
+   ],
+   "start": "10:30",
+   "end": null,
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/404193425",
+   "meetingId": "404193425",
+   "passcode": null,
+   "access": "open",
+   "who": null,
+   "focus": "Discussion, Fellowship Text (BRB), Speaker",
+   "source": "https://adultchildren.org/meeting-search/?meeting=CA218",
+   "listingNumber": "CA218",
+   "sourceUpdated": "2026-12-14",
+   "passcodeListed": false
   },
   {
    "id": "aca-5849-3-1930",
@@ -50844,25 +50942,6 @@
    "sourceUpdated": null
   },
   {
-   "id": "alanon-30739381-5-1830",
-   "program": "Al-Anon",
-   "name": "AFG We Are Here",
-   "days": [
-    5
-   ],
-   "start": "18:30",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/3214359532",
-   "meetingId": "3214359532",
-   "passcode": "580186",
-   "access": "closed",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
-  },
-  {
    "id": "alanon-30740656-1-0730",
    "program": "Al-Anon",
    "name": "Miracles Happen AFG Online Meeting",
@@ -51587,25 +51666,6 @@
    "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
    "sourceUpdated": null,
    "passcodeListed": false
-  },
-  {
-   "id": "alanon-30747727-0-1200",
-   "program": "Al-Anon",
-   "name": "Sunday AFG Literature Study",
-   "days": [
-    0
-   ],
-   "start": "12:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/86580338370",
-   "meetingId": "86580338370",
-   "passcode": "735933",
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
   },
   {
    "id": "alanon-30747955-0-1830",
@@ -52732,63 +52792,6 @@
    "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
    "sourceUpdated": null,
    "passcodeListed": false
-  },
-  {
-   "id": "alanon-30763458-0-2000",
-   "program": "Al-Anon",
-   "name": "Together We Can Make It AFG - Ireland",
-   "days": [
-    0
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "Europe/Dublin",
-   "link": "https://us02web.zoom.us/j/86231750501?pwd=VXNRa012OFExZWFHS3FRYk0wWEZmZz09",
-   "meetingId": "86231750501",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
-  },
-  {
-   "id": "alanon-30763458-2-2000",
-   "program": "Al-Anon",
-   "name": "Together We Can Make It AFG - Ireland",
-   "days": [
-    2
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "Europe/Dublin",
-   "link": "https://us02web.zoom.us/j/86231750501?pwd=VXNRa012OFExZWFHS3FRYk0wWEZmZz09",
-   "meetingId": "86231750501",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
-  },
-  {
-   "id": "alanon-30763458-4-2000",
-   "program": "Al-Anon",
-   "name": "Together We Can Make It AFG - Ireland",
-   "days": [
-    4
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "Europe/Dublin",
-   "link": "https://us02web.zoom.us/j/86231750501?pwd=VXNRa012OFExZWFHS3FRYk0wWEZmZz09",
-   "meetingId": "86231750501",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
   },
   {
    "id": "alanon-30763682-2-2115",
@@ -57747,25 +57750,6 @@
    "sourceUpdated": null
   },
   {
-   "id": "alanon-30796820-1-1400",
-   "program": "Al-Anon",
-   "name": "Fresh Start AFG",
-   "days": [
-    1
-   ],
-   "start": "14:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/85137633453",
-   "meetingId": "85137633453",
-   "passcode": "880208",
-   "access": "closed",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
-  },
-  {
    "id": "alanon-30796900-6-1000",
    "program": "Al-Anon",
    "name": "Saturday Morning Miracles AFG",
@@ -59986,44 +59970,6 @@
    "link": "https://us02web.zoom.us/j/567312427",
    "meetingId": "567312427",
    "passcode": "003068",
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
-  },
-  {
-   "id": "alanon-30822405-0-2000",
-   "program": "Al-Anon",
-   "name": "Japan English Speaking AFG",
-   "days": [
-    0
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "Asia/Tokyo",
-   "link": "https://us06web.zoom.us/j/87100254340",
-   "meetingId": "87100254340",
-   "passcode": "251989",
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
-  },
-  {
-   "id": "alanon-30822405-2-1900",
-   "program": "Al-Anon",
-   "name": "Japan English Speaking AFG",
-   "days": [
-    2
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "Asia/Tokyo",
-   "link": "https://us06web.zoom.us/j/87100254340",
-   "meetingId": "87100254340",
-   "passcode": "251989",
    "access": "open",
    "who": null,
    "focus": "",
@@ -84079,7 +84025,7 @@
    "days": [
     5
    ],
-   "start": "20:30",
+   "start": "19:30",
    "end": null,
    "zone": "Europe/Dublin",
    "link": "https://us02web.zoom.us/j/85958428135",
@@ -84623,7 +84569,7 @@
    "days": [
     5
    ],
-   "start": "20:30",
+   "start": "19:30",
    "end": null,
    "zone": "Europe/Dublin",
    "link": "https://us02web.zoom.us/j/85958428135",
@@ -100241,8 +100187,8 @@
    "start": "19:00",
    "end": null,
    "zone": "America/New_York",
-   "link": "https://zoom.us/j/89218927360",
-   "meetingId": "89218927360",
+   "link": "https://zoom.us/j/89218297360",
+   "meetingId": "89218297360",
    "passcode": "recovery",
    "access": null,
    "who": null,
@@ -105881,6 +105827,26 @@
    "focus": "",
    "source": "https://www.na.org/meetingsearch/",
    "sourceUpdated": null
+  },
+  {
+   "id": "na-233289",
+   "program": "NA",
+   "name": "Physical only",
+   "days": [
+    4
+   ],
+   "start": "19:00",
+   "end": null,
+   "zone": "Europe/Dublin",
+   "link": "https://us02web.zoom.us/j/87824764815",
+   "meetingId": "87824764815",
+   "passcode": null,
+   "access": "closed",
+   "who": null,
+   "focus": "",
+   "source": "https://www.na.org/meetingsearch/",
+   "sourceUpdated": null,
+   "passcodeListed": false
   },
   {
    "id": "na-23375",
@@ -131142,6 +131108,25 @@
    "sourceUpdated": "2026-07-14"
   },
   {
+   "id": "oa-10527",
+   "program": "OA",
+   "name": "OA Mom’s Recovery Group",
+   "days": [
+    2
+   ],
+   "start": "12:00",
+   "end": null,
+   "zone": "America/New_York",
+   "link": "https://us06web.zoom.us/j/84857974642?pwd=ci2Tp7AfIbYraYTn0QlKLUYIHjpwcE.1",
+   "meetingId": "84857974642",
+   "passcode": null,
+   "access": "closed",
+   "who": "women",
+   "focus": "Big Book, Speaker",
+   "source": "https://oa.org/meetings/801833/",
+   "sourceUpdated": "2026-12-14"
+  },
+  {
    "id": "oa-10569",
    "program": "OA",
    "name": "OA meeting #801797 (Big Book)",
@@ -137578,6 +137563,26 @@
    "sourceUpdated": "2026-09-04"
   },
   {
+   "id": "oa-19188",
+   "program": "OA",
+   "name": "Saturday Serenity",
+   "days": [
+    6
+   ],
+   "start": "10:30",
+   "end": null,
+   "zone": "America/New_York",
+   "link": "https://zoom.us/j/87577708862",
+   "meetingId": "87577708862",
+   "passcode": null,
+   "access": "open",
+   "who": null,
+   "focus": "Literature, Newcomer, OA Steps and/or Traditions Study",
+   "source": "https://oa.org/meetings/89170/",
+   "sourceUpdated": "2026-12-14",
+   "passcodeListed": false
+  },
+  {
    "id": "oa-19196",
    "program": "OA",
    "name": "OA meeting #89167 (Topics vary, Writing)",
@@ -140836,11 +140841,11 @@
   {
    "id": "oa-36244",
    "program": "OA",
-   "name": "Roswell Hybrid | The Trudge Club",
+   "name": "Spirited Steppers",
    "days": [
     4
    ],
-   "start": "19:30",
+   "start": "19:15",
    "end": null,
    "zone": "America/New_York",
    "link": "https://us02web.zoom.us/j/86917947296?pwd=dXFrbCsrRWMrQ3dmWDA1UjFiOURPZz09",
@@ -140848,9 +140853,9 @@
    "passcode": null,
    "access": "open",
    "who": null,
-   "focus": "OA Steps and/or Traditions Study, Topics vary, Writing",
+   "focus": "Newcomer, OA Steps and/or Traditions Study, Writing",
    "source": "https://oa.org/meetings/45056/",
-   "sourceUpdated": "2026-10-29"
+   "sourceUpdated": "2026-12-14"
   },
   {
    "id": "oa-36264",
@@ -146904,6 +146909,25 @@
    "focus": "Getting Current (GC), Men and Women Welcome (MW), Newcomers Meeting (NC)",
    "source": "https://slaafws.org/onlinemeetings/",
    "sourceUpdated": "2026-11-23"
+  },
+  {
+   "id": "slaa-40041661",
+   "program": "SLAA",
+   "name": "Friday Night Men's Meeting",
+   "days": [
+    5
+   ],
+   "start": "20:30",
+   "end": null,
+   "zone": "America/New_York",
+   "link": "https://us05web.zoom.us/j/84209970592?pwd=hZklRA0Jt0Q6pWbGbMnBeAbVtaghTx.1",
+   "meetingId": "84209970592",
+   "passcode": null,
+   "access": "closed",
+   "who": "men",
+   "focus": "Men Only (MO)",
+   "source": "https://slaafws.org/onlinemeetings/",
+   "sourceUpdated": "2026-12-14"
   },
   {
    "id": "slaa-40041684",
