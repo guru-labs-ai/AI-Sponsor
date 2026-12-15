@@ -1,6 +1,6 @@
 # AI Sponsor
 
-> AI Sponsor is a private, 24/7 AI sponsor for people in 12-step recovery programs. It offers warm, judgment-free, program-aware support whenever someone needs it — no waiting, no appointments. Available via chat and (soon) WhatsApp text and audio messages.
+> AI Sponsor is a private, 24/7 AI sponsor for people in 12-step recovery programs. It offers warm, judgment-free, program-aware support whenever someone needs it — no waiting, no appointments. It works on WhatsApp, by text or voice message.
 
 AI Sponsor is a private project. It is **not affiliated with, endorsed by, or connected to** Alcoholics Anonymous, Narcotics Anonymous, or any 12-step program or their governing bodies.
 
@@ -19,7 +19,7 @@ Alcoholics Anonymous (AA), Narcotics Anonymous (NA), Al-Anon, Overeaters Anonymo
 
 ## How it works
 1. Register and tell your AI sponsor your program, recovery stage, and goals.
-2. Talk to it any time via chat (WhatsApp text + audio coming soon).
+2. Talk to it any time on WhatsApp, by text or voice message.
 3. It remembers your context and walks alongside you — asking more than it tells.
 
 ## Pricing
