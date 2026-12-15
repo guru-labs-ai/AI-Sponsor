@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Site language: shows this article in the language the visitor chose on the
+       homepage or sign-up (?lang= or their saved choice), English otherwise.
+       See i18n.js. -->
+  <script src="/i18n.js?v=de6d3f3f71" data-i18n-extra="blogpost"></script>
+
+  <!-- Cookie consent gate. GA4, the Meta pixel, the OpenAI ads pixel and Clarity
+       all load through this instead of firing on their own: nothing sets a
+       cookie until somebody has actually accepted. See /cookie-consent.js. -->
+  <script src="/cookie-consent.js?v=de6d3f3f71"></script>
+  <script>AISCookieConsent.init({ clarity: true });</script>
+
+  <!-- HYROS Universal Tracking Script -->
+  <script>
+    var head = document.head;
+    var script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = "https://215466.t.hyros.com/v1/lst/universal-script?ph=395a23f1c62bf26a497b91f272b6fc6b27906736d5a140cd7a9e220d722c2456&tag=!ai_sponsor&ref_url=" + encodeURI(document.URL);
+    head.appendChild(script);
+  </script>
+
+  <!-- Attribution: first touch wins. See /blog/index.html for the full note. -->
+  <script>
+  (function(){
+    try{
+      if (localStorage.getItem('ais_attr')) return;
+      var p = new URLSearchParams(location.search);
+      var refHost = '';
+      try {
+        if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./,'');
+      } catch(e){}
+      if (refHost && refHost === location.hostname.replace(/^www\./,'')) refHost = '';
+      localStorage.setItem('ais_attr', JSON.stringify({
+        utmSource:   p.get('utm_source')   || '',
+        utmMedium:   p.get('utm_medium')   || '',
+        utmCampaign: p.get('utm_campaign') || '',
+        referrer:    refHost,
+        landing:     location.pathname,
+        at:          new Date().toISOString()
+      }));
+    }catch(e){}
+  })();
+  </script>
+  <!-- Attribution, THIS visit. ais_attr above is the first visit and never
+       changes. ais_visit is the visit that brought them this time: rewritten
+       whenever they arrive from outside the site, kept while they click
+       around, so a sign-up weeks after the first visit can say what brought
+       them back (Matt asked, 12 Nov 2026). Coming back from Stripe's checkout
+       is not a new visit. Also adds the first page's English title, read from
+       og:title because the language switcher translates <title> but not the
+       meta tag, so the team reads "Blog: What is Debtors Anonymous", not a
+       URL. The source, not the person: no PII. -->
+  <script>
+  (function(){
+    try{
+      var self = location.hostname.replace(/^www\./,'');
+      var refHost = '';
+      try { if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./,''); } catch(e){}
+      var p = new URLSearchParams(location.search);
+      var fromStripe = /(^|\.)stripe\.com$/.test(refHost) || p.has('payment');
+      var visit = null;
+      if (refHost !== self && !fromStripe) {
+        var src = p.get('utm_source') || '';
+        visit = {
+          utmSource:   src,
+          utmMedium:   p.get('utm_medium')   || '',
+          utmCampaign: p.get('utm_campaign') || '',
+          referrer:    refHost,
+          landing:     location.pathname,
+          at:          new Date().toISOString()
+        };
+        localStorage.setItem('ais_visit', JSON.stringify(visit));
+      }
+      document.addEventListener('DOMContentLoaded', function(){
+        try {
+          var m = document.querySelector('meta[property="og:title"]');
+          var title = m ? String(m.getAttribute('content') || '').slice(0, 120) : '';
+          if (!title) return;
+          var a = JSON.parse(localStorage.getItem('ais_attr') || 'null');
+          if (a && !a.title && a.landing === location.pathname && Date.now() - Date.parse(a.at) < 600000) {
+            a.title = title;
+            localStorage.setItem('ais_attr', JSON.stringify(a));
+          }
+          if (visit) { visit.title = title; localStorage.setItem('ais_visit', JSON.stringify(visit)); }
+        } catch(e){}
+      });
+    }catch(e){}
+  })();
+  </script>
+  <title>Can't Find a Sponsor? Who You Can Text Tonight | AI Sponsor</title>
+  <meta name="description" content="No sponsor yet and a hard night ahead? Who you can text right now, where to find a meeting at 3 a.m., and how to ask for a temporary sponsor.">
+  <link rel="canonical" href="https://getaisponsor.com/blog/cant-find-a-sponsor/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Sponsor">
+  <meta property="og:title" content="Can't find a sponsor? Who you can text tonight">
+  <meta property="og:description" content="Who you can text right now, where to find a meeting at 3 a.m., and how to ask for a temporary sponsor.">
+  <meta property="og:url" content="https://getaisponsor.com/blog/cant-find-a-sponsor/">
+  <meta property="og:image" content="https://getaisponsor.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Can't find a sponsor? Who you can text tonight">
+  <meta name="twitter:description" content="Who you can text right now, where to find a meeting at 3 a.m., and how to ask for a temporary sponsor.">
+  <meta name="twitter:image" content="https://getaisponsor.com/og-card.png">
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css?v=de6d3f3f71">
+
+  <!-- For somebody with no sponsor and a hard night ahead. ChatGPT answered
+       that question without us (15 Dec 2026). People and crisis lines come
+       first, our product last. Every source was read on its own site. -->
+  <style>
+    .art { margin: 8px 0 28px; border-radius: 16px; overflow: hidden; background: var(--blue-pale); }
+    .art svg { display: block; width: 100%; height: auto; }
+    .article p.sample { background: var(--blue-pale); border-radius: 16px 16px 16px 4px; padding: 14px 20px; max-width: 460px; }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="nav-logo">AI Sponsor</a>
+  <div class="nav-right">
+    <a href="/blog/" class="nav-link">Blog</a>
+    <a href="/#pricing" class="nav-link">Pricing</a>
+    <a href="/#faq" class="nav-link">FAQ</a>
+    <a href="/ai-sponsor-registration.html" class="nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="article">
+
+    <div class="breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Can't find a sponsor?
+    </div>
+
+    <h1>Can't find a sponsor? Who you can text tonight</h1>
+
+    <div class="byline">
+      <span>By the <strong>AI Sponsor team</strong></span>
+      <span class="sep">&bull;</span>
+      <span>Published <time datetime="2026-12-15">December 15, 2026</time></span>
+      <span class="sep">&bull;</span>
+      <span>3 min read</span>
+    </div>
+
+    <div class="answer">
+      <div class="answer-label">The short answer</div>
+      <p>You don't need a sponsor to reach out tonight. If you're in danger, call or text 988 in the US. If you're safe but struggling, text another member or join an online meeting. AA and NA have them starting at every hour of the day and night. Then ask your group for a temporary sponsor, so you have someone while you keep looking.</p>
+    </div>
+
+    <!-- Illustration drawn for this post. No logos or photos of people. -->
+    <div class="art" role="img" aria-label="Illustration of a window at night with a moon, and a lit phone on the table with a chat open">
+      <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="640" height="240" fill="#E8F4FD"/>
+        <g transform="translate(96 26)">
+          <rect width="190" height="158" rx="10" fill="#12304F"/>
+          <circle cx="138" cy="46" r="21" fill="#FDE9B8"/>
+          <circle cx="147" cy="40" r="18" fill="#12304F"/>
+          <g fill="#FFFFFF"><circle cx="30" cy="30" r="2"/><circle cx="62" cy="54" r="1.6"/><circle cx="44" cy="98" r="1.6"/><circle cx="112" cy="104" r="2"/><circle cx="164" cy="92" r="1.6"/><circle cx="78" cy="22" r="1.6"/><circle cx="160" cy="128" r="1.8"/></g>
+          <path d="M0 158 V132 L34 112 L62 134 L96 106 L128 136 L158 118 L190 138 V148 a10 10 0 0 1 -10 10 H10 a10 10 0 0 1 -10 -10 Z" fill="#0B2037"/>
+          <rect x="72" y="136" width="9" height="9" rx="1.5" fill="#F5B84C"/>
+          <g stroke="#FFFFFF" stroke-width="6"><line x1="95" y1="0" x2="95" y2="158"/><line x1="0" y1="79" x2="190" y2="79"/></g>
+          <rect width="190" height="158" rx="10" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+        </g>
+        <rect x="0" y="204" width="640" height="36" fill="#D6EAF8"/>
+        <circle cx="452" cy="116" r="104" fill="#D6EAF8"/>
+        <g transform="translate(396 26)">
+          <rect width="112" height="178" rx="18" fill="#FFFFFF" stroke="#0080D4" stroke-width="3"/>
+          <rect x="10" y="18" width="92" height="142" rx="6" fill="#E8F4FD"/>
+          <rect x="34" y="32" width="60" height="18" rx="9" fill="#0080D4"/>
+          <rect x="50" y="56" width="44" height="18" rx="9" fill="#0080D4"/>
+          <rect x="18" y="84" width="66" height="18" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="18" y="108" width="48" height="18" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+          <g fill="#D97706"><circle cx="28" cy="143" r="3.5"/><circle cx="40" cy="143" r="3.5"/><circle cx="52" cy="143" r="3.5"/></g>
+        </g>
+      </svg>
+    </div>
+
+    <p>Maybe you're new and don't know anyone yet. Maybe you asked someone and they said no. Either way, hard nights don't wait until you've found a sponsor.</p>
+
+    <h2>Who can you text right now?</h2>
+
+    <p>If you might hurt yourself, or you don't feel safe, start with one of these. They're free and open day and night in the US.</p>
+
+    <ul>
+      <li>Call or text <a href="https://988lifeline.org/get-help/">988</a>. You don't have to be suicidal. The 988 Lifeline lists substance use and loneliness among the reasons people call.</li>
+      <li>Text HOME to 741741. A trained volunteer from <a href="https://www.crisistextline.org/text-us/">Crisis Text Line</a> writes back, usually within five minutes. You can reach them on WhatsApp too, through their website.</li>
+    </ul>
+
+    <p>If you're looking for treatment, text your ZIP code to 435748. That's the <a href="https://www.usa.gov/substance-abuse">National Helpline</a>, which points you to places near you. Outside the US, use your own country's crisis line.</p>
+
+    <p>If you're safe and the night is just hard, text someone from a meeting. When members can't reach their sponsor, <a href="https://www.aa.org/questions-and-answers-sponsorship">AA's pamphlet on sponsorship</a> suggests they call or text other members. You can do that before you have a sponsor, too. It doesn't need to be a long message:</p>
+
+    <p class="sample">Hi, it's Sam from the Tuesday meeting. I'm having a rough night. Could you text with me for a bit?</p>
+
+    <p>If you don't have anyone's number yet, ask two or three people at your next meeting. Tell them you don't have a sponsor and want someone to text when it gets hard.</p>
+
+    <h2>Can you find a meeting in the middle of the night?</h2>
+
+    <p>Yes, if you're in AA or NA. We keep a list of online meetings from each fellowship's own directory, and we last updated it on December 14. It has at least one AA meeting and one NA meeting starting in every hour of the week, even at 3 a.m.</p>
+
+    <p>On <a href="https://aa-intergroup.org/meetings/">AA's online meeting directory</a>, you can filter for night meetings, which run from 9 p.m. to 4 a.m. NA has <a href="https://na.org/meetingsearch/">its own meeting search</a>. Smaller programs have fewer meetings at night, so look up the times on a good day and save the links. If you don't feel like talking, you can say you're just there to listen.</p>
+
+    <h2>What if nobody has said yes to being your sponsor?</h2>
+
+    <p>Ask for a temporary one. It's easier to say yes to a few weeks than to something open-ended. AA's pamphlet even suggests that groups announce it at meetings: if you want a sponsor and don't have one, see the secretary, who'll arrange a temporary sponsor. If your group doesn't do that, ask the secretary anyway.</p>
+
+    <p>You can also go up to someone with more time in the program and ask them yourself. According to AA, most members are happy to be asked. If the first person can't do it, try someone else. We wrote more about <a href="/blog/what-does-a-12-step-sponsor-do/">what a sponsor does and how to find one</a>.</p>
+
+    <h2>Can an AI sponsor help until then?</h2>
+
+    <p>Yes, especially at the hours when you don't want to wake anyone. <a href="/">AI Sponsor</a> is built for 12-step recovery and works on WhatsApp. You can text it or send a voice message at any time and tell it what's going on. It knows 11 programs, can find you an online meeting and remembers what you've told it, so you don't have to start over every night.</p>
+
+    <p>It isn't a person, and it has no recovery of its own. It doesn't replace a sponsor, a meeting or a crisis line, so keep asking people while you use it. It also isn't part of AA, NA or any other fellowship.</p>
+
+    <p>It costs $5 a month after 30 days free, and it's for adults 18 and over. For every subscription sold, we give one free to someone who can't afford it.</p>
+
+    <p><em>If you'd like to read more, try <a href="/blog/what-does-a-12-step-sponsor-do/">what a 12-step sponsor does</a>, <a href="/blog/ai-sponsor-on-whatsapp/">how AI Sponsor works on WhatsApp</a> or <a href="/blog/aa-online-convention-and-free-books/">AA's free books</a>.</em></p>
+
+    <div class="article-cta">
+      <h3>For the nights before you find a sponsor</h3>
+      <p>Pick your program, give your AI sponsor a name and send your first message on WhatsApp. Your card is saved at sign-up and the first charge comes on day 31. Cancel before then and you pay nothing.</p>
+      <a class="btn" href="/ai-sponsor-registration.html">Start free for 30 days</a>
+    </div>
+
+  </article>
+</main>
+
+<footer>
+  <a href="/" class="footer-logo">AI Sponsor</a>
+  <nav class="footer-nav">
+    <a href="/#how" class="footer-nav-link">How It Works</a>
+    <a href="/#pricing" class="footer-nav-link">Pricing</a>
+    <a href="/#faq" class="footer-nav-link">FAQ</a>
+    <a href="/blog/" class="footer-nav-link">Blog</a>
+    <a href="/ai-sponsor-registration.html" class="footer-nav-link">Get Started</a>
+    <a href="/privacy" class="footer-nav-link">Privacy</a>
+    <a href="/terms" class="footer-nav-link">Terms</a>
+    <a href="#" class="footer-nav-link" onclick="AISCookieConsent.reset({clarity:true});return false;">Cookie preferences</a>
+  </nav>
+  <p class="footer-disclaimer">AI Sponsor is a private product and is not affiliated with, endorsed by, or connected to Alcoholics Anonymous, Narcotics Anonymous, Overeaters Anonymous, Underearners Anonymous, Debtors Anonymous, Adult Children of Alcoholics, or any 12-step program or organization. If you are in crisis, please contact the Crisis Text Line (text HOME to 741741) or call 988.</p>
+</footer>
+<div style="background:#060E1A;text-align:center;padding:16px 24px;border-top:1px solid rgba(255,255,255,.06);">
+  <p style="font-size:12px;color:rgba(255,255,255,.25);">&copy; 2026 Conscious LLC. All rights reserved.</p>
+  <p style="font-size:12px;color:rgba(255,255,255,.25);">AI Sponsor is a service of Conscious LLC.</p>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://getaisponsor.com/blog/cant-find-a-sponsor/#post",
+      "headline": "Can't find a sponsor? Who you can text tonight",
+      "description": "No sponsor yet and a hard night ahead? Who you can text right now, where to find a meeting at 3 a.m., and how to ask for a temporary sponsor.",
+      "url": "https://getaisponsor.com/blog/cant-find-a-sponsor/",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://getaisponsor.com/#org",
+        "name": "AI Sponsor",
+        "url": "https://getaisponsor.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://getaisponsor.com/#org",
+        "name": "AI Sponsor",
+        "url": "https://getaisponsor.com/",
+        "logo": "https://getaisponsor.com/logo.png"
+      },
+      "isPartOf": {
+        "@id": "https://getaisponsor.com/blog/#blog",
+        "name": "AI Sponsor Blog",
+        "url": "https://getaisponsor.com/blog/"
+      },
+      "mainEntityOfPage": "https://getaisponsor.com/blog/cant-find-a-sponsor/",
+      "image": "https://getaisponsor.com/logo.png",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "12-step sponsorship"
+        },
+        {
+          "@type": "Thing",
+          "name": "12-step recovery"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Questions and Answers on Sponsorship (AA pamphlet P-15)",
+          "url": "https://www.aa.org/questions-and-answers-sponsorship"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "988 Lifeline: Get Help",
+          "url": "https://988lifeline.org/get-help/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Crisis Text Line: Text Us",
+          "url": "https://www.crisistextline.org/text-us/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "USA.gov: Find help for substance abuse",
+          "url": "https://www.usa.gov/substance-abuse"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "I can't find a sponsor. Who can I text tonight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You don't need a sponsor to reach out tonight. If you're in danger, call or text 988 in the US. If you're safe but struggling, text another member or join an online meeting. AA and NA have them starting at every hour of the day and night. Then ask your group for a temporary sponsor, so you have someone while you keep looking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there AA or NA meetings in the middle of the night?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In the list of online meetings AI Sponsor keeps from each fellowship's own directory, updated December 14, 2026, at least one AA meeting and one NA meeting start in every hour of the week, even at 3 a.m. AA's online meeting directory also has a filter for night meetings, 9 p.m. to 4 a.m."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a temporary sponsor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Someone who sponsors you for now, while you keep looking for a sponsor. AA's pamphlet on sponsorship suggests that groups announce it at meetings: if you want a sponsor and don't have one, see the secretary, who'll arrange a temporary sponsor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an AI sponsor help until I find a sponsor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, especially at the hours when you don't want to wake anyone. AI Sponsor is built for 12-step recovery and works on WhatsApp, by text or voice message, at any time. It isn't a person, and it doesn't replace a sponsor, a meeting or a crisis line, so keep asking people while you use it."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI Sponsor",
+          "item": "https://getaisponsor.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://getaisponsor.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Can't find a sponsor?",
+          "item": "https://getaisponsor.com/blog/cant-find-a-sponsor/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
