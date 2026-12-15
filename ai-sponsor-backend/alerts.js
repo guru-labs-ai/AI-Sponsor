@@ -335,6 +335,25 @@ function registered(payload = {}) {
   return registeredAlert(payload);
 }
 
+/* The WhatsApp message that greets a new sign-up could not be delivered, so
+   they are waiting for a sponsor that never wrote (signupfailed.js, 15 Dec
+   2026). The number is plain text here, not phoneLine's tap-to-WhatsApp link:
+   WhatsApp is the thing that does not work for this person. */
+const MARIAM = '<@U0B8NJSJYQH>';
+const NOT_ON_WHATSAPP = '131026'; // Meta: "Message undeliverable"
+const welcomeFailed = safeCustomer(({ name, email, phone, contactId, errorCode, errorTitle }) => [
+  ':warning: *AI Sponsor · WhatsApp welcome did not arrive*',
+  MARIAM,
+  `*Who:* ${who({ name, email })}`,
+  phone ? `*Phone:* ${phone}` : null,
+  String(errorCode || '') === NOT_ON_WHATSAPP
+    ? '*Why:* WhatsApp could not deliver to this number. Most likely it is not on WhatsApp, or it has a typo.'
+    : `*Why:* WhatsApp said "${String(errorTitle || 'no reason given').slice(0, 200)}"${errorCode ? ` (${errorCode})` : ''}.`,
+  '*What to do:* email them. To start, they need WhatsApp on this number, or to send us the number that has it. They have not written to their sponsor yet, but they still might: the last sign-up screen has a button for it.',
+  triage('Needs attention'),
+  ghlLink(contactId),
+]);
+
 /* Card accepted, trial open. This is the one the DRM zap gets wrong. */
 /* otherPlans: any OTHER live AI Sponsor plan on the same email. On 12 Nov 2026
    a customer went through checkout twice eleven minutes apart and held two trials
@@ -531,6 +550,7 @@ const leavingReply = safe(({ name, userId, scheduledFor }) => ([
 
 module.exports = {
   registered,
+  welcomeFailed,
   leavingReply,
   trialStarted,
   paid,

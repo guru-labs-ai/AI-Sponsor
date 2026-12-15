@@ -1380,6 +1380,14 @@ async function recordOutbound(userId, wamid, kind, via) {
   );
 }
 
+/* Who a tracked message was for, and what kind it was. Null for the ordinary
+   chat replies we never track. signupfailed.js asks this when one fails. */
+async function outboundOwner(wamid) {
+  if (!enabled || !wamid) return null;
+  const r = await pool.query('SELECT user_id, kind FROM outbound_messages WHERE wamid = $1', [String(wamid)]);
+  return r.rows[0] || null;
+}
+
 /* Meta's callbacks do not arrive in order: "read" can beat "delivered", and a
    late "sent" must never drag a read message back to sent. Ranked so the row
    only ever moves forwards. "failed" outranks "sent" (a message that failed
@@ -2752,7 +2760,7 @@ module.exports = {
   claimDueDeletion, markDeletionDone, releaseStaleDeletions,
   clearProfileField,
   getOrCreateSettingsToken, resolveSettingsToken,
-  recordOutbound, applyMessageStatus, noteSettingsOpen,
+  recordOutbound, outboundOwner, applyMessageStatus, noteSettingsOpen,
   planFollowup, claimDueFollowups, rescheduleFollowup, finishFollowup, followupGuards,
   linkSubscription, findByStripeCustomer, getUser, setAccess,
   getMemory, saveMemory, renameInMemory, getAgedOutMessages, redeemBetaCode, getBetaCode, getPlanFacts, logAdminAccess,
