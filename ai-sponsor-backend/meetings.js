@@ -50,6 +50,11 @@ const OTHERS = {
   'S-Anon': { match: /^s[- ]?anon\b/i, mention: [/\bs-?\s?anon\b/i], label: 'S-Anon', finder: 'https://sanon.org/find-a-meeting/' },
   EDA: { match: /^eating disorders anonymous$/i, mention: [/\beating disorders anonymous\b/i], label: 'Eating Disorders Anonymous', finder: 'https://eatingdisordersanonymous.org/meetings/' },
   CPA: { match: /^chronic pain anon(ymous)?$/i, mention: [/\bchronic pain anon(ymous)?\b/i], label: 'Chronic Pain Anonymous', finder: 'https://www.chronicpainanonymous.org/meetings' },
+  /* Added 19 Dec 2026 after a Cocaine Anonymous member signed up under Other
+     (Mariam: "add more info for cocaine anonymous in case we get someone
+     again"). ca.org/meetings checked live that day. "CA" alone also means
+     California, so a message only counts with meeting words after it. */
+  CA: { match: /^(ca|c\.a\.|cocaine anonymous)$/i, mention: [/\bcocaine anonymous\b/i, /\bc\.?a\.?(?=\s+(meetings?|groups?|zoom))/i], label: 'Cocaine Anonymous', finder: 'https://ca.org/meetings/' },
   CoDA: { match: /^(coda|co-dependents anonymous|codependents anonymous)$/i, mention: [/\bCoDA\b/, /\bco-?dependents anonymous\b/i], label: 'Co-Dependents Anonymous', finder: null },
 };
 

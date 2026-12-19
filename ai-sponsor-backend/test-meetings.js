@@ -102,6 +102,11 @@ check('nothing when they are not asking',
 const uncovered = meetings.buildMeetingsBlock({ message: 'any GA meetings today?', programField: 'DA', userZone: 'Europe/London', now: tueNoonUtc });
 check('a program we hold no meetings for: leads with its official finder, names no meeting',
   [uncovered.includes('https://gamblersanonymous.org/find-a-meeting/'), uncovered.includes('Do not open with what you cannot do'), uncovered.includes('Tuesday Visions')], [true, true, false]);
+const cocaine = meetings.buildMeetingsBlock({ message: 'any CA meetings tonight?', programField: 'Cocaine Anonymous', userZone: 'America/New_York', now: tueNoonUtc });
+check('Cocaine Anonymous: leads with ca.org/meetings, names no meeting (19 Dec)',
+  [cocaine.includes('https://ca.org/meetings/'), cocaine.includes('Tuesday Visions')], [true, false]);
+check('Cocaine Anonymous typed under Other is recognised', [meetings.OTHERS.CA.match.test('Cocaine Anonymous'), meetings.OTHERS.CA.match.test('CA'), meetings.programsOf('Cocaine Anonymous')], [true, true, []]);
+check('"CA" as California is not Cocaine Anonymous', [meetings.othersIn('I live in CA now'), meetings.othersIn('any C.A. meetings near me?')], [[], ['CA']]);
 const coda = meetings.buildMeetingsBlock({ message: 'CoDA meetings?', programField: '', userZone: 'Europe/London', now: tueNoonUtc });
 check('a program with no checked finder link: no link is made up', [coda.includes('never make up a link'), /coda\.org/i.test(coda)], [true, false]);
 const oneOnFile = meetings.buildMeetingsBlock({ message: 'can you look for the meetings of today', programField: 'NA', userZone: 'Asia/Tbilisi', now: tueNoonUtc });
