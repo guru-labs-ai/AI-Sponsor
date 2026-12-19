@@ -313,15 +313,45 @@ function accessLine({ access, code, codeDays }) {
   return '*Access:* Beta member (real beta, free)';
 }
 
+/* Programs the sponsor has its own notes for in the master prompt (server.js,
+   Program-Specific Knowledge), as the sign-up form sends them: the card codes,
+   or what somebody typed under "In a program not listed". Anything else typed
+   there is a program the sponsor knows nothing specific about yet.
+   Mariam, 19 Dec 2026, after a Cocaine Anonymous member signed up with no CA
+   notes: alert so it can be added before they talk much, and "just say other"
+   on the alert. The program itself is never named in Slack: the channel has
+   people outside the company in it, and a program next to a name is a
+   recovery detail. ⚠️ When a program gets its own notes, add it here too. */
+const KNOWN_PROGRAM = new RegExp('^(' + [
+  'aa', 'alcoholics anonymous',
+  'na', 'narcotics anonymous',
+  'al-?\\s?anon', 'alateen', 'al-?anon\\s*/\\s*alateen',
+  'oa', 'overeaters anonymous',
+  'da', 'debtors anonymous',
+  'bda', 'business debtors anonymous',
+  'ga', 'gamblers anonymous',
+  'ua', 'underearners anonymous',
+  'wa', 'workaholics anonymous',
+  'aca', 'adult children of alcoholics(\\s+(and|&)\\s+dysfunctional families)?',
+  'slaa', 'sex and love addicts anonymous',
+  'ca', 'c\\.a\\.', 'cocaine anonymous',
+  'unsure', 'new / not sure',
+].join('|') + ')$', 'i');
+function hasOtherProgram(programField) {
+  return String(programField || '').split(',').map((s) => s.trim()).filter(Boolean)
+    .some((p) => !KNOWN_PROGRAM.test(p));
+}
+
 /* Someone finished onboarding. The only alert that fires for the founding
    cohort, who pay nothing and so produce no Stripe event whatsoever. */
 const registeredAlert = safeCustomer(({
   name, email, phone, access, sponsorName, delivery, contactId, returning, attribution,
-  code, codeDays,
+  code, codeDays, otherProgram,
 }) => [
-  returning
+  // Tagged, so it reaches Mariam before they have talked much (19 Dec).
+  (otherProgram ? '<@U0B8NJSJYQH> ' : '') + (returning
     ? ':arrows_counterclockwise: *AI Sponsor · Returning person re-registered*'
-    : ':wave: *New AI Sponsor registration*',
+    : ':wave: *New AI Sponsor registration*'),
   `*Who:* ${who({ name, email })}`,
   phone ? `*Phone:* ${phone}` : null,
   accessLine({ access, code, codeDays }),
@@ -330,10 +360,11 @@ const registeredAlert = safeCustomer(({
   ...sourceLines(attribution, { relative: true }),
   sponsorName ? `*Sponsor named:* ${sponsorName}` : null,
   delivery ? `*Talking on:* ${delivery}` : null,
+  otherProgram ? '*Program:* Other, one the sponsor has no notes for yet' : null,
   access === 'Beta'
     ? 'Free code redeemed, so no money is involved and Stripe never sees this one.'
     : 'No money involved at registration.',
-  triage('Info'),
+  triage(otherProgram ? 'Needs attention' : 'Info'),
   ghlLink(contactId),
 ]);
 
@@ -564,6 +595,7 @@ const leavingReply = safe(({ name, userId, scheduledFor }) => ([
 
 module.exports = {
   registered,
+  hasOtherProgram,
   welcomeFailed,
   leavingReply,
   trialStarted,

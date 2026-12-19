@@ -4795,6 +4795,7 @@ app.post('/register', async (req, res) => {
       contactId: result.contactId,
       returning,
       code: betaCode, codeDays: betaDays,
+      otherProgram: alerts.hasOtherProgram(b.program),
     });
 
     db.upsertUser({
