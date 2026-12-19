@@ -50,6 +50,28 @@ test('the sign-up alert names the code and its length', async () => {
   assert.ok(t.includes('*Code:* NAFOUNDER (60 days free)'), t);
 });
 
+test('a group-code sign-up is not called a beta member (Mariam, 19 Dec)', async () => {
+  sent = [];
+  await alerts.registered({ name: 'Dee', email: 'd@mail.test', access: 'Beta', code: 'AAFOUNDER', codeDays: 60 });
+  const t = sent[0].body.text;
+  assert.ok(t.includes('*Access:* Free for 60 days with the AA group code from the meetings outreach. Not a beta member.'), t);
+  assert.ok(!t.includes('real beta'), t);
+});
+
+test('a real beta member is labelled as one, even with the shared beta code', async () => {
+  sent = [];
+  await alerts.registered({ name: 'Bo', email: 'b@mail.test', access: 'Beta', code: 'SPONSOR-BETA-USER' });
+  const t = sent[0].body.text;
+  assert.ok(t.includes('*Access:* Beta member (real beta, free)'), t);
+  assert.ok(!t.includes('group code'), t);
+});
+
+test('a paid sign-up keeps its plain access line', async () => {
+  sent = [];
+  await alerts.registered({ name: 'Pat', email: 'p@mail.test', access: 'Paid' });
+  assert.ok(sent[0].body.text.includes('*Access:* Paid\n'), sent[0].body.text);
+});
+
 test('a sign-up without a code has no code line', async () => {
   sent = [];
   await alerts.registered({ name: 'Jen', email: 'j@mail.test', access: 'Beta' });

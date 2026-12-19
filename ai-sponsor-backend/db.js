@@ -1102,19 +1102,40 @@ async function inboundSilence() {
 
 /* Who loses access soon. beta_expires_at is stamped six months out and is
    enforced by access.js, so these are real people who will be shut out on a
-   date we already know. Nobody should find out by being locked out. */
+   date we already know. Nobody should find out by being locked out.
+
+   Split in two (Mariam, 19 Dec 2026: "when someone is beta for real or other
+   programme person coming from meetings"): real beta members, and people who
+   joined with a timed group code (AAFOUNDER, NAFOUNDER: beta_codes.days set)
+   from the meetings outreach. Both are stored as access 'Beta', which is why
+   the 18 Jan AAFOUNDER date first read like a beta member's. A person counts
+   once, in the group-code half if any of their rows used such a code. */
 async function accessExpiringSoon(days = 30) {
   if (!enabled) throw new Error('DATABASE_URL not set');
   const r = await pool.query(`
-    SELECT COUNT(DISTINCT ${PERSON_KEY})::int AS soon, MIN(beta_expires_at) AS first_at
-      FROM users
-     WHERE beta_expires_at IS NOT NULL
-       AND beta_expires_at > now()
-       AND beta_expires_at < now() + ($1 || ' days')::interval`,
+    WITH people AS (
+      SELECT ${PERSON_KEY.replace(/\b(email|phone|user_id)\b/g, 'u.$1')} AS person,
+             BOOL_OR(b.days IS NOT NULL) AS group_code,
+             MAX(b.days) AS code_days,
+             MIN(u.beta_expires_at) AS first_at
+        FROM users u
+        LEFT JOIN beta_codes b ON b.code = u.beta_code
+       WHERE u.beta_expires_at IS NOT NULL
+         AND u.beta_expires_at > now()
+         AND u.beta_expires_at < now() + ($1 || ' days')::interval
+       GROUP BY 1)
+    SELECT group_code, COUNT(*)::int AS n, MIN(first_at) AS first_at, MAX(code_days) AS code_days
+      FROM people GROUP BY group_code`,
     [String(Math.max(1, Number(days) || 30))]
   );
-  const row = r.rows[0] || {};
-  return { soon: Number(row.soon || 0), firstAt: row.first_at || null };
+  const part = (isCode) => {
+    const row = r.rows.find((x) => !!x.group_code === isCode) || {};
+    return { n: Number(row.n || 0), firstAt: row.first_at || null, codeDays: row.code_days ? Number(row.code_days) : null };
+  };
+  const beta = part(false);
+  const codes = part(true);
+  const firsts = [beta.firstAt, codes.firstAt].filter(Boolean).map((d) => new Date(d)).sort((a, b) => a - b);
+  return { soon: beta.n + codes.n, firstAt: firsts[0] || null, beta, codes };
 }
 
 /* Is the database actually answering, and how fast. Used by the status page.

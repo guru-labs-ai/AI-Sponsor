@@ -299,6 +299,20 @@ function supportTicket(payload = {}) {
   return supportTicketAlert(payload);
 }
 
+/* Real beta members and people who joined with a timed group code (AAFOUNDER,
+   NAFOUNDER, shared through the meetings outreach) are both stored as 'Beta'.
+   Mariam, 19 Dec 2026: the alert must say which one it is. A code with a
+   length (codeDays) is a group code; everything else on Beta is real beta. */
+function accessLine({ access, code, codeDays }) {
+  if (access !== 'Beta') return `*Access:* ${access || 'Unpaid'}`;
+  if (code && codeDays) {
+    const program = (/^([A-Z]+)FOUNDER$/i.exec(code) || [])[1];
+    const group = program ? `${program.toUpperCase()} group code` : `${code} group code`;
+    return `*Access:* Free for ${codeDays} days with the ${group} from the meetings outreach. Not a beta member.`;
+  }
+  return '*Access:* Beta member (real beta, free)';
+}
+
 /* Someone finished onboarding. The only alert that fires for the founding
    cohort, who pay nothing and so produce no Stripe event whatsoever. */
 const registeredAlert = safeCustomer(({
@@ -310,7 +324,7 @@ const registeredAlert = safeCustomer(({
     : ':wave: *New AI Sponsor registration*',
   `*Who:* ${who({ name, email })}`,
   phone ? `*Phone:* ${phone}` : null,
-  `*Access:* ${access || 'Unpaid'}${access === 'Beta' ? ' (founding member, free)' : ''}`,
+  accessLine({ access, code, codeDays }),
   // Which group's code, so AA and NA sign-ups can be told apart at a glance.
   code ? `*Code:* ${code}${codeDays ? ` (${codeDays} days free)` : ''}` : null,
   ...sourceLines(attribution, { relative: true }),

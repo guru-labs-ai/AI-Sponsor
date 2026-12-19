@@ -80,7 +80,7 @@ test('registration alert marks a founding member as free', async () => {
     sponsorName: 'Ken', delivery: 'whatsapp', contactId: 'ghl123',
   });
   const t = lastText();
-  assert.ok(t.includes('founding member, free'), 'flags the free cohort');
+  assert.ok(t.includes('*Access:* Beta member (real beta, free)'), 'flags a real beta member');
   assert.ok(/no money is involved/i.test(t), 'no revenue implied');
   assert.ok(t.includes('ghl123'), 'links the GHL contact');
 });

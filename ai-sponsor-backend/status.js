@@ -581,10 +581,20 @@ async function checkSilence() {
    known, and nobody should learn about it by being locked out mid-conversation. */
 async function checkAccessExpiry() {
   if (!db.enabled) return warn('no database, so access expiry cannot be checked');
-  const { soon, firstAt } = await db.accessExpiringSoon(30);
+  const { soon, beta, codes } = await db.accessExpiringSoon(30);
   if (!soon) return ok('nobody loses access in the next 30 days');
-  const when = new Date(firstAt).toISOString().slice(0, 10);
-  return warn(`${soon} ${soon === 1 ? 'person loses' : 'people lose'} access within 30 days, first on ${when}`, {
+  const day = (d) => new Date(d).toISOString().slice(0, 10);
+  /* Real beta members and group-code people from the meetings outreach are
+     both stored as 'Beta'; the alert names which kind it is (Mariam, 19 Dec). */
+  const parts = [];
+  if (codes && codes.n) {
+    const len = codes.codeDays ? `${codes.codeDays}-day ` : '';
+    parts.push(`${codes.n} ${codes.n === 1 ? 'person' : 'people'} on a ${len}group code from the meetings outreach (not beta), first on ${day(codes.firstAt)}`);
+  }
+  if (beta && beta.n) {
+    parts.push(`${beta.n} real beta ${beta.n === 1 ? 'member' : 'members'}, first on ${day(beta.firstAt)}`);
+  }
+  return warn(`free access ends within 30 days for ${parts.join(' · ')}`, {
     impact: 'Access enforcement is currently OFF, so nothing actually cuts them off today. If it is ever switched on, these are the people it would silently lock out.',
     action: 'Decide what these people are told and when. This is a conversation to have before the date, not after.',
   });
@@ -906,4 +916,4 @@ router.post('/check', async (req, res) => {
   }
 });
 
-module.exports = { router, enabled, setContext, runChecks, getStatus, runAndAlert, startInterval, _internals: { timed, holdAmber, checkAndAlert, sinceText, checkMeetings } };
+module.exports = { router, enabled, setContext, runChecks, getStatus, runAndAlert, startInterval, _internals: { timed, holdAmber, checkAndAlert, sinceText, checkMeetings, checkAccessExpiry } };
