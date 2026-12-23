@@ -1225,6 +1225,21 @@ async function setAccess(userId, access) {
   await pool.query(`UPDATE users SET access = $2 WHERE user_id = $1`, [userId, access]);
 }
 
+/* Every OTHER row of the same person that still says Paid. Registration
+   mirrors people onto a reg- and a wa- row, and a cancel only ever changed the
+   one Stripe pointed at, so the WhatsApp row went on saying Paid: on 23 Dec
+   2026 the North Star's "Paying" row said 9 when Stripe had 5, the 4 extra
+   all cancelled. Only Paid rows move, so a Beta row is never touched. */
+async function setPersonAccessFromPaid(userId, access) {
+  if (!enabled || !userId) return 0;
+  const r = await pool.query(
+    `UPDATE users SET access = $2
+      WHERE access = 'Paid' AND user_id <> $1
+        AND ${PERSON_KEY} = (SELECT ${PERSON_KEY} FROM users WHERE user_id = $1)`,
+    [userId, access]);
+  return r.rowCount || 0;
+}
+
 // Called on every chat message — one row per user per day, message count bumped.
 // Records activity for ANY session id (registered or anonymous); metrics join
 // against users for registered-only stats.
@@ -1971,9 +1986,16 @@ async function getMetrics() {
       FROM activity_days a
       JOIN users u ON u.user_id = a.user_id
       WHERE true${NOT_EXCLUDED_U}`),
+    /* One person, one day: the day they first arrived. Grouping rows by their
+       own date counted somebody whose website and WhatsApp rows were written
+       on different days on both days, so the North Star's "here over a day"
+       said 84 next to 83 people (Mariam, 23 Dec 2026). Same MIN(signup_date)
+       as cumulative_days above. */
     pool.query(`
-      SELECT signup_date::date AS day, COUNT(DISTINCT ${PERSON_KEY})::int AS n
-      FROM users WHERE true${NOT_EXCLUDED} GROUP BY 1 ORDER BY 1`),
+      SELECT first_signup::date AS day, COUNT(*)::int AS n
+      FROM (SELECT ${PERSON_KEY} AS person, MIN(signup_date) AS first_signup
+            FROM users WHERE true${NOT_EXCLUDED} GROUP BY 1) people
+      GROUP BY 1 ORDER BY 1`),
   ]);
   /* ── What actually happened in the last 7 days ──────────────────────────
      Everything above is cumulative, which is exactly the complaint: a total
@@ -2783,7 +2805,7 @@ module.exports = {
   getOrCreateSettingsToken, resolveSettingsToken,
   recordOutbound, outboundOwner, applyMessageStatus, noteSettingsOpen,
   planFollowup, claimDueFollowups, rescheduleFollowup, finishFollowup, followupGuards,
-  linkSubscription, findByStripeCustomer, getUser, setAccess,
+  linkSubscription, findByStripeCustomer, getUser, setAccess, setPersonAccessFromPaid,
   getMemory, saveMemory, renameInMemory, getAgedOutMessages, redeemBetaCode, getBetaCode, getPlanFacts, logAdminAccess,
   getWeekMessages, getWeekActivity, saveWeeklySummary, getWeeklySummary,
   listWeeklySummaries, markWeeklyDelivered, usersDueForWeekly, usersQuietForWeekly,

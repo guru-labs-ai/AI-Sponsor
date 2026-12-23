@@ -3821,7 +3821,12 @@ app.get('/api/metrics/northstar', async (req, res) => {
         ? [
             'Counts only people who actually signed up — every sign-up date here is real.',
             'Nothing is pre-loaded. Someone appears here when they redeem their code or message the sponsor, and not a moment before.',
-            'No cancel events exist until Stripe subscriptions do — everyone counted here is active.',
+            /* Until 23 Dec 2026 this note said nobody had cancelled and that
+               everyone counted was active, long after 11 people had cancelled
+               (Mariam spotted it). Now it comes from Stripe. */
+            canceled.length
+              ? `${canceled.length} ${canceled.length === 1 ? 'person has' : 'people have'} cancelled a trial or a plan (from Stripe). They still count in the people total above.`
+              : 'Nobody has cancelled a trial or a plan yet (from Stripe).',
           ]
         : [
             'The database is unreachable, so these are GHL contact counts rather than product usage — treat them as an upper bound until it is back.',
@@ -5468,6 +5473,17 @@ async function syncStripeToGhl(result) {
       await ghl.addTags(user.ghl_contact_id, ['ai-sponsor-cancelled']);
       await ghl.removeTags(user.ghl_contact_id, ['ai-sponsor-paid']);
       await db.setAccess(user.user_id, isBeta ? 'Beta' : 'Unpaid');
+      /* Their other rows too (the WhatsApp copy kept saying Paid), unless
+         another plan of theirs is still live. A failed lookup leaves the
+         other rows alone, as before, rather than guess. */
+      const stillPaying = await stripeModule
+        .findLiveSubscriptions(user.email, { excludeId: result.subscriptionId })
+        .catch(() => null);
+      if (Array.isArray(stillPaying) && !stillPaying.length) {
+        const moved = await db.setPersonAccessFromPaid(user.user_id, isBeta ? 'Beta' : 'Unpaid')
+          .catch((e) => { console.warn('[Stripe→GHL] other rows not updated:', e.message); return 0; });
+        if (moved) console.log(`[Stripe→GHL] cancelled: ${moved} more row(s) of the same person set ${isBeta ? 'Beta' : 'Unpaid'}`);
+      }
       console.log(`[Stripe→GHL] cancelled: ${user.email} → ${isBeta ? 'Beta' : 'Unpaid'}${result.endedBy ? ` (${result.endedBy})` : ''}`);
       /* What they actually paid, so the alert can say "$5.00 USD" rather than
          "after the free trial ended". A failed lookup leaves the older trial
