@@ -716,6 +716,22 @@ router.get('/data', async (req, res) => {
 const ALERT_USER = 'system-status';
 const REPEAT_AFTER_MS = 12 * 60 * 60 * 1000;
 
+/* Mariam, 23 Dec 2026: "make those ai sponsor updates about 30 day trial
+   ending less frequent, its too frequent now". "Access running out" is a
+   heads-up about dates weeks away, not an outage, and access enforcement is
+   off, so nobody is cut off on those dates anyway. Twice a day it posted the
+   same message every morning and evening from 19 Dec. When it is the only
+   thing wrong it now repeats once a week. Anything else wrong alongside it
+   keeps the twice-a-day rule, and a change of state still posts at once. */
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+const SLOW_REPEAT_MS = { 'Access running out': WEEK_MS };
+function repeatAfter(signature) {
+  const names = String(signature || '').split('|').map((s) => s.split(':')[0]).filter(Boolean);
+  return names.length && names.every((n) => SLOW_REPEAT_MS[n])
+    ? Math.min(...names.map((n) => SLOW_REPEAT_MS[n]))
+    : REPEAT_AFTER_MS;
+}
+
 /* Plain, and it opens for anyone who taps it now that the key is gone. This is
    the whole point of dropping it: the link in the alert is the link that
    works, on whatever device happens to be in someone's hand. */
@@ -734,7 +750,7 @@ async function alreadyToldThem(signature) {
   const last = await lastAlertEvent();
   if (!last || last.event !== 'status_alert') return false;
   const sameProblem = last.detail && last.detail.signature === signature;
-  const recent = Date.now() - new Date(last.created_at).getTime() < REPEAT_AFTER_MS;
+  const recent = Date.now() - new Date(last.created_at).getTime() < repeatAfter(signature);
   return sameProblem && recent;
 }
 
@@ -916,4 +932,4 @@ router.post('/check', async (req, res) => {
   }
 });
 
-module.exports = { router, enabled, setContext, runChecks, getStatus, runAndAlert, startInterval, _internals: { timed, holdAmber, checkAndAlert, sinceText, checkMeetings, checkAccessExpiry } };
+module.exports = { router, enabled, setContext, runChecks, getStatus, runAndAlert, startInterval, _internals: { timed, holdAmber, checkAndAlert, sinceText, checkMeetings, checkAccessExpiry, repeatAfter } };
