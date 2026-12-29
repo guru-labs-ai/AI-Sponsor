@@ -1,0 +1,88 @@
+# Publishes a blog post by itself (Mariam, 29 Dec 2026: "that's not an
+# automation if I have to check it").
+#
+# A post arrives as a pull request holding ONE text file, scripts/blog/posts/
+# <slug>.json. Nothing in the pull request is run or merged: this job works from
+# main, takes only that file's text, checks it (build.mjs, verify.mjs) and builds
+# the page itself. So a bad pull request can at worst be a post that is refused.
+# Only branches of this repository count, never forks.
+#
+# To stop all publishing: Actions, this workflow, "Disable workflow".
+name: Publish blog post
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+    paths: ['scripts/blog/posts/*.json']
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  pages: write
+
+concurrency:
+  group: blog-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      startsWith(github.event.pull_request.title, 'Blog post:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Take the text, check it, build the page
+        id: post
+        run: |
+          set -o pipefail
+          files=$(gh api "repos/$GH_REPO/pulls/$PR/files" --paginate --jq '.[] | .status + " " + .filename')
+          if ! printf '%s' "$files" | grep -qxE 'added scripts/blog/posts/[a-z0-9-]+\.json' || [ "$(printf '%s\n' "$files" | wc -l)" != "1" ]; then
+            echo "The pull request must add one post file and nothing else." | tee "$RUNNER_TEMP/why.txt"; exit 1
+          fi
+          git fetch -q origin "$SHA"
+          git show "$SHA:${files#added }" > "$RUNNER_TEMP/post.json"
+          node scripts/blog/blog.mjs publish "$RUNNER_TEMP/post.json" 2>&1 | tee "$RUNNER_TEMP/why.txt"
+
+      - name: Put it live
+        env:
+          SLUG: ${{ steps.post.outputs.slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "blog/$SLUG" "scripts/blog/posts/$SLUG.json" scripts/blog/history.json blog/index.html sitemap.xml llms.txt
+          git commit -qm "Blog: $SLUG"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 5; done
+          [ -n "$ok" ]
+          # A push made by a workflow does not rebuild the site, so ask for it.
+          gh api -X POST "repos/$GH_REPO/pages/builds"
+          url="https://getaisponsor.com/blog/$SLUG/"
+          for i in $(seq 1 40); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "$url")" = "200" ] && live=1 && break; sleep 12
+          done
+          [ -n "$live" ] || { echo "Saved, but the page is not showing yet: $url" | tee "$RUNNER_TEMP/why.txt"; exit 1; }
+          gh workflow run blog-index.yml --ref main -f slug="$SLUG"
+          gh pr comment "$PR" --body "Published: $url"
+          gh pr close "$PR"
+
+      - name: Say why it was not published
+        if: failure()
+        run: |
+          { echo "Not published."; echo; head -c 3000 "$RUNNER_TEMP/why.txt" 2>/dev/null || echo "See the run log."; } > "$RUNNER_TEMP/note.md"
+          gh pr comment "$PR" --body-file "$RUNNER_TEMP/note.md"
+          gh pr close "$PR"

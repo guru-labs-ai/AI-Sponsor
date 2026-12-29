@@ -22,7 +22,7 @@ export const slugs = (root) => fs.readdirSync(path.join(root, 'blog'), { withFil
   .filter((d) => d.isDirectory()).map((d) => d.name);
 
 /* The rules a draft has to pass. Returns what is wrong, in words the writer
-   can act on. An empty list means it can go to Mariam. */
+   can act on. An empty list means it may be published. */
 export function problems(p, { root, sources }) {
   const out = [];
   const body = wordsOf(p);
@@ -48,7 +48,13 @@ export function problems(p, { root, sources }) {
   if (slop) out.push(`"${slop[0]}" sounds like AI, say it plainly`);
   const british = all.match(/\b(programme|recognise|organis\w+|behaviour|colour|centre|realise|counsell\w+)\b/i);
   if (british) out.push(`American spelling: "${british[0]}"`);
-  if (/\b(cure|guarantee[ds]?|clinically proven)\b/i.test(all)) out.push('no medical promises');
+  if (/\b(cures?|guarantee[ds]?|clinically proven)\b/i.test(all)) out.push('no medical promises');
+  if (/\b(dosage|\d+ ?mg|stop taking|quit cold turkey|detox at home|instead of (?:a doctor|therapy|treatment|medication))\b/i.test(all)) out.push('no medical advice');
+  if (/\b(?:endorsed|approved|recommended|certified) by (?:AA|NA|OA|DA|UA|ACA|SLAA|Al-Anon|Alcoholics|Narcotics|Overeaters|Debtors)/i.test(all)) out.push('never say a fellowship endorses anything');
+  const money = [...all.matchAll(/AI Sponsor[^.]{0,80}?\$(\d+(?:\.\d+)?)/g)].map((m) => m[1]).filter((n) => !['5', '49'].includes(n));
+  if (money.length) out.push(`AI Sponsor costs $5 a month or $49 a year, not $${money[0]}`);
+  const phones = (all.match(/\+?\d[\d\s().-]{8,}\d/g) || []).filter((n) => !/^\+?1?8006624357$/.test(n.replace(/\D/g, '')) && n.replace(/\D/g, '').length >= 10);
+  if (phones.length) out.push(`leave out the phone number ${phones[0]}, link to the official page instead`);
   const links = linksOf(p);
   const inside = links.filter((l) => l.startsWith('/'));
   for (const l of inside) if (!fs.existsSync(path.join(root, l.split(/[#?]/)[0], 'index.html'))) out.push(`${l} is not a page on our site`);

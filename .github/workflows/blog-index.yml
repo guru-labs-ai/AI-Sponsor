@@ -10,10 +10,10 @@ on:
     paths: ['blog/*/index.html']
   workflow_dispatch:
     inputs:
-      all:
-        description: 'Send every blog post, not only the new ones'
-        type: boolean
-        default: true
+      slug:
+        description: 'One post, by the name in its address. Empty sends every post.'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -30,9 +30,12 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           KEY: 0c4e2c3e09af8f6b0e9fc9877b2debf1
+          SLUG: ${{ inputs.slug }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             files=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'blog/*/index.html')
+          elif [ -n "$SLUG" ]; then
+            files="blog/$SLUG/index.html"
           else
             files=$(ls blog/*/index.html)
           fi
