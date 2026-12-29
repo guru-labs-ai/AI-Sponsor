@@ -83,7 +83,11 @@ test('the notice names the price they chose', () => {
   const m = a.pausedText({ first: 'Nicole', plan: plans.sub_nicole, link: 'L' });
   assert.ok(y.includes('$49 a year') && !y.includes('$5 '), y);
   assert.ok(m.includes('$5 a month') && !m.includes('$49'), m);
-  assert.ok(y.includes('988'));
+  assert.ok(!/988|danger|hurt/i.test(y));
+  assert.ok(a.pausedText({ first: 'Joe', plan: { ...plans.sub_joe, theyCanceled: true }, link: 'L' }).includes('We noticed you canceled your subscription, so unfortunately your sponsor is paused.'));
+  assert.ok(!y.includes('you canceled'));
+  assert.strictEqual(stripe.endedPlanFrom(sub({ cancellation_details: { reason: 'cancellation_requested' } })).theyCanceled, true);
+  assert.strictEqual(stripe.endedPlanFrom(sub({ cancellation_details: { reason: 'payment_failed' } })).theyCanceled, false);
 });
 test('crisis words open it, for 24 hours', async () => {
   const a = load(LIST); const db = mkdb();

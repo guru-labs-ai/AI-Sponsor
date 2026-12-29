@@ -117,13 +117,19 @@ async function accessState(userId, { db, now = new Date(), endedPlan = null } = 
 function pausedText({ first, plan, link }) {
   const hi = first ? `${first}, ` : '';
   const price = priceText(plan);
+  /* Only somebody who canceled is told they did: a plan can also end because
+     a payment failed. No crisis line in here (Mariam, 29 Dec): in a message
+     about money it reads as if we suspect something. needsSponsorNow still
+     answers anybody in trouble. */
+  const why = plan && plan.theyCanceled
+    ? 'We noticed you canceled your subscription, so unfortunately your sponsor is paused.'
+    : 'Your subscription has ended, so unfortunately your sponsor is paused.';
   return (
     `${hi}quick note about your account, not a message from your sponsor.\n\n` +
-    'Your plan has ended, so your sponsor is paused. Nothing is deleted, and everything you have talked about is still here.\n\n' +
+    `${why} Nothing is deleted, and everything you have talked about is still here.\n\n` +
     (link
-      ? `To carry on${price ? ` with the plan you chose, ${price}` : ''}, start it again here:\n\n${link}\n\n`
-      : 'Reply to this message and a person will help you start it again.\n\n') +
-    'If you are in danger, or thinking about hurting yourself, write it here and your sponsor will answer. In the US you can also call or text 988 at any time.'
+      ? `To carry on${price ? ` with the plan you chose, ${price}` : ''}, start it again here:\n\n${link}`
+      : 'Reply to this message and a person will help you start it again.')
   );
 }
 

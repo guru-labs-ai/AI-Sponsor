@@ -520,6 +520,7 @@ function endedPlanFrom(sub) {
   const unpaid = ['payment_failed', 'payment_disputed'].includes(sub.cancellation_details?.reason);
   return {
     live: !over,
+    theyCanceled: over && sub.cancellation_details?.reason === 'cancellation_requested',
     plan: planOf(sub),
     amount: typeof price.unit_amount === 'number' ? price.unit_amount : null,
     currency: (price.currency || 'usd').toUpperCase(),
