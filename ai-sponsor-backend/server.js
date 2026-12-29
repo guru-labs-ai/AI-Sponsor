@@ -3502,7 +3502,7 @@ app.post('/api/visit', express.text({ type: '*/*', limit: '2kb' }), (req, res) =
 });
 
 /* What people searched when Google showed us, 90 days, totals only: the blog
-   job (scripts/blog/write-post.mjs) chooses its topics from this. */
+   job (scripts/blog/DAILY.md) chooses its topics from this. */
 app.get('/api/metrics/searches', async (req, res) => {
   try {
     res.json((await gsc.searches90()) || { searches: [] });
