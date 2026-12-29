@@ -27,6 +27,7 @@ const invite = require('./invite'); // the sign-up page, for a member who wants 
 const weblock = require('./weblock'); // the website chat answers only someone with an account (14 Dec)
 const privacyAnswer = require('./privacy-answer'); // "is this private?" always hears "Your messages are encrypted."
 const countries = require('./countries'); // phone prefix -> country and US state
+const access = require('./access'); // whether stopping a plan also pauses the sponsor
 const trialnotice = require('./trialnotice'); // the "your trial ends" WhatsApp notice
 const paymentnotice = require('./paymentnotice'); // "your payment went through", after every real charge
 const notices = require('./notices');       // account notices (cancelled, changed, deletion)
@@ -4090,6 +4091,12 @@ app.get('/api/sponsor-settings', async (req, res) => {
     ]);
   })();
 
+  /* Whether stopping the plan also pauses the sponsor for this person, so the
+     page says what will really happen to them. */
+  const pauses = billing
+    ? access.appliesTo([userId, ...(await db.findAllIdentities(userId).catch(() => []))])
+    : false;
+
   res.json({
     sponsorName: profileData.sponsorName || '',
     sponsorVoice: profileData.sponsorVoice || '',
@@ -4162,7 +4169,7 @@ app.get('/api/sponsor-settings', async (req, res) => {
        straight here promising a way to stop the charge, and until now there was
        no such page: the link fell back to the overview and the person was told
        they could stop something they then could not find. */
-    billing,
+    billing: billing ? { ...billing, pauses } : null,
   });
 });
 
@@ -4354,6 +4361,37 @@ app.post('/api/sponsor-settings/cancel-subscription', async (req, res) => {
     if (status === 'canceled') return res.json({ ok: true, status });
     console.error(`[settings] cancel failed for ${userId}: ${err.message}`);
     return res.status(500).json({ error: 'We could not stop it just now. Please try again, or reply to your sponsor and a person will do it.' });
+  }
+});
+
+/* Starting again after cancelling, on the plan they had: whoever chose $49 a
+   year is asked for $49 a year (Mariam, 29 Dec). No second free month; time
+   they still had left is kept (stripe.createCheckoutSession, restart). The
+   plan comes from Stripe, never from the page. */
+app.post('/api/sponsor-settings/restart-plan', async (req, res) => {
+  const userId = await resolveTokenOrFail(res, String((req.body || {}).t || ''));
+  if (!userId) return;
+  const sorry = 'We could not open the payment page just now. Please try again, or write to us from this page and a person will help.';
+  try {
+    const ids = [...new Set([userId, ...(await db.findAllIdentities(userId))])];
+    const rows = (await Promise.all(ids.map((id) => db.getUser(id)))).filter(Boolean);
+    const holder = rows.find((r) => r.stripe_subscription_id);
+    const email = holder && (holder.email || (rows.find((r) => r.email) || {}).email);
+    const old = holder && await stripeModule.getEndedPlan(holder.stripe_subscription_id);
+    if (!old || !old.plan || !email) return res.status(409).json({ error: sorry });
+    if (old.live || (await stripeModule.findLiveSubscriptions(email)).length) {
+      return res.json({ alreadyActive: true });
+    }
+    const back = `${SITE_URL}/ai-sponsor-settings.html?t=${encodeURIComponent(String(req.body.t))}`;
+    const { checkoutUrl } = await stripeModule.createCheckoutSession({
+      plan: old.plan, email, userId: holder.user_id,
+      restart: { accessUntil: old.accessUntil },
+      successUrl: `${back}&plan=started#plan`, cancelUrl: `${back}#plan`,
+    });
+    return res.json({ checkoutUrl });
+  } catch (err) {
+    console.error(`[settings] restart-plan failed for ${userId}: ${err.message}`);
+    return res.status(500).json({ error: sorry });
   }
 });
 
@@ -5446,6 +5484,13 @@ async function syncStripeToGhl(result) {
           console.warn('[Stripe→GHL] duplicate-plan check failed:', e.message);
           return [];
         });
+      if (result.restarted) {
+        alerts.planRestarted({
+          name: starter?.name, email: result.email, phone: starter?.phone,
+          plan: result.plan, firstChargeAt: result.firstChargeAt, customerId: result.customerId,
+        });
+        return;
+      }
       alerts.trialStarted({
         name: starter?.name,
         email: result.email,
@@ -5513,13 +5558,13 @@ async function syncStripeToGhl(result) {
       console.log(`[Stripe→GHL] trial ending: ${user.email}`);
       alerts.trialEnding({
         name: user.name, email: user.email, phone: user.phone,
-        trialEnd: result.trialEnd, customerId: result.customerId,
+        trialEnd: result.trialEnd, customerId: result.customerId, plan: result.plan,
       });
       /* And this is the half the customer sees. Awaited rather than fired and
          forgotten, so a failure is recorded against the event that caused it
          and Stripe's retry gets a chance to deliver what we could not. */
       const notice = await trialnotice.notifyTrialEnding({
-        user, trialEndUnix: result.trialEnd, db, whatsapp, siteUrl: SITE_URL,
+        user, trialEndUnix: result.trialEnd, plan: result.plan || 'monthly', db, whatsapp, siteUrl: SITE_URL,
       });
       console.log(`[trial-ending] ${user.email}: ${notice.sent ? notice.via : notice.reason}`);
       return;

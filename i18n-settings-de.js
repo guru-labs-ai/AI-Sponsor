@@ -167,3 +167,16 @@ window.AIS_I18N_PATTERNS = (window.AIS_I18N_PATTERNS || []).concat([
 window.AIS_I18N.de = Object.assign(window.AIS_I18N.de || {}, {
  "Meetings": "Meetings",
 });
+/* Starting a plan again after cancelling (29 Dec 2026). */
+window.AIS_I18N.de = Object.assign(window.AIS_I18N.de || {}, {
+ "<strong>Just so you know:</strong> nothing more is taken from your card and nothing is deleted. Your sponsor keeps answering for the time you already have, then pauses until you start your plan again.": "<strong>Nur damit du es weißt:</strong> Von deiner Karte wird nichts mehr abgebucht und nichts wird gelöscht. Dein Sponsor antwortet dir noch, solange deine bisherige Zeit läuft, und pausiert dann, bis du deinen Tarif wieder startest.",
+ "Start my plan again": "Meinen Tarif wieder starten",
+ "Thank you. Your plan has started again and your sponsor is there on WhatsApp.": "Danke. Dein Tarif läuft wieder und dein Sponsor ist auf WhatsApp für dich da.",
+ "Your sponsor is paused until you start your plan again.": "Dein Sponsor pausiert, bis du deinen Tarif wieder startest."
+});
+window.AIS_I18N_PATTERNS = (window.AIS_I18N_PATTERNS || []).concat([
+  { re: /^Your sponsor keeps answering until (.+), then pauses\.$/,
+    de: function (m) { return 'Dein Sponsor antwortet dir noch bis zum ' + m[1] + ' und pausiert dann.'; } },
+  { re: /^Your plan was (.+) a (month|year)\. If you start it again, the first payment is (?:on (.+)|today)\.$/,
+    de: function (m) { return 'Dein Tarif war ' + m[1] + (m[2] === 'year' ? ' pro Jahr. ' : ' pro Monat. ') + (m[3] ? 'Wenn du ihn wieder startest, ist die erste Zahlung am ' + m[3] + '.' : 'Wenn du ihn wieder startest, ist die erste Zahlung heute.'); } }
+]);

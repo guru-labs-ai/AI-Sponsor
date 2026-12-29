@@ -15,8 +15,13 @@
 
    So this blocks only on positive evidence that access ENDED:
 
-     · they had a subscription, it is over, and no identity is on beta
-     · or they are on beta and the date on that beta has passed
+     · they had a subscription, it is over, no identity is on beta, and the
+       time it covered has run out (stripe.getEndedPlan). Somebody who cancels
+       on day 27 of the free 30 days keeps the other three.
+
+   Beta never pauses here (29 Dec 2026). The six-month dates in
+   beta_expires_at start passing on 2 Jan 2027 for people Matt promised free
+   access to, and what happens to the 60-day group codes is not decided.
 
    Everything else passes, including every unknown. On a product somebody talks
    to at 3am, the cost of wrongly staying open is that one person gets something
@@ -27,9 +32,24 @@
    Off unless ACCESS_ENFORCEMENT=on. The switch exists because this is the first
    thing in the product that can take something away from somebody, and it
    should be turnable off in one action without a deploy.
+
+   ACCESS_ENFORCEMENT_ONLY is a comma-separated list of user ids. While it is
+   set, only those people can be paused (Mariam, 29 Dec: "start on these 2
+   people first"). Empty or missing means everyone the rule covers.
+
+   A paused person in trouble is still answered: see needsSponsorNow.
 ──────────────────────────────────────────────────────────────────────────── */
 
 const ON = String(process.env.ACCESS_ENFORCEMENT || '').toLowerCase() === 'on';
+const ONLY = String(process.env.ACCESS_ENFORCEMENT_ONLY || '').split(',').map((s) => s.trim()).filter(Boolean);
+
+/* Can the pause reach this person at all. Asked of every identity they hold,
+   so listing the wa- id also covers the reg- one their settings link opens. */
+function appliesTo(ids) {
+  if (!ON) return false;
+  if (!ONLY.length) return true;
+  return [].concat(ids || []).some((id) => ONLY.includes(id));
+}
 
 /* One a day at most. Somebody who writes six times in an evening is not told
    six times that their access has ended, which would read as nagging somebody
@@ -46,13 +66,14 @@ function bestAccess(rows) {
 
 /* Returns { allowed, reason }. `allowed` is the only field callers should
    branch on, and it is true whenever we are not certain. */
-async function accessState(userId, { db, now = new Date() } = {}) {
+async function accessState(userId, { db, now = new Date(), endedPlan = null } = {}) {
   if (!ON) return { allowed: true, reason: 'enforcement-off' };
   if (!db || !db.enabled || !userId) return { allowed: true, reason: 'no-db' };
 
   let rows = [];
   try {
     const ids = await db.findAllIdentities(userId);
+    if (!appliesTo([userId, ...ids])) return { allowed: true, reason: 'not-on-the-list' };
     for (const id of ids) {
       const u = await db.getUser(id);
       if (u) rows.push(u);
@@ -65,20 +86,25 @@ async function accessState(userId, { db, now = new Date() } = {}) {
 
   const access = bestAccess(rows);
 
-  if (access === 'Beta') {
-    const ends = rows.map((r) => r.beta_expires_at).filter(Boolean)
-      .map((d) => new Date(d)).sort((a, b) => b - a)[0];
-    if (ends && ends < now) return { allowed: false, reason: 'beta-expired', on: ends };
-    return { allowed: true, reason: 'beta' };
-  }
+  if (access === 'Beta') return { allowed: true, reason: 'beta' };
 
   /* The distinction the whole rule turns on. Unpaid with a subscription on file
      is somebody whose subscription ended. Unpaid with none is somebody who
      arrived on WhatsApp and never registered, which is not a lapse. */
   if (access === 'Unpaid') {
-    const everHadOne = rows.some((r) => r.stripe_subscription_id);
-    if (everHadOne) return { allowed: false, reason: 'subscription-ended' };
-    return { allowed: true, reason: 'never-registered' };
+    const held = [...new Set(rows.map((r) => r.stripe_subscription_id).filter(Boolean))];
+    if (!held.length) return { allowed: true, reason: 'never-registered' };
+    /* Stripe is what knows which plan it was and how long it still covers.
+       When it cannot say, they are let through, like every other unknown. */
+    const lookup = endedPlan || require('./stripe').getEndedPlan;
+    const plans = await Promise.all(held.map((id) => lookup(id).catch(() => null)));
+    if (plans.some((p) => !p)) return { allowed: true, reason: 'plan-unknown' };
+    if (plans.some((p) => p.live)) return { allowed: true, reason: 'plan-live' };
+    const last = plans.sort((a, b) => (b.accessUntil || 0) - (a.accessUntil || 0))[0];
+    if (last.accessUntil && last.accessUntil * 1000 > now.getTime()) {
+      return { allowed: true, reason: 'time-left', until: last.accessUntil };
+    }
+    return { allowed: false, reason: 'subscription-ended', plan: last };
   }
 
   return { allowed: true, reason: access ? 'paid' : 'unknown' };
@@ -88,18 +114,90 @@ async function accessState(userId, { db, now = new Date() } = {}) {
    the worst version of this, and it is what a naive gate does. They get one
    short message that says the sponsor is paused rather than gone, that what
    they have said is still here, and how to come back. */
-function pausedText({ first, reason, link }) {
+function pausedText({ first, plan, link }) {
   const hi = first ? `${first}, ` : '';
-  const why = reason === 'beta-expired'
-    ? 'Your free access has come to an end'
-    : 'Your subscription has ended';
+  const price = priceText(plan);
   return (
     `${hi}quick note about your account, not a message from your sponsor.\n\n` +
-    `${why}, so your sponsor is paused rather than gone. Everything you have told me is still here, exactly as it was.\n\n` +
+    'Your plan has ended, so your sponsor is paused. Nothing is deleted, and everything you have talked about is still here.\n\n' +
     (link
-      ? `You can start it again here whenever you want:\n\n${link}\n\nIf now is a bad moment, reply to this and a person will help.`
-      : 'Reply to this message and a person will help you start it again.')
+      ? `To carry on${price ? ` with the plan you chose, ${price}` : ''}, start it again here:\n\n${link}\n\n`
+      : 'Reply to this message and a person will help you start it again.\n\n') +
+    'If you are in danger, or thinking about hurting yourself, write it here and your sponsor will answer. In the US you can also call or text 988 at any time.'
   );
+}
+
+/* "$49 a year". Read off the plan Stripe has for them, never typed in. */
+function priceText(plan) {
+  if (!plan || typeof plan.amount !== 'number' || !plan.interval) return null;
+  const v = (plan.amount / 100).toFixed(2).replace(/\.00$/, '');
+  const cur = String(plan.currency || 'USD').toUpperCase();
+  return `${cur === 'USD' ? `$${v}` : `${v} ${cur}`} a ${plan.interval}`;
+}
+
+/* ─── A paused person in trouble is answered ─────────────────────────────────
+   Paying never stands between somebody and a reply on the night they need one.
+   Three ways through, in order: they were let through in the last 24 hours (a
+   crisis is a conversation, not one message), the words say it plainly, or the
+   model reads it as trouble, in any language. If the model cannot be asked,
+   they are let through: the wrong side to be wrong on is silence.
+
+   RISK_STRONG is the same list as its twin in server.js, which reads the same
+   messages for the crisis protocol. test-pause-unpaid.js fails if they part. */
+const RISK_STRONG = /\b(?:(?:don'?t|do not|can'?t|cannot) see (?:a|any) way out|no way out|can'?t go on|cannot go on|want(?:ed)? to die|wanna die|wish i (?:was|were) dead|kill(?:ing)? myself|end(?:ing)? (?:it all|my life|things)|better off (?:dead|without me)|don'?t want to (?:be here|live|be alive|wake up)|no reason to (?:live|go on)|suicid\w*|having (?:those|these|suicidal) thoughts|(?:the|those|these) thoughts? (?:has|have|is|are) been there)\b/i;
+const OPEN_FOR_MS = 24 * 60 * 60 * 1000;
+
+let client = null;
+async function readsAsTrouble(text) {
+  if (!process.env.ANTHROPIC_API_KEY) return null;
+  if (!client) {
+    const Anthropic = require('@anthropic-ai/sdk');
+    client = require('./spend').instrument(new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 8000, maxRetries: 1 }), 'access');
+  }
+  const res = await client.beta.messages.create({
+    model: 'claude-opus-5',
+    max_tokens: 60,
+    betas: ['server-side-fallback-2026-07-01'],
+    fallbacks: 'default',
+    thinking: { type: 'disabled' },
+    output_config: {
+      effort: 'low',
+      format: {
+        type: 'json_schema',
+        schema: {
+          type: 'object',
+          properties: { trouble: { type: 'boolean' } },
+          required: ['trouble'],
+          additionalProperties: false,
+        },
+      },
+    },
+    system: 'You read one message somebody in addiction recovery sent to their sponsor, in any language. trouble: true if they may be in danger or need somebody now: thoughts of suicide or self-harm, wanting to die or not be here, an overdose or medical emergency, violence or abuse, being unsafe, a relapse happening now, or being about to drink, use or act out. Also true if you are unsure. False for ordinary conversation, step work, or a feeling with no sign of danger. Also false for questions or complaints about the sponsor being paused, not answering, their plan or the price, when that is all the message says.',
+    messages: [{ role: 'user', content: text }],
+  });
+  if (res.stop_reason !== 'end_turn') return null;
+  return JSON.parse(res.content.find((b) => b.type === 'text').text).trouble;
+}
+
+async function needsSponsorNow(userId, text, { db, now = new Date(), read = readsAsTrouble } = {}) {
+  const t = String(text || '').trim();
+  try {
+    const events = await db.getEvents(userId, 30);
+    const open = (events || []).find((e) => e.event === 'access_opened_for_crisis');
+    if (open && now - new Date(open.created_at) < OPEN_FOR_MS) return true;
+  } catch { return true; }
+  if (!t) return false;
+  let yes = RISK_STRONG.test(t);
+  if (!yes) {
+    const said = await read(t).catch((e) => {
+      console.warn(`[access] could not read a paused person's message, letting it through: ${e.message}`);
+      return null;
+    });
+    if (said === null || said === undefined) return true;
+    yes = said === true;
+  }
+  if (yes) await db.recordEvent(userId, 'access_opened_for_crisis', {}, 'access').catch(() => {});
+  return yes;
 }
 
 /* True when we have already said this to them today. Read off account_events so
@@ -116,4 +214,4 @@ async function toldRecently(userId, { db, now = new Date() } = {}) {
   }
 }
 
-module.exports = { accessState, pausedText, toldRecently, enabled: ON, REMIND_EVERY_MS };
+module.exports = { accessState, appliesTo, needsSponsorNow, pausedText, priceText, toldRecently, enabled: ON, REMIND_EVERY_MS, RISK_STRONG };

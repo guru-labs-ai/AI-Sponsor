@@ -167,3 +167,16 @@ window.AIS_I18N_PATTERNS = (window.AIS_I18N_PATTERNS || []).concat([
 window.AIS_I18N.fr = Object.assign(window.AIS_I18N.fr || {}, {
  "Meetings": "Réunions",
 });
+/* Starting a plan again after cancelling (29 Dec 2026). */
+window.AIS_I18N.fr = Object.assign(window.AIS_I18N.fr || {}, {
+ "<strong>Just so you know:</strong> nothing more is taken from your card and nothing is deleted. Your sponsor keeps answering for the time you already have, then pauses until you start your plan again.": "<strong>Pour information :</strong> plus rien ne sera prélevé sur votre carte et rien n'est supprimé. Votre parrain continue de vous répondre pendant le temps qu'il vous reste, puis se met en pause jusqu'à ce que vous repreniez votre formule.",
+ "Start my plan again": "Reprendre ma formule",
+ "Thank you. Your plan has started again and your sponsor is there on WhatsApp.": "Merci. Votre formule a repris et votre parrain vous attend sur WhatsApp.",
+ "Your sponsor is paused until you start your plan again.": "Votre parrain est en pause jusqu'à ce que vous repreniez votre formule."
+});
+window.AIS_I18N_PATTERNS = (window.AIS_I18N_PATTERNS || []).concat([
+  { re: /^Your sponsor keeps answering until (.+), then pauses\.$/,
+    fr: function (m) { return 'Votre parrain continue de vous répondre jusqu\u2019au ' + m[1] + ', puis se met en pause.'; } },
+  { re: /^Your plan was (.+) a (month|year)\. If you start it again, the first payment is (?:on (.+)|today)\.$/,
+    fr: function (m) { return 'Votre formule était de ' + m[1] + (m[2] === 'year' ? ' par an. ' : ' par mois. ') + (m[3] ? 'Si vous la reprenez, le premier paiement aura lieu le ' + m[3] + '.' : 'Si vous la reprenez, le premier paiement a lieu aujourd\u2019hui.'); } }
+]);

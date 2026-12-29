@@ -406,6 +406,20 @@ const welcomeFailed = safeCustomer(({ name, email, phone, contactId, errorCode, 
    now refuses a second plan (server.js), so this line is the backstop for
    whatever still gets through, such as a lookup that failed open. It turns
    the alert into a job, because someone has to cancel one. */
+/* Somebody who had cancelled started their plan again. No new free month, so
+   the trial alert's words would all be wrong. */
+const planRestarted = safeCustomer(({ name, email, phone, plan, firstChargeAt, customerId }) => [
+  ':leftwards_arrow_with_hook: *AI Sponsor · Came back, plan started again*',
+  `*Who:* ${who({ name, email })}`,
+  phoneLine(phone),
+  `*Plan:* ${plan === 'annual' ? '$49/year' : '$5/month'}, the one they had before. No new free trial.`,
+  firstChargeAt
+    ? `*First charge:* ${fmtDate(firstChargeAt)}, when the time they already had runs out.`
+    : 'Charged today. The PAID alert follows when the money moves.',
+  triage('Info'),
+  stripeLink('customers', customerId),
+]);
+
 const trialStarted = safeCustomer(({
   name, email, phone, plan, firstChargeAt, attribution, customerId, otherPlans,
 }) => {
@@ -468,11 +482,11 @@ const meetingProblem = safe(({ name, program, what, fix, link, source, checkLink
 ]);
 
 /* Three days before we take the first $5. The window to save the customer. */
-const trialEnding = safeCustomer(({ name, email, phone, trialEnd, customerId }) => [
+const trialEnding = safeCustomer(({ name, email, phone, trialEnd, customerId, plan }) => [
   ':hourglass_flowing_sand: *AI Sponsor · Trial ends in 3 days*',
   `*Who:* ${who({ name, email })}`,
   phoneLine(phone),
-  trialEnd ? `*First charge:* ${fmtDate(trialEnd)}` : null,
+  trialEnd ? `*First charge:* ${fmtDate(trialEnd)}${plan === 'annual' ? ', $49 for the year' : plan === 'monthly' ? ', $5 for the month' : ''}` : null,
   'They have not paid anything yet. Last chance to reach them before we do.',
   triage('Info'),
   stripeLink('customers', customerId),
@@ -598,6 +612,7 @@ module.exports = {
   hasOtherProgram,
   welcomeFailed,
   leavingReply,
+  planRestarted,
   trialStarted,
   paid,
   trialEnding,

@@ -1017,6 +1017,10 @@ async function runSweep({ limit = 25, whatsapp = null, week = null, ignoreWindow
        guessed at: a confident 6am message about somebody's recovery week is
        worse than a late one. Where they told their sponsor they live beats
        their number (29 Oct: a Georgian number, living in Germany). */
+    /* A paused sponsor does not write on Sundays. Off until the switch in
+       access.js is on, and it lets everybody through when it is unsure. */
+    const state = await require('./access').accessState(userId, { db }).catch(() => ({ allowed: true }));
+    if (!state.allowed) { out.skipped++; continue; }
     const saved = await savedZone(userId);
     if (!ignoreWindow && !insideTheirWindow(phone, new Date(), saved)) {
       out.waiting++;

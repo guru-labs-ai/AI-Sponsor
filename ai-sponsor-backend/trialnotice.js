@@ -36,6 +36,12 @@ const TRIAL_ENDING_TEMPLATE_V2 = 'trial_ending_v2';
    trial_ending_v2 does (Spanish). Wording is TRIAL[lang].templateV2. */
 const TRIAL_ENDING_NOTICE = 'trial_ending_notice';
 
+/* The yearly plan. trial_ending says "$5 monthly" to everybody, and on 29 Dec
+   2026 it said so to a member about to be charged $49 for a year. English only
+   for now, and there is no fallback to trial_ending: the wrong price is worse
+   than the notice failing, which is logged and recorded. */
+const TRIAL_ENDING_ANNUAL = 'trial_ending_annual';
+
 /* Meta's own code for "outside the 24-hour window" is 131047. 63016 was
    Twilio's and is kept because the number only moved in August and an old error
    string in a retry queue should still be understood. */
@@ -57,12 +63,12 @@ function formatTrialEnd(unixSeconds, lang = 'en') {
 
 /* Kept separate and pure so the wording can be read, and argued about, without
    running anything. */
-function trialEndingBody({ first, when, link, lang = 'en' }) {
-  if (lang !== 'en') return copy.trialBody(lang, { first, when, link });
+function trialEndingBody({ first, when, link, lang = 'en', plan = 'monthly' }) {
+  if (lang !== 'en' && plan !== 'annual') return copy.trialBody(lang, { first, when, link });
   const hi = first ? `${first}, ` : '';
   return (
     `${hi}quick note about your account, not a message from your sponsor.\n\n` +
-    `Your free 30 days ends on ${when}, and the $5 a month plan starts then. ` +
+    `Your free 30 days ends on ${when}, and the ${plan === 'annual' ? '$49 a year' : '$5 a month'} plan starts then. ` +
     `If you would rather it did not, you can stop it here:\n\n${link}\n\n` +
     `Either way, nothing changes about how you talk to me today.`
   );
@@ -72,7 +78,7 @@ function trialEndingBody({ first, when, link, lang = 'en' }) {
    this is already the fallback path and there is nothing further to fall back
    to. A person not hearing from us is bad, but it is the summary page and the
    Stripe email that carry the fact, not this. */
-async function sendTemplate({ metacloud, phone, first, trialEndUnix, lang, token }) {
+async function sendTemplate({ metacloud, phone, first, trialEndUnix, lang, token, plan }) {
   /* Lazily required rather than imported at the top, the same way weekly.js
      does it, so this module stays loadable on a box with no Meta credentials
      and the tests can hand it a stub instead. */
@@ -80,6 +86,12 @@ async function sendTemplate({ metacloud, phone, first, trialEndUnix, lang, token
   if (!mc) { try { mc = require('./metacloud'); } catch { return false; } }
   if (!mc.enabled || !mc.sendTemplate) return false;
   try {
+    if (plan === 'annual') {
+      const sentYearly = await mc.sendTemplate(`whatsapp:${phone}`, TRIAL_ENDING_ANNUAL,
+        [String(first || '').trim() || copy.SERVICE_NAME_FALLBACK.en, formatTrialEnd(trialEndUnix, 'en')],
+        `${token}#plan`, 'en_US');
+      return sentYearly || true;
+    }
     /* Meta rejects an empty variable and plenty of people never gave a name, so
        it falls back to what a sponsor would say out loud. The date is built per
        language so the English fallback never carries a Spanish month. */
@@ -112,7 +124,7 @@ async function sendTemplate({ metacloud, phone, first, trialEndUnix, lang, token
   }
 }
 
-async function notifyTrialEnding({ user, trialEndUnix, db, whatsapp, metacloud, siteUrl }) {
+async function notifyTrialEnding({ user, trialEndUnix, plan = 'monthly', db, whatsapp, metacloud, siteUrl }) {
   if (!user || !whatsapp || !db) return { sent: false, reason: 'not-configured' };
 
   /* wa- ids carry the number WhatsApp itself told us about, which beats
@@ -126,7 +138,7 @@ async function notifyTrialEnding({ user, trialEndUnix, db, whatsapp, metacloud, 
   /* A billing message with no date in it is worse than no message at all, so an
      event arriving without trial_end is logged and dropped rather than guessed. */
   const lang = language.noticeLanguage(await language.languageOf(db, uid));
-  const when = formatTrialEnd(trialEndUnix, lang);
+  const when = formatTrialEnd(trialEndUnix, plan === 'annual' ? 'en' : lang);
   if (!when) {
     console.warn(`[trial-ending] ${uid} has no trial_end on the event, not sending`);
     return { sent: false, reason: 'no-trial-end' };
@@ -146,7 +158,7 @@ async function notifyTrialEnding({ user, trialEndUnix, db, whatsapp, metacloud, 
 
   const first = String(user.name || '').trim().split(/\s+/)[0];
   const link = `${siteUrl}/ai-sponsor-settings.html?t=${token}#plan`;
-  const body = trialEndingBody({ first, when, link, lang });
+  const body = trialEndingBody({ first, when, link, lang, plan });
 
   const mark = (via) =>
     db.recordEvent(uid, 'trial_ending_notified', { trialEnd: key, via, lang }, 'stripe').catch(() => {});
@@ -163,7 +175,7 @@ async function notifyTrialEnding({ user, trialEndUnix, db, whatsapp, metacloud, 
      it is accepted and refused later, so the catch below never sees 131047.
      Pamela (30 Sep) and Mary J (2 Oct) both missed their notice that way. */
   if ((await window24.insideWindow(db, phone)) === false) {
-    const viaTemplate = await sendTemplate({ metacloud, phone, first, trialEndUnix, lang, token });
+    const viaTemplate = await sendTemplate({ metacloud, phone, first, trialEndUnix, lang, token, plan });
     if (viaTemplate) {
       await mark('template');
       track(viaTemplate, 'template');
@@ -181,7 +193,7 @@ async function notifyTrialEnding({ user, trialEndUnix, db, whatsapp, metacloud, 
     return { sent: true, via: 'text' };
   } catch (e) {
     const outside = OUTSIDE_WINDOW.test(e.message || '');
-    const viaTemplate = outside ? await sendTemplate({ metacloud, phone, first, trialEndUnix, lang, token }) : false;
+    const viaTemplate = outside ? await sendTemplate({ metacloud, phone, first, trialEndUnix, lang, token, plan }) : false;
     if (viaTemplate) {
       await mark('template');
       track(viaTemplate, 'template');
@@ -195,4 +207,4 @@ async function notifyTrialEnding({ user, trialEndUnix, db, whatsapp, metacloud, 
   }
 }
 
-module.exports = { notifyTrialEnding, formatTrialEnd, trialEndingBody, TRIAL_ENDING_TEMPLATE, TRIAL_ENDING_TEMPLATE_V2 };
+module.exports = { TRIAL_ENDING_ANNUAL, notifyTrialEnding, formatTrialEnd, trialEndingBody, TRIAL_ENDING_TEMPLATE, TRIAL_ENDING_TEMPLATE_V2 };

@@ -101,7 +101,7 @@ function attributionMetadata(attribution) {
    payment form, so we never touch raw card numbers on our server — this is
    the safest and fastest way to integrate (no PCI compliance burden on us).
 ─────────────────────────────────────────────────────────────────────────── */
-async function createCheckoutSession({ plan, email, userId, successUrl, cancelUrl, attribution }) {
+async function createCheckoutSession({ plan, email, userId, successUrl, cancelUrl, attribution, restart = null }) {
   if (!stripe) throw new Error('Stripe is not configured (STRIPE_SECRET_KEY missing).');
   if (!['monthly', 'annual'].includes(plan)) {
     throw new Error(`Invalid plan "${plan}". Must be "monthly" or "annual".`);
@@ -117,12 +117,19 @@ async function createCheckoutSession({ plan, email, userId, successUrl, cancelUr
   const attrMeta = attributionMetadata(attribution);
 
   const subscriptionData = {
-    metadata: { userId: userId || '', plan, ...attrMeta },
+    metadata: { userId: userId || '', plan, ...attrMeta, ...(restart ? { restart: '1' } : {}) },
   };
 
   // Both plans get the same 30-day free trial. Whichever plan they picked,
   // the card is saved now and nothing is charged until day 31.
-  subscriptionData.trial_period_days = TRIAL_DAYS;
+  /* Except somebody coming back after cancelling: they have had their free 30
+     days, so the plan starts with the payment. If they still had time left,
+     the first charge waits until it runs out. Stripe wants trial_end at least
+     48 hours away; closer than that, it is charged now. */
+  if (!restart) subscriptionData.trial_period_days = TRIAL_DAYS;
+  else if (restart.accessUntil && restart.accessUntil - Date.now() / 1000 > 49 * 3600) {
+    subscriptionData.trial_end = restart.accessUntil;
+  }
 
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
@@ -132,7 +139,10 @@ async function createCheckoutSession({ plan, email, userId, successUrl, cancelUr
     subscription_data: subscriptionData,
     success_url: successUrl || `${process.env.FRONTEND_URL}/ai-sponsor-registration.html?payment=success`,
     cancel_url: cancelUrl || `${process.env.FRONTEND_URL}/ai-sponsor-registration.html?payment=cancelled`,
-    metadata: { userId: userId || '', plan, ...attrMeta },
+    metadata: {
+      userId: userId || '', plan, ...attrMeta,
+      ...(restart ? { restart: '1', first_charge: String(subscriptionData.trial_end || '') } : {}),
+    },
   });
 
   return { checkoutUrl: session.url, sessionId: session.id };
@@ -209,7 +219,11 @@ async function handleWebhookEvent(event) {
            Carried here because the session object itself has no trial_end
            (that lives on the subscription) and every alert about a trial is
            misleading without the date the money actually moves. */
-        firstChargeAt: session.created ? session.created + TRIAL_DAYS * 86400 : null,
+        firstChargeAt: session.metadata?.restart
+          ? Number(session.metadata.first_charge) || null
+          : session.created ? session.created + TRIAL_DAYS * 86400 : null,
+        // Somebody who cancelled and came back: no new free month.
+        restarted: !!session.metadata?.restart,
         /* First touch, written into the session at checkout by the landing
            script. Carried out whole rather than picked apart here: the reader
            takes the fields it knows and new ones cost nothing. */
@@ -225,6 +239,7 @@ async function handleWebhookEvent(event) {
         customerId: sub.customer,
         // Stripe fires this ~3 days before trial ends
         trialEnd: sub.trial_end,
+        plan: planOf(sub),
       };
     }
 
@@ -484,6 +499,45 @@ async function paidSoFar(subscriptionId) {
   return { paid, refunded, currency: currency || 'usd' };
 }
 
+function planOf(sub) {
+  const id = sub?.items?.data?.[0]?.price?.id;
+  if (id && id === PRICE_IDS.annual) return 'annual';
+  if (id && id === PRICE_IDS.monthly) return 'monthly';
+  const tag = sub?.metadata?.plan;
+  return tag === 'annual' || tag === 'monthly' ? tag : null;
+}
+
+/* ── A plan that is over: which one it was, and how long it still covers ─────
+   Our cancel is immediate, so Stripe says "canceled" the same second, but the
+   free 30 days or the month they paid for has not run out yet. Stripe keeps
+   the end of that period on the subscription. Two exceptions: a plan Stripe
+   ended because payments failed (the current period is the one nobody paid
+   for, so it ended when that period began), and a disputed one. Null when
+   Stripe cannot be read; the caller must treat that as "do not know". */
+function endedPlanFrom(sub) {
+  const price = sub?.items?.data?.[0]?.price || {};
+  const over = sub.status === 'canceled' || sub.status === 'incomplete_expired';
+  const unpaid = ['payment_failed', 'payment_disputed'].includes(sub.cancellation_details?.reason);
+  return {
+    live: !over,
+    plan: planOf(sub),
+    amount: typeof price.unit_amount === 'number' ? price.unit_amount : null,
+    currency: (price.currency || 'usd').toUpperCase(),
+    interval: price.recurring?.interval || null,
+    accessUntil: (unpaid ? sub.current_period_start : sub.current_period_end) || sub.ended_at || null,
+  };
+}
+
+async function getEndedPlan(subscriptionId) {
+  if (!stripe || !subscriptionId) return null;
+  try {
+    return endedPlanFrom(await stripe.subscriptions.retrieve(subscriptionId));
+  } catch (err) {
+    console.warn(`[stripe] could not read ${subscriptionId}: ${err.message}`);
+    return null;
+  }
+}
+
 async function getSubscriptionStatus(subscriptionId) {
   if (!stripe) throw new Error('Stripe is not configured (STRIPE_SECRET_KEY missing).');
   const sub = await stripe.subscriptions.retrieve(subscriptionId);
@@ -513,6 +567,8 @@ async function getSubscriptionSummary(subscriptionId) {
       // The day money actually moves, which during a trial is the trial end.
       nextChargeAt: sub.trial_end || sub.current_period_end || null,
       cancelAtPeriodEnd: !!sub.cancel_at_period_end,
+      plan: planOf(sub),
+      accessUntil: endedPlanFrom(sub).accessUntil,
     };
   } catch (err) {
     console.warn(`[stripe] could not read ${subscriptionId}: ${err.message}`);
@@ -527,6 +583,8 @@ module.exports = {
   endedBy,
   CANCELLED_BY_TEXT,
   getSubscriptionSummary,
+  getEndedPlan,
+  endedPlanFrom,
   createCheckoutSession,
   constructWebhookEvent,
   handleWebhookEvent,
