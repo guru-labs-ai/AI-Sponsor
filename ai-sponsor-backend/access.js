@@ -206,6 +206,21 @@ async function needsSponsorNow(userId, text, { db, now = new Date(), read = read
   return yes;
 }
 
+/* The same pause on the website chat, which otherwise stayed open to somebody
+   paused on WhatsApp (29 Dec). No name, price or link in the answer: this chat
+   takes the id on trust, so it must not hand out anything personal. */
+const WEB_PAUSED = 'Your subscription has ended, so your sponsor is paused. Nothing is deleted. Write to your sponsor on WhatsApp and you will get the link to start your plan again.';
+async function webPause(userId, message, { db, ...opts } = {}) {
+  try {
+    const state = await accessState(userId, { db, ...opts });
+    if (state.allowed || await needsSponsorNow(userId, message, { db, ...opts })) return null;
+    return { reason: 'paused', message: WEB_PAUSED };
+  } catch (e) {
+    console.warn(`[access] website pause check failed, letting them through: ${e.message}`);
+    return null;
+  }
+}
+
 /* True when we have already said this to them today. Read off account_events so
    it survives a restart, the same way the notices dedupe does. */
 async function toldRecently(userId, { db, now = new Date() } = {}) {
@@ -220,4 +235,4 @@ async function toldRecently(userId, { db, now = new Date() } = {}) {
   }
 }
 
-module.exports = { accessState, appliesTo, needsSponsorNow, pausedText, priceText, toldRecently, enabled: ON, REMIND_EVERY_MS, RISK_STRONG };
+module.exports = { webPause, accessState, appliesTo, needsSponsorNow, pausedText, priceText, toldRecently, enabled: ON, REMIND_EVERY_MS, RISK_STRONG };

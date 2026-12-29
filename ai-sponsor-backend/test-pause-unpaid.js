@@ -103,6 +103,18 @@ test('the model catches the rest; ordinary talk stays paused; no answer lets thr
   assert.strictEqual(await a.needsSponsorNow('wa-nicole', 'hey', { db: mkdb(), read: async () => null }), true);
   assert.strictEqual(await a.needsSponsorNow('wa-nicole', 'hey', { db: mkdb(), read: async () => { throw new Error('down'); } }), true);
 });
+test('the website chat is paused too, with nothing personal in the answer', async () => {
+  const a = load(LIST);
+  const ask = (id, msg, said) => a.webPause(id, msg, { db: mkdb(), now: NOW, endedPlan, read: async () => said });
+  const no = await ask('reg-nicole', 'hello', false);
+  assert.strictEqual(no.reason, 'paused'); assert.ok(!/http|\$|nicole/i.test(no.message));
+  assert.ok(await ask('wa-nicole', undefined, false));
+  assert.strictEqual(await ask('wa-nicole', 'I want to die', false), null);
+  assert.strictEqual(await ask('wa-joe', 'hello', false), null);
+  assert.strictEqual(await ask('wa-beta', 'hello', false), null);
+  const src = fs.readFileSync(path.join(__dirname, 'server.js'), 'utf8');
+  assert.ok(src.includes('await access.webPause(userId, (req.body || {}).message, { db })'));
+});
 test('RISK_STRONG matches its twin in server.js', () => {
   const src = fs.readFileSync(path.join(__dirname, 'server.js'), 'utf8');
   assert.strictEqual(String(load({}).RISK_STRONG), /const RISK_STRONG = (\/.*\/i);/.exec(src)[1]);

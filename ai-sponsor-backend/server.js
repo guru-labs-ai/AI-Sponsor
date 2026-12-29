@@ -3876,7 +3876,8 @@ app.post('/api/admin/spend', requireAdminKey, async (req, res) => {
    chat page shows it as it would any message. */
 async function webChatLocked(req, res, userId, { stream = true } = {}) {
   const adminOk = !!process.env.ADMIN_API_KEY && req.headers['x-admin-key'] === process.env.ADMIN_API_KEY;
-  const no = await weblock.refusal(userId, { db, adminOk });
+  const no = await weblock.refusal(userId, { db, adminOk })
+    || (stream && !adminOk ? await access.webPause(userId, (req.body || {}).message, { db }) : null);
   if (!no) return false;
   console.log(`[weblock] ${weblock.maskId(userId)} refused on the website (${req.path}): ${no.reason}`);
   if (!stream) {
