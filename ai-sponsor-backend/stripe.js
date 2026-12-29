@@ -539,6 +539,31 @@ async function getEndedPlan(subscriptionId) {
   }
 }
 
+/* Every AI Sponsor plan this email ever had, running or over. Same customer
+   lookup and the same shared-account rule as findLiveSubscriptions. A checkout
+   that never finished ("incomplete") was never a plan. */
+async function findEndedPlans(email) {
+  const out = { live: false, ended: [] };
+  if (!stripe) return out;
+  const typed = String(email || '').trim();
+  if (!typed) return out;
+  const seen = new Set();
+  for (const address of new Set([typed, typed.toLowerCase()])) {
+    const customers = await stripe.customers.list({ email: address, limit: 20 });
+    for (const customer of customers.data) {
+      if (seen.has(customer.id)) continue;
+      seen.add(customer.id);
+      const subs = await stripe.subscriptions.list({ customer: customer.id, status: 'all', limit: 20 });
+      for (const sub of subs.data) {
+        if (!isAiSponsorSubscription(sub)) continue;
+        if (LIVE_STATUSES.has(sub.status)) out.live = true;
+        else if (sub.status === 'canceled') out.ended.push(endedPlanFrom(sub));
+      }
+    }
+  }
+  return out;
+}
+
 async function getSubscriptionStatus(subscriptionId) {
   if (!stripe) throw new Error('Stripe is not configured (STRIPE_SECRET_KEY missing).');
   const sub = await stripe.subscriptions.retrieve(subscriptionId);
@@ -586,6 +611,7 @@ module.exports = {
   getSubscriptionSummary,
   getEndedPlan,
   endedPlanFrom,
+  findEndedPlans,
   createCheckoutSession,
   constructWebhookEvent,
   handleWebhookEvent,

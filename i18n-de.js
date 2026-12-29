@@ -514,3 +514,16 @@ window.AIS_I18N_HTML = window.AIS_I18N_HTML || {};
 window.AIS_I18N_HTML.de = Object.assign(window.AIS_I18N_HTML.de || {}, {
  "New to all this? Our blog explains <a href=\"/blog/what-does-a-12-step-sponsor-do/\">what a 12-step sponsor does</a> and <a href=\"/blog/what-is-an-ai-sponsor/\">what an AI sponsor is good at</a>.": "Neu hier? Unser Blog erklärt, <a href=\"/blog/what-does-a-12-step-sponsor-do/\">was ein 12-Schritte-Sponsor tut</a> und <a href=\"/blog/what-is-an-ai-sponsor/\">wobei ein KI-Sponsor hilft</a> (auf Englisch)."
 });
+/* One free month per person (29 Dec 2026). */
+window.AIS_I18N = window.AIS_I18N || {};
+window.AIS_I18N.de = Object.assign(window.AIS_I18N.de || {}, {
+ "a year": "pro Jahr",
+ "a month": "pro Monat",
+ "no free trial this time, cancel anytime": "diesmal ohne Gratiszeitraum, jederzeit kündbar",
+ "You've already had your free 30 days, so your plan starts with the payment. You'll see the exact amount and date before you pay.": "Du hattest deine kostenlosen 30 Tage schon, deshalb startet dein Tarif mit der Zahlung. Den genauen Betrag und das Datum siehst du, bevor du bezahlst.",
+ "Continue to payment →": "Weiter zur Zahlung →",
+ "You've already had your free 30 days with this email or phone number. You can start your plan again any time.": "Du hattest deine kostenlosen 30 Tage mit dieser E-Mail oder Telefonnummer schon. Du kannst deinen Tarif jederzeit wieder starten.",
+ "This phone number already has a plan. Open WhatsApp and write to your sponsor, or sign up with the same email as before.": "Diese Telefonnummer hat schon einen Tarif. Öffne WhatsApp und schreib deinem Sponsor, oder melde dich mit derselben E-Mail wie vorher an.",
+ "Welcome back. Your plan is active again.": "Willkommen zurück. Dein Tarif ist wieder aktiv.",
+ "You've already had a plan with us, so a free code won't work here. You can start your plan again below.": "Du hattest schon einen Tarif bei uns, deshalb funktioniert ein Gratis-Code hier nicht. Du kannst deinen Tarif weiter unten wieder starten."
+});

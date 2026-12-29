@@ -514,3 +514,16 @@ window.AIS_I18N_HTML = window.AIS_I18N_HTML || {};
 window.AIS_I18N_HTML.fr = Object.assign(window.AIS_I18N_HTML.fr || {}, {
  "New to all this? Our blog explains <a href=\"/blog/what-does-a-12-step-sponsor-do/\">what a 12-step sponsor does</a> and <a href=\"/blog/what-is-an-ai-sponsor/\">what an AI sponsor is good at</a>.": "Vous découvrez tout cela ? Notre blog explique <a href=\"/blog/what-does-a-12-step-sponsor-do/\">ce que fait un parrain en 12 étapes</a> et <a href=\"/blog/what-is-an-ai-sponsor/\">à quoi sert un parrain IA</a> (en anglais)."
 });
+/* One free month per person (29 Dec 2026). */
+window.AIS_I18N = window.AIS_I18N || {};
+window.AIS_I18N.fr = Object.assign(window.AIS_I18N.fr || {}, {
+ "a year": "par an",
+ "a month": "par mois",
+ "no free trial this time, cancel anytime": "sans essai gratuit cette fois, résiliable à tout moment",
+ "You've already had your free 30 days, so your plan starts with the payment. You'll see the exact amount and date before you pay.": "Vous avez déjà eu vos 30 jours gratuits, votre formule commence donc avec le paiement. Vous verrez le montant et la date exacts avant de payer.",
+ "Continue to payment →": "Continuer vers le paiement →",
+ "You've already had your free 30 days with this email or phone number. You can start your plan again any time.": "Vous avez déjà eu vos 30 jours gratuits avec cette adresse e-mail ou ce numéro de téléphone. Vous pouvez reprendre votre formule quand vous voulez.",
+ "This phone number already has a plan. Open WhatsApp and write to your sponsor, or sign up with the same email as before.": "Ce numéro de téléphone a déjà une formule. Ouvrez WhatsApp et écrivez à votre parrain, ou inscrivez-vous avec la même adresse e-mail qu'avant.",
+ "Welcome back. Your plan is active again.": "Bon retour. Votre formule est de nouveau active.",
+ "You've already had a plan with us, so a free code won't work here. You can start your plan again below.": "Vous avez déjà eu une formule chez nous, un code gratuit ne fonctionne donc pas ici. Vous pouvez reprendre votre formule ci-dessous."
+});

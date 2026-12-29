@@ -10,7 +10,7 @@
      get the switcher and nothing else. The
      language they read this in is sent to /register, so their sponsor's
      automatic messages arrive in it too. See i18n.js. -->
-<script src="i18n.js?v=50dda2c5dc"></script>
+<script src="i18n.js?v=34b139550f"></script>
 <!-- Same first-touch attribution capture as the landing page — people can arrive
      here directly (an ad straight to signup), so this page has to record it too.
      First touch wins, so arriving via the landing page won't overwrite it. -->
@@ -108,7 +108,7 @@
      until somebody has actually accepted. See cookie-consent.js. The later
      fbq/gtag calls in handlePaymentReturn() are already wrapped in
      try/catch, so a decline there costs a conversion event, not a crash. -->
-<script src="/cookie-consent.js?v=50dda2c5dc"></script>
+<script src="/cookie-consent.js?v=34b139550f"></script>
 <script>AISCookieConsent.init({ clarity: true });</script>
 
 <!-- HYROS Universal Tracking Script -->
@@ -2303,6 +2303,7 @@ document.addEventListener('click',function(){
 });
 
 let selectedPlan = 'monthly';
+let trialUsed = false; // they had their free 30 days before (startCheckout asks the server)
 function selectPlan(plan){
   selectedPlan = plan;
   document.getElementById('planMonthly').classList.toggle('active', plan==='monthly');
@@ -2318,6 +2319,16 @@ function renderPlanBox(){
   const annual = selectedPlan === 'annual';
   // Kill any in-flight count before starting another one.
   if (planCountTimer) { clearInterval(planCountTimer); planCountTimer = null; }
+  if (trialUsed) {
+    document.getElementById('trialNum').textContent = annual ? '$49' : '$5';
+    document.getElementById('trialLabel').textContent = annual ? 'a year' : 'a month';
+    document.getElementById('trialThen').textContent = 'no free trial this time, cancel anytime';
+    document.getElementById('stripeNote').textContent =
+      "You've already had your free 30 days, so your plan starts with the payment. You'll see the exact amount and date before you pay.";
+    const pay = document.getElementById('payBtn');
+    if (pay) pay.textContent = 'Continue to payment →';
+    return;
+  }
   document.getElementById('trialLabel').textContent = 'days free';
   document.getElementById('trialThen').textContent = annual
     ? 'then $49 / year, cancel anytime'
@@ -2414,11 +2425,11 @@ async function startCheckout(){
     // Survives the round trip to Stripe: this page reloads on the way back and
     // would otherwise mint a new chat id, orphaning the Stripe subscription
     // from the GHL contact we write on return.
-    try { localStorage.setItem('ais_pending', JSON.stringify({ plan: selectedPlan, uid: chatUserId })); } catch(e){}
+    try { localStorage.setItem('ais_pending', JSON.stringify({ plan: selectedPlan, uid: chatUserId, back: trialUsed })); } catch(e){}
     const res = await fetch(BACKEND_URL + '/api/stripe/create-checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ plan: selectedPlan, email: D.email || '', userId: chatUserId, attribution: collectAttribution(), consent: consentPayload() })
+      body: JSON.stringify({ plan: selectedPlan, email: D.email || '', phone: D.phone || '', noTrialOk: trialUsed, userId: chatUserId, attribution: collectAttribution(), consent: consentPayload() })
     });
     const data = await res.json().catch(()=>({}));
 
@@ -2436,6 +2447,24 @@ async function startCheckout(){
       const line = document.getElementById('accessLine');
       if (line) line.textContent = "You already have a plan with this email, so there's nothing more to pay. Your changes are saved.";
       registerUser('Paid');
+      return;
+    }
+
+    /* One free month per email or phone number (29 Dec 2026). Shown here first,
+       with the price, before anybody is sent to pay. */
+    if (res.ok && data.trialUsed) {
+      trialUsed = true;
+      btn.disabled = false;
+      renderPlanBox();
+      err.textContent = "You've already had your free 30 days with this email or phone number. You can start your plan again any time.";
+      err.classList.add('show');
+      return;
+    }
+    if (data.error === 'phone_has_plan') {
+      btn.disabled = false;
+      btn.textContent = label;
+      err.textContent = data.message;
+      err.classList.add('show');
       return;
     }
 
@@ -2483,6 +2512,16 @@ function handlePaymentReturn(){
     if (pending.uid) chatUserId = pending.uid;
     showSuccess(pending.plan === 'annual' ? 'annual subscription' : '30-day free trial');
     registerUser('Paid'); // fire-and-forget — save to GHL as a paid/trial user
+
+    /* Back on a plan after canceling: not a new trial, so no trial is reported
+       to the ad platforms and the page does not say one started. */
+    if (pending.back) {
+      const line = document.getElementById('accessLine');
+      if (line) line.textContent = 'Welcome back. Your plan is active again.';
+      try { localStorage.removeItem('ais_pending'); } catch(e){}
+      clearState();
+      return;
+    }
 
     /* Tell Meta someone came back from Stripe with a card saved. Both plans
        are a free trial now, so both fire StartTrial and NEITHER fires
@@ -2697,7 +2736,7 @@ async function redeemCode(){
   try{
     const res=await fetch(BACKEND_URL+'/api/redeem-code',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({code})
+      body:JSON.stringify({code, email:D.email||'', phone:D.phone||''})
     });
     const data=await res.json().catch(()=>({}));
     if(data && data.valid){
@@ -2710,7 +2749,7 @@ async function redeemCode(){
       if (box && box.checked) unlockBetaAccess();
       else openConsentModal();
     } else {
-      err.textContent="That code doesn't look right. Try again.";
+      err.textContent=(data && data.reason==='had_plan' && data.message) || "That code doesn't look right. Try again.";
       err.classList.add('show');
     }
   }catch(e){

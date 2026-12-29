@@ -514,3 +514,16 @@ window.AIS_I18N_HTML = window.AIS_I18N_HTML || {};
 window.AIS_I18N_HTML.es = Object.assign(window.AIS_I18N_HTML.es || {}, {
  "New to all this? Our blog explains <a href=\"/blog/what-does-a-12-step-sponsor-do/\">what a 12-step sponsor does</a> and <a href=\"/blog/what-is-an-ai-sponsor/\">what an AI sponsor is good at</a>.": "¿Eres nuevo en esto? Nuestro blog explica <a href=\"/blog/what-does-a-12-step-sponsor-do/\">qué hace un padrino de 12 pasos</a> y <a href=\"/blog/what-is-an-ai-sponsor/\">en qué ayuda un padrino de IA</a> (en inglés)."
 });
+/* One free month per person (29 Dec 2026). */
+window.AIS_I18N = window.AIS_I18N || {};
+window.AIS_I18N.es = Object.assign(window.AIS_I18N.es || {}, {
+ "a year": "al año",
+ "a month": "al mes",
+ "no free trial this time, cancel anytime": "esta vez sin prueba gratuita, cancela cuando quieras",
+ "You've already had your free 30 days, so your plan starts with the payment. You'll see the exact amount and date before you pay.": "Ya tuviste tus 30 días gratis, así que tu plan empieza con el pago. Verás el importe y la fecha exactos antes de pagar.",
+ "Continue to payment →": "Continuar al pago →",
+ "You've already had your free 30 days with this email or phone number. You can start your plan again any time.": "Ya tuviste tus 30 días gratis con este correo o número de teléfono. Puedes volver a activar tu plan cuando quieras.",
+ "This phone number already has a plan. Open WhatsApp and write to your sponsor, or sign up with the same email as before.": "Este número de teléfono ya tiene un plan. Abre WhatsApp y escribe a tu padrino, o regístrate con el mismo correo que antes.",
+ "Welcome back. Your plan is active again.": "Hola de nuevo. Tu plan está activo otra vez.",
+ "You've already had a plan with us, so a free code won't work here. You can start your plan again below.": "Ya tuviste un plan con nosotros, así que un código gratuito no funciona aquí. Puedes volver a activar tu plan más abajo."
+});

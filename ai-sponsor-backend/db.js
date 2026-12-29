@@ -1214,6 +1214,19 @@ async function findPersonId({ email }) {
   return r.rows[0] ? r.rows[0].user_id : null;
 }
 
+/* Every row with this email or this phone number (digits only, so "+1 267"
+   and "+1267" are one number). freetrial.js asks who had a plan before. */
+async function findByEmailOrPhone(email, phoneDigits) {
+  if (!enabled || (!email && !phoneDigits)) return [];
+  const r = await pool.query(
+    `SELECT user_id, email, phone, access, stripe_subscription_id FROM users
+      WHERE ($1 <> '' AND LOWER(TRIM(email)) = $1)
+         OR ($2 <> '' AND regexp_replace(COALESCE(phone, ''), '\\D', '', 'g') = $2)`,
+    [String(email || '').trim().toLowerCase(), String(phoneDigits || '')]
+  );
+  return r.rows;
+}
+
 async function getUser(userId) {
   if (!enabled || !userId) return null;
   const r = await pool.query(`SELECT * FROM users WHERE user_id = $1`, [userId]);
@@ -2806,7 +2819,7 @@ module.exports = {
   recordOutbound, outboundOwner, applyMessageStatus, noteSettingsOpen,
   planFollowup, claimDueFollowups, rescheduleFollowup, finishFollowup, followupGuards,
   linkSubscription, findByStripeCustomer, getUser, setAccess, setPersonAccessFromPaid,
-  getMemory, saveMemory, renameInMemory, getAgedOutMessages, redeemBetaCode, getBetaCode, getPlanFacts, logAdminAccess,
+  findByEmailOrPhone, getMemory, saveMemory, renameInMemory, getAgedOutMessages, redeemBetaCode, getBetaCode, getPlanFacts, logAdminAccess,
   getWeekMessages, getWeekActivity, saveWeeklySummary, getWeeklySummary,
   listWeeklySummaries, markWeeklyDelivered, usersDueForWeekly, usersQuietForWeekly,
 };

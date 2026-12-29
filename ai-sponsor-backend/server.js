@@ -28,6 +28,7 @@ const weblock = require('./weblock'); // the website chat answers only someone w
 const privacyAnswer = require('./privacy-answer'); // "is this private?" always hears "Your messages are encrypted."
 const countries = require('./countries'); // phone prefix -> country and US state
 const access = require('./access'); // whether stopping a plan also pauses the sponsor
+const freetrial = require('./freetrial'); // one free month per email or phone number
 const trialnotice = require('./trialnotice'); // the "your trial ends" WhatsApp notice
 const paymentnotice = require('./paymentnotice'); // "your payment went through", after every real charge
 const notices = require('./notices');       // account notices (cancelled, changed, deletion)
@@ -4762,6 +4763,17 @@ app.post('/register', async (req, res) => {
        Matt's per-group codes (5 Nov), so AA and NA sign-ups can be tracked
        apart; the code's own length (60 days) sets when free access ends.
        An unknown code is simply not recorded. */
+    /* "Paid" and "Beta" here are the browser's word. Somebody whose plan is over
+       does not get back in on it: Stripe has to say a plan is running. */
+    if (b.paymentStatus === 'Paid' || b.paymentStatus === 'Beta') {
+      const past = await freetrial.pastPlan({ email: b.email, phone: b.phone }, { db, stripe: stripeModule });
+      if (past && past.ended) {
+        console.warn(`[register] had a plan that is over and none running: ${b.paymentStatus} not accepted`);
+        b.paymentStatus = 'Unpaid';
+        b.betaCode = '';
+      }
+    }
+
     let codeInfo = null;
     if (b.betaCode && b.paymentStatus === 'Beta') {
       codeInfo = await db.getBetaCode(b.betaCode).catch(() => null);
@@ -5042,6 +5054,12 @@ app.post('/api/redeem-code', async (req, res) => {
   const code = String((req.body && req.body.code) || '').trim().toUpperCase();
   if (!code) return res.status(400).json({ valid: false });
   try {
+    const { email, phone } = req.body;
+    const past = email || phone
+      ? await freetrial.pastPlan({ email, phone }, { db, stripe: stripeModule }) : null;
+    if (past && past.ended) {
+      return res.json({ valid: false, reason: 'had_plan', message: freetrial.HAD_PLAN_CODE });
+    }
     let ok = await db.redeemBetaCode(code);
     if (!ok && !db.enabled) {
       const fb = (process.env.BETA_CODE_FALLBACK || '').toUpperCase();
@@ -5352,7 +5370,7 @@ app.post('/api/chat', async (req, res) => {
 // Create a Checkout Session for either the monthly or annual plan.
 // Frontend calls this, then redirects the browser to the returned checkoutUrl.
 app.post('/api/stripe/create-checkout', async (req, res) => {
-  const { plan, email, userId, attribution } = req.body;
+  const { plan, email, phone, userId, attribution, noTrialOk } = req.body;
   if (!plan || !email) {
     return res.status(400).json({ error: 'plan and email are required' });
   }
@@ -5380,12 +5398,26 @@ app.post('/api/stripe/create-checkout', async (req, res) => {
     });
   }
 
+  /* One free month per person. The page says so first and asks again with
+     noTrialOk, so nobody meets a charge they did not expect. */
+  const past = await freetrial.pastPlan({ email, phone }, { db, stripe: stripeModule });
+  if (past && past.live && !past.sameEmail) {
+    console.log('[checkout] this phone number already has a live plan on another email: no second one');
+    return res.status(409).json({ error: 'phone_has_plan', message: freetrial.PHONE_HAS_PLAN });
+  }
+  const back = past && past.ended;
+  if (back && !noTrialOk) {
+    console.log('[checkout] had a free month before: no second one');
+    return res.json({ trialUsed: true });
+  }
+
   try {
     const { checkoutUrl, sessionId } = await stripeModule.createCheckoutSession({
       plan,
       email,
-      userId,
+      userId: (back && past.userId) || userId,
       attribution,
+      restart: back ? { accessUntil: past.ended.accessUntil } : null,
     });
     res.json({ checkoutUrl, sessionId });
   } catch (err) {
