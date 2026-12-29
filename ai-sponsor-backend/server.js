@@ -3501,6 +3501,17 @@ app.post('/api/visit', express.text({ type: '*/*', limit: '2kb' }), (req, res) =
   db.recordVisit(row).catch((e) => console.error('[Visits] record failed:', e.message));
 });
 
+/* What people searched when Google showed us, 90 days, totals only: the blog
+   job (scripts/blog/write-post.mjs) chooses its topics from this. */
+app.get('/api/metrics/searches', async (req, res) => {
+  try {
+    res.json((await gsc.searches90()) || { searches: [] });
+  } catch (e) {
+    console.error('[Searches] failed:', e.message);
+    res.status(502).json({ error: 'search data unavailable', searches: [] });
+  }
+});
+
 app.get('/api/metrics/traffic', async (req, res) => {
   const settle = async (label, fn) => {
     try {

@@ -188,4 +188,25 @@ async function weekly({ now = new Date() } = {}) {
   return data;
 }
 
-module.exports = { weekly, enabled, _internals: { windowEnding, weekHistory, credentials, SETTLE_DAYS } };
+/* Ninety days of searches with the page Google showed for each. The blog job
+   (scripts/blog) picks its topics from these. Totals only, like weekly(). */
+let blogCache = { at: 0, data: null };
+async function searches90({ now = new Date() } = {}) {
+  const key = credentials();
+  if (!key) return null;
+  if (blogCache.data && Date.now() - blogCache.at < CACHE_MS) return blogCache.data;
+  const end = new Date(now);
+  end.setUTCDate(end.getUTCDate() - SETTLE_DAYS);
+  const w = windowEnding(end, 90);
+  const rows = await query(await accessToken(key), {
+    startDate: w.from, endDate: w.to, dimensions: ['query', 'page'], rowLimit: 250,
+  });
+  const data = { ...w, searches: rows
+    .map((r) => ({ search: r.keys[0], page: pathOf(r.keys[1]), clicks: Math.round(r.clicks),
+      impressions: Math.round(r.impressions), position: Math.round(r.position * 10) / 10 }))
+    .sort((x, y) => y.impressions - x.impressions) };
+  blogCache = { at: Date.now(), data };
+  return data;
+}
+
+module.exports = { weekly, searches90, enabled, _internals: { windowEnding, weekHistory, credentials, SETTLE_DAYS } };

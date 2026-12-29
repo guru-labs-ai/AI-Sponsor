@@ -1,0 +1,52 @@
+# When a blog post goes live, tell the search engines. IndexNow reaches Bing
+# (which ChatGPT search and Copilot draw on), Yandex, Naver and others. Google
+# does not take part and has no such door for blog posts: it finds new posts
+# through sitemap.xml, which every post is added to.
+name: Tell search engines about new posts
+
+on:
+  push:
+    branches: [main]
+    paths: ['blog/*/index.html']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Send every blog post, not only the new ones'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send the addresses
+        env:
+          BEFORE: ${{ github.event.before }}
+          KEY: 0c4e2c3e09af8f6b0e9fc9877b2debf1
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            files=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'blog/*/index.html')
+          else
+            files=$(ls blog/*/index.html)
+          fi
+          urls=$(echo "$files" | sed -nE 's#^(blog/[a-z0-9-]+/)index\.html$#https://getaisponsor.com/\1#p')
+          [ -n "$urls" ] || { echo "nothing new"; exit 0; }
+          for u in $urls; do
+            for i in $(seq 1 40); do
+              [ "$(curl -s -o /dev/null -w '%{http_code}' "$u")" = "200" ] && break
+              [ "$i" = "40" ] && { echo "::error::$u is still not live"; exit 1; }
+              sleep 15
+            done
+          done
+          printf '%s\n' $urls "https://getaisponsor.com/blog/" | jq -R . | jq -s --arg k "$KEY" \
+            '{host:"getaisponsor.com", key:$k, keyLocation:("https://getaisponsor.com/"+$k+".txt"), urlList:.}' > body.json
+          code=$(curl -s -o answer.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
+          echo "IndexNow answered $code for:"; echo "$urls"; cat answer.txt
+          [ "$code" = "200" ] || [ "$code" = "202" ]

@@ -1,0 +1,39 @@
+{
+  "_read_me": "What the daily blog job writes about. Change any line here and the next post follows it. 'first_topics' are used in order, then the job picks its own from the weekly mix and the searches Google shows us for.",
+  "styles": {
+    "meetings guide": "Where and when to find online meetings, using the program's own directory and our own meeting counts.",
+    "plain-words explainer": "One idea, tool or piece of literature explained in plain words. Paraphrase and link, never copy the text.",
+    "one real question": "One question a real person types into Google or ChatGPT, answered straight away and then properly.",
+    "first-time guide": "What happens the first time, step by step, for someone nervous about going.",
+    "side by side": "Two things people mix up, compared fairly. A small table is fine as two short lists.",
+    "free resources roundup": "Free official books, recordings and pages, what each is for, with links."
+  },
+  "weekly_mix": ["big", "big", "big", "money", "money", "niche", "niche"],
+  "groups": {
+    "big": ["AA", "NA", "Al-Anon", "ACA", "OA"],
+    "money": ["DA", "BDA"],
+    "niche": ["UA", "WA", "SLAA"]
+  },
+  "first_topics": [
+    { "program": "AA", "style": "one real question", "topic": "Is there a free AI sponsor for AA?" },
+    { "program": "NA", "style": "meetings guide", "topic": "NA meetings online tonight" },
+    { "program": "Al-Anon", "style": "first-time guide", "topic": "Your first Al-Anon meeting" },
+    { "program": "DA", "style": "plain-words explainer", "topic": "The Debtors Anonymous spending plan" },
+    { "program": "BDA", "style": "side by side", "topic": "Debtors Anonymous or Business Debtors Anonymous: which one fits you?" },
+    { "program": "UA", "style": "meetings guide", "topic": "Underearners Anonymous phone and online meetings" },
+    { "program": "ACA", "style": "plain-words explainer", "topic": "The ACA Laundry List in plain words" }
+  ],
+  "sources": {
+    "AA": ["aa.org", "aa-intergroup.org"],
+    "NA": ["na.org"],
+    "Al-Anon": ["al-anon.org"],
+    "ACA": ["adultchildren.org"],
+    "OA": ["oa.org"],
+    "DA": ["debtorsanonymous.org"],
+    "BDA": ["debtorsanonymous.org"],
+    "UA": ["underearnersanonymous.org"],
+    "WA": ["workaholics-anonymous.org"],
+    "SLAA": ["slaafws.org"],
+    "everyone": ["samhsa.gov", "nih.gov", "988lifeline.org", "crisistextline.org", "usa.gov"]
+  }
+}
