@@ -115,6 +115,15 @@ test('the website chat is paused too, with nothing personal in the answer', asyn
   const src = fs.readFileSync(path.join(__dirname, 'server.js'), 'utf8');
   assert.ok(src.includes('await access.webPause(userId, (req.body || {}).message, { db })'));
 });
+test('Spanish, French and German: their language, their price, their link', () => {
+  const a = load({});
+  for (const [lang, y, m] of [['es', '$49 al año', '$5 al mes'], ['fr', '$49 par an', '$5 par mois'], ['de', '$49 pro Jahr', '$5 pro Monat']]) {
+    const t = a.pausedText({ first: 'Joe', plan: { ...plans.sub_joe, theyCanceled: true }, link: 'LINK', lang });
+    assert.ok(t.startsWith('Joe, ') && t.includes(y) && t.endsWith('LINK') && !/plan has|sponsor is/.test(t), t);
+    assert.ok(a.pausedText({ first: '', plan: plans.sub_nicole, link: 'LINK', lang }).includes(m));
+  }
+  assert.ok(a.pausedText({ first: 'Joe', plan: plans.sub_joe, link: 'L', lang: 'ja' }).includes('your sponsor is paused'));
+});
 test('RISK_STRONG matches its twin in server.js', () => {
   const src = fs.readFileSync(path.join(__dirname, 'server.js'), 'utf8');
   assert.strictEqual(String(load({}).RISK_STRONG), /const RISK_STRONG = (\/.*\/i);/.exec(src)[1]);

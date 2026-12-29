@@ -114,7 +114,16 @@ async function accessState(userId, { db, now = new Date(), endedPlan = null } = 
    the worst version of this, and it is what a naive gate does. They get one
    short message that says the sponsor is paused rather than gone, that what
    they have said is still here, and how to come back. */
-function pausedText({ first, plan, link }) {
+function pausedText({ first, plan, link, lang = 'en' }) {
+  const t = PAUSED[lang];
+  if (t) {
+    const p = priceText(plan, lang);
+    return [
+      `${first ? `${first}, ` : ''}${t.opener}`,
+      `${plan && plan.theyCanceled ? t.canceled : t.ended} ${t.kept}`,
+      link ? `${t.again(p)}\n\n${link}` : t.person,
+    ].join('\n\n').replace(/^./, (c) => c.toUpperCase());
+  }
   const hi = first ? `${first}, ` : '';
   const price = priceText(plan);
   /* Only somebody who canceled is told they did: a plan can also end because
@@ -133,12 +142,49 @@ function pausedText({ first, plan, link }) {
   );
 }
 
+/* The same message in the other languages the settings page speaks. Everybody
+   else reads the English. */
+const PAUSED = {
+  es: {
+    opener: 'una nota rápida sobre tu cuenta, no es un mensaje de tu padrino.',
+    canceled: 'Vimos que cancelaste tu suscripción, así que lamentablemente tu padrino está en pausa.',
+    ended: 'Tu suscripción ha terminado, así que lamentablemente tu padrino está en pausa.',
+    kept: 'No se ha borrado nada, y todo lo que habéis hablado sigue aquí.',
+    again: (p) => `Para seguir${p ? ` con el plan que elegiste, ${p}` : ''}, actívalo de nuevo aquí:`,
+    person: 'Responde a este mensaje y una persona te ayudará a activarlo de nuevo.',
+    per: { month: 'al mes', year: 'al año' },
+    web: 'Tu suscripción ha terminado, así que tu padrino está en pausa. No se ha borrado nada. Escribe a tu padrino por WhatsApp y recibirás el enlace para volver a activar tu plan.',
+  },
+  fr: {
+    opener: "petit message au sujet de votre compte, ce n'est pas votre parrain qui vous écrit.",
+    canceled: 'Nous avons vu que vous avez résilié votre abonnement, votre parrain est donc malheureusement en pause.',
+    ended: 'Votre abonnement a pris fin, votre parrain est donc malheureusement en pause.',
+    kept: "Rien n'est supprimé, et tout ce dont vous avez parlé est toujours là.",
+    again: (p) => `Pour continuer${p ? ` avec la formule que vous avez choisie, ${p}` : ''}, reprenez-la ici :`,
+    person: "Répondez à ce message et une personne vous aidera à la reprendre.",
+    per: { month: 'par mois', year: 'par an' },
+    web: "Votre abonnement a pris fin, votre parrain est donc en pause. Rien n'est supprimé. Écrivez à votre parrain sur WhatsApp et vous recevrez le lien pour reprendre votre formule.",
+  },
+  de: {
+    opener: 'kurze Info zu deinem Konto, keine Nachricht von deinem Sponsor.',
+    canceled: 'Wir haben gesehen, dass du dein Abo gekündigt hast, deshalb pausiert dein Sponsor jetzt leider.',
+    ended: 'Dein Abo ist zu Ende, deshalb pausiert dein Sponsor jetzt leider.',
+    kept: 'Es wurde nichts gelöscht, und alles, worüber ihr gesprochen habt, ist noch da.',
+    again: (p) => `Wenn du${p ? ` mit deinem gewählten Tarif, ${p},` : ''} weitermachen möchtest, starte ihn hier wieder:`,
+    person: 'Antworte auf diese Nachricht, dann hilft dir ein Mensch, ihn wieder zu starten.',
+    per: { month: 'pro Monat', year: 'pro Jahr' },
+    web: 'Dein Abo ist zu Ende, deshalb pausiert dein Sponsor. Es wurde nichts gelöscht. Schreib deinem Sponsor auf WhatsApp, dann bekommst du den Link, um deinen Tarif wieder zu starten.',
+  },
+};
+
 /* "$49 a year". Read off the plan Stripe has for them, never typed in. */
-function priceText(plan) {
+function priceText(plan, lang = 'en') {
   if (!plan || typeof plan.amount !== 'number' || !plan.interval) return null;
   const v = (plan.amount / 100).toFixed(2).replace(/\.00$/, '');
   const cur = String(plan.currency || 'USD').toUpperCase();
-  return `${cur === 'USD' ? `$${v}` : `${v} ${cur}`} a ${plan.interval}`;
+  const amount = cur === 'USD' ? `$${v}` : `${v} ${cur}`;
+  const per = PAUSED[lang] && PAUSED[lang].per[plan.interval];
+  return per ? `${amount} ${per}` : `${amount} a ${plan.interval}`;
 }
 
 /* ─── A paused person in trouble is answered ─────────────────────────────────
@@ -214,7 +260,8 @@ async function webPause(userId, message, { db, ...opts } = {}) {
   try {
     const state = await accessState(userId, { db, ...opts });
     if (state.allowed || await needsSponsorNow(userId, message, { db, ...opts })) return null;
-    return { reason: 'paused', message: WEB_PAUSED };
+    const lang = await require('./language').languageOf(db, userId).catch(() => 'en');
+    return { reason: 'paused', message: (PAUSED[lang] && PAUSED[lang].web) || WEB_PAUSED };
   } catch (e) {
     console.warn(`[access] website pause check failed, letting them through: ${e.message}`);
     return null;

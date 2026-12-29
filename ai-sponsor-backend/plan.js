@@ -88,10 +88,11 @@ function planLines(plan, planLink) {
     paid: [
       `- They have a paid plan. The plans are ${PRICE_LINE}.`,
       `- Which one they are on, when the next payment is, and the button to stop paying are on their plan page: ${planLink}. You cannot see their date or amount, so never guess them: send the link.`,
+      '- If they ask what happens when they stop paying: you keep answering until the time they already have runs out, then you are paused until they start their plan again from that page. Nothing is deleted.',
     ],
     ended: [
       `- They had a paid plan and it has ended, so nothing more is being taken from their card. Their plan page shows it: ${planLink}.`,
-      `- If they want to come back, or ask about a charge, a person can help them through that same page. The plans are ${PRICE_LINE}.`,
+      `- If they want to come back, the same page has a button to start their plan again at the price they had. About a charge, a person can help them through that page. The plans are ${PRICE_LINE}.`,
     ],
     none: [
       `- There is no plan on file for them. If they ask what it costs: ${PRICE_LINE}.`,

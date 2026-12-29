@@ -1178,8 +1178,9 @@ async function handleIncomingMessage(req, getSponsorReply, expressApp, hooks = {
           const u = await db.getUser(userId).catch(() => null);
           const token = await db.getOrCreateSettingsToken(userId).catch(() => null);
           const first = String((u && u.name) || '').trim().split(/\s+/)[0];
+          const lang = await language.languageOf(db, userId).catch(() => 'en');
           const link = token ? `${SITE_URL}/ai-sponsor-settings.html?t=${token}#plan` : null;
-          await sendTextReply(fromPhone, access.pausedText({ first, plan: state.plan, link }))
+          await sendTextReply(fromPhone, access.pausedText({ first, plan: state.plan, link, lang }))
             .catch((e) => console.warn(`[access] paused notice not delivered: ${e.message}`));
           db.recordEvent(userId, 'access_paused_notice', { reason: state.reason }, 'access')
             .catch(() => {});
