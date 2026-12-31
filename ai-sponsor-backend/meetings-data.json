@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-28T14:36:47.244Z",
+ "generatedAt": "2026-12-31T14:02:51.534Z",
  "checked": {
-  "DA": "2026-12-28T14:36:47.244Z",
-  "BDA": "2026-12-28T14:36:47.244Z",
-  "NA": "2026-12-28T14:36:47.244Z",
-  "OA": "2026-12-28T14:36:47.244Z",
-  "SLAA": "2026-12-31T14:01:17.928Z",
-  "WA": "2026-12-28T14:36:47.244Z",
+  "DA": "2026-12-31T14:02:51.534Z",
+  "BDA": "2026-12-31T14:02:51.534Z",
+  "NA": "2026-12-31T14:02:51.534Z",
+  "OA": "2026-12-31T14:02:51.534Z",
+  "SLAA": "2026-12-31T14:02:51.534Z",
+  "WA": "2026-12-31T14:02:51.534Z",
   "AA": "2026-12-28T14:36:47.244Z",
-  "Al-Anon": "2026-12-28T14:36:47.244Z",
-  "ACA": "2026-12-28T14:36:47.244Z",
-  "UA": "2026-12-28T14:36:47.244Z"
+  "Al-Anon": "2026-12-31T14:02:51.534Z",
+  "ACA": "2026-12-31T14:02:51.534Z",
+  "UA": "2026-12-31T14:02:51.534Z"
  },
  "rules": "weekly, online with a direct Zoom link and a known passcode, English, no ask-for-access, not a service meeting, listing updated within 730 days (Al-Anon publishes no such date)",
  "meetings": [
@@ -44219,6 +44219,26 @@
    "sourceUpdated": "2025-11-30"
   },
   {
+   "id": "aca-3253-6-1030",
+   "program": "ACA",
+   "name": "Saturday Morning Group",
+   "days": [
+    6
+   ],
+   "start": "10:30",
+   "end": null,
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/89763352059",
+   "meetingId": "89763352059",
+   "passcode": "801628",
+   "access": "open",
+   "who": null,
+   "focus": "Discussion, Steps",
+   "source": "https://adultchildren.org/meeting-search/?meeting=SD002",
+   "listingNumber": "SD002",
+   "sourceUpdated": "2026-12-30"
+  },
+  {
    "id": "aca-3912-0-1900",
    "program": "ACA",
    "name": "Peace ACA",
@@ -44359,13 +44379,13 @@
    "sourceUpdated": "2026-12-03"
   },
   {
-   "id": "aca-4688-0-1700",
+   "id": "aca-4688-0-1600",
    "program": "ACA",
    "name": "Sandpoint Way",
    "days": [
     0
    ],
-   "start": "17:00",
+   "start": "16:00",
    "end": null,
    "zone": "America/Los_Angeles",
    "link": "https://zoom.us/j/3229681030",
@@ -47256,10 +47276,10 @@
    "passcode": null,
    "access": "open",
    "who": null,
-   "focus": "",
+   "focus": "Fellowship Text (BRB)",
    "source": "https://adultchildren.org/meeting-search/?meeting=WEB1009",
    "listingNumber": "WEB1009",
-   "sourceUpdated": "2025-10-06"
+   "sourceUpdated": "2026-12-29"
   },
   {
    "id": "aca-7306-1-1600",
@@ -47340,7 +47360,7 @@
    "focus": "Discussion",
    "source": "https://adultchildren.org/meeting-search/?meeting=WEB1073",
    "listingNumber": "WEB1073",
-   "sourceUpdated": "2026-10-19"
+   "sourceUpdated": "2026-12-28"
   },
   {
    "id": "aca-7490-0-1300",
@@ -50100,6 +50120,26 @@
    "sourceUpdated": "2026-12-19"
   },
   {
+   "id": "aca-9527-1-1830",
+   "program": "ACA",
+   "name": "Monday Onion Group Online",
+   "days": [
+    1
+   ],
+   "start": "18:30",
+   "end": null,
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/84696522870",
+   "meetingId": "84696522870",
+   "passcode": "96307",
+   "access": "closed",
+   "who": null,
+   "focus": "Discussion, Fellowship Text (BRB), Steps, Strengthening My Recovery, Traditions",
+   "source": "https://adultchildren.org/meeting-search/?meeting=WEB1688",
+   "listingNumber": "WEB1688",
+   "sourceUpdated": "2026-12-29"
+  },
+  {
    "id": "alanon-13489-2-2015",
    "program": "Al-Anon",
    "name": "Inspiration AFG",
@@ -50386,25 +50426,6 @@
    "sourceUpdated": null
   },
   {
-   "id": "alanon-30656037-1-1900",
-   "program": "Al-Anon",
-   "name": "Choosing Change AFG",
-   "days": [
-    1
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/81766164752",
-   "meetingId": "81766164752",
-   "passcode": "744964",
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
-  },
-  {
    "id": "alanon-30662137-2-1900",
    "program": "Al-Anon",
    "name": "Freedom to Grow AFG",
@@ -50607,25 +50628,6 @@
    "link": "https://us02web.zoom.us/j/87022964749?pwd=Q28wKzRldWVXTlU4R3dWdEV0SXpUdz09",
    "meetingId": "87022964749",
    "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
-  },
-  {
-   "id": "alanon-30736710-2-1600",
-   "program": "Al-Anon",
-   "name": "Seniors in AFG",
-   "days": [
-    2
-   ],
-   "start": "16:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us04web.zoom.us/j/82531378370",
-   "meetingId": "82531378370",
-   "passcode": "123123",
    "access": "open",
    "who": null,
    "focus": "",
@@ -51537,9 +51539,9 @@
    "start": "20:00",
    "end": null,
    "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/5428214217",
-   "meetingId": "5428214217",
-   "passcode": "SSN",
+   "link": "https://us02web.zoom.us/j/8596479539?pwd=MkhTRXFtMEZZdjNPRUpCdVplb1lrdz09",
+   "meetingId": "8596479539",
+   "passcode": null,
    "access": "open",
    "who": null,
    "focus": "",
@@ -51796,13 +51798,13 @@
    "sourceUpdated": null
   },
   {
-   "id": "alanon-30749844-6-0930",
+   "id": "alanon-30749844-6-0900",
    "program": "Al-Anon",
    "name": "Serenity on Saturdays AFG",
    "days": [
     6
    ],
-   "start": "09:30",
+   "start": "09:00",
    "end": null,
    "zone": "America/New_York",
    "link": "https://us02web.zoom.us/j/82241997958",
@@ -53892,25 +53894,6 @@
    "meetingId": "86449754495",
    "passcode": "603423",
    "access": "closed",
-   "who": null,
-   "focus": "",
-   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null
-  },
-  {
-   "id": "alanon-30771684-3-1930",
-   "program": "Al-Anon",
-   "name": "River Of Hope AFG",
-   "days": [
-    3
-   ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us04web.zoom.us/j/89263745815",
-   "meetingId": "89263745815",
-   "passcode": "092021",
-   "access": "open",
    "who": null,
    "focus": "",
    "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
@@ -59530,15 +59513,14 @@
    "start": "09:00",
    "end": null,
    "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/83776824919",
-   "meetingId": "83776824919",
-   "passcode": null,
+   "link": "https://us02web.zoom.us/j/8473284768",
+   "meetingId": "8473284768",
+   "passcode": "832095",
    "access": "open",
    "who": null,
    "focus": "",
    "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null,
-   "passcodeListed": false
+   "sourceUpdated": null
   },
   {
    "id": "alanon-30819096-1-0900",
@@ -59550,15 +59532,14 @@
    "start": "09:00",
    "end": null,
    "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/83776824919",
-   "meetingId": "83776824919",
-   "passcode": null,
+   "link": "https://us02web.zoom.us/j/8473284768",
+   "meetingId": "8473284768",
+   "passcode": "832095",
    "access": "open",
    "who": null,
    "focus": "",
    "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null,
-   "passcodeListed": false
+   "sourceUpdated": null
   },
   {
    "id": "alanon-30819096-2-0900",
@@ -59570,15 +59551,14 @@
    "start": "09:00",
    "end": null,
    "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/83776824919",
-   "meetingId": "83776824919",
-   "passcode": null,
+   "link": "https://us02web.zoom.us/j/8473284768",
+   "meetingId": "8473284768",
+   "passcode": "832095",
    "access": "open",
    "who": null,
    "focus": "",
    "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null,
-   "passcodeListed": false
+   "sourceUpdated": null
   },
   {
    "id": "alanon-30819096-3-0900",
@@ -59590,15 +59570,14 @@
    "start": "09:00",
    "end": null,
    "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/83776824919",
-   "meetingId": "83776824919",
-   "passcode": null,
+   "link": "https://us02web.zoom.us/j/8473284768",
+   "meetingId": "8473284768",
+   "passcode": "832095",
    "access": "open",
    "who": null,
    "focus": "",
    "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null,
-   "passcodeListed": false
+   "sourceUpdated": null
   },
   {
    "id": "alanon-30819096-4-0900",
@@ -59610,15 +59589,14 @@
    "start": "09:00",
    "end": null,
    "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/83776824919",
-   "meetingId": "83776824919",
-   "passcode": null,
+   "link": "https://us02web.zoom.us/j/8473284768",
+   "meetingId": "8473284768",
+   "passcode": "832095",
    "access": "open",
    "who": null,
    "focus": "",
    "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null,
-   "passcodeListed": false
+   "sourceUpdated": null
   },
   {
    "id": "alanon-30819096-5-0900",
@@ -59630,15 +59608,14 @@
    "start": "09:00",
    "end": null,
    "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/83776824919",
-   "meetingId": "83776824919",
-   "passcode": null,
+   "link": "https://us02web.zoom.us/j/8473284768",
+   "meetingId": "8473284768",
+   "passcode": "832095",
    "access": "open",
    "who": null,
    "focus": "",
    "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null,
-   "passcodeListed": false
+   "sourceUpdated": null
   },
   {
    "id": "alanon-30819096-6-0900",
@@ -59650,15 +59627,14 @@
    "start": "09:00",
    "end": null,
    "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/83776824919",
-   "meetingId": "83776824919",
-   "passcode": null,
+   "link": "https://us02web.zoom.us/j/8473284768",
+   "meetingId": "8473284768",
+   "passcode": "832095",
    "access": "open",
    "who": null,
    "focus": "",
    "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
-   "sourceUpdated": null,
-   "passcodeListed": false
+   "sourceUpdated": null
   },
   {
    "id": "alanon-30819480-0-1030",
@@ -61979,6 +61955,25 @@
    "sourceUpdated": null
   },
   {
+   "id": "alanon-30890074-3-0700",
+   "program": "Al-Anon",
+   "name": "Wednesday Women's AFG",
+   "days": [
+    3
+   ],
+   "start": "07:00",
+   "end": null,
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/84252911995?pwd=VDc0OE5KU2FPYlZBbnZ3bjJSVWk3dz09",
+   "meetingId": "84252911995",
+   "passcode": null,
+   "access": "closed",
+   "who": "women",
+   "focus": "",
+   "source": "https://al-anon.org/al-anon-meetings/electronic-meetings/",
+   "sourceUpdated": null
+  },
+  {
    "id": "alanon-37125-3-1930",
    "program": "Al-Anon",
    "name": "Men's Wednesday Night AFG",
@@ -62925,7 +62920,7 @@
    "focus": "Speaker, Focus on Retirement",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=2954",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-2955",
@@ -63034,7 +63029,7 @@
    "focus": "Speaker, Steps, Tools, Newcomer",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=2963",
    "sourceUpdated": "2024-06-28",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-2964",
@@ -63273,7 +63268,7 @@
    "focus": "Literature Study",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=2983",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-2985",
@@ -63476,7 +63471,7 @@
    "focus": "Tools",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3005",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3006",
@@ -63549,7 +63544,7 @@
    "focus": "Literature Study, Speaker, Steps, Tools, Newcomer, Visions, Earnings",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3016",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3017",
@@ -63586,7 +63581,7 @@
    "focus": "Literature Study, Steps, Tools, Other, 15 minutes of paperwork",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3019",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3021",
@@ -63623,7 +63618,7 @@
    "focus": "BDA, This is an open English language Business Debtors Anonymous (BDA) group. The meeting focuses on earning through art, career recovery, and moving from avoidance to commitment.",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3023",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3024",
@@ -63976,7 +63971,7 @@
    "focus": "Literature Study, Steps, Tools, Newcomer",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3069",
    "sourceUpdated": "2024-12-13",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3070",
@@ -64067,7 +64062,7 @@
    "focus": "Literature Study, Speaker, Steps, Tools, Newcomer, BDA, Visions",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3075",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3076",
@@ -64130,7 +64125,7 @@
    "access": "open",
    "focus": "Literature Study",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3079",
-   "sourceUpdated": "2025-12-04"
+   "sourceUpdated": "2026-12-31"
   },
   {
    "id": "da-3081",
@@ -64522,7 +64517,7 @@
    "focus": "Speaker",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3126",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3127",
@@ -64541,7 +64536,7 @@
    "focus": "Steps, Tools, Newcomer, Other, Meeting Chairperson selects topic and/or D.A. Literature reading",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3127",
    "sourceUpdated": "2024-06-07",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3134",
@@ -64596,7 +64591,7 @@
    "focus": "Literature Study",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3145",
    "sourceUpdated": "2024-05-13",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3146",
@@ -64804,7 +64799,7 @@
    "focus": "Literature Study, Speaker, Steps, Tools, Newcomer",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3174",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3176",
@@ -64845,25 +64840,6 @@
    "focus": "Other, Six Action Steps",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3178",
    "sourceUpdated": "2025-04-29"
-  },
-  {
-   "id": "da-3189",
-   "program": "DA",
-   "name": "Ottawa Hope for Prosperity",
-   "days": [
-    4
-   ],
-   "start": "18:30",
-   "end": "19:30",
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/84638279280",
-   "meetingId": "84638279280",
-   "passcode": "777",
-   "access": "open",
-   "focus": "Literature Study, Steps",
-   "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3189",
-   "sourceUpdated": "2024-08-30",
-   "roomSeen": "2026-12-28"
   },
   {
    "id": "da-3191",
@@ -64958,7 +64934,7 @@
    "focus": "Literature Study, Steps, Newcomer, BDA",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3204",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3206",
@@ -65015,7 +64991,7 @@
    "focus": "Other, Visions",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3214",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3216",
@@ -65052,7 +65028,7 @@
    "focus": "Literature Study, Speaker, Steps, BDA",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3224",
    "sourceUpdated": "2024-05-13",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3225",
@@ -65143,7 +65119,7 @@
    "focus": "Steps, Tools, Newcomer, Other, Everyone Shares",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3234",
    "sourceUpdated": "2024-11-12",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3238",
@@ -65180,7 +65156,7 @@
    "focus": "Literature Study, Steps, Tools, Newcomer, Other, Vision Work",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3239",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3240",
@@ -65311,7 +65287,7 @@
    "focus": "Literature Study, Speaker, Rotating format. Writing segment every week",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3254",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3258",
@@ -66002,7 +65978,7 @@
    "focus": "Literature Study, Speaker, Tools, debting issues for people of color",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3371",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3372",
@@ -66169,7 +66145,7 @@
    "focus": "Literature Study, Speaker, Steps, Other, MEDITATION AND WRITING",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3391",
    "sourceUpdated": null,
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3392",
@@ -66416,7 +66392,7 @@
    "focus": "Literature Study, Speaker, Steps, Tools, Newcomer",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3436",
    "sourceUpdated": "2024-11-06",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3438",
@@ -66453,7 +66429,7 @@
    "focus": "Literature Study, Speaker, Steps, Tools, Newcomer",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3443",
    "sourceUpdated": "2024-06-19",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3447",
@@ -66532,7 +66508,7 @@
    "focus": "BDA, Other, Underearner",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3460",
    "sourceUpdated": "2024-01-31",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3463",
@@ -66625,7 +66601,7 @@
    "focus": "Literature Study, Speaker, Steps, Tools, Newcomer, This is a close meeting for those who identify as Black and from the African Diaspora",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3475",
    "sourceUpdated": null,
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3478",
@@ -66808,7 +66784,7 @@
    "focus": "Literature Study, Other, Promises Pamphlet",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3523",
    "sourceUpdated": "2024-08-02",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3535",
@@ -66827,7 +66803,7 @@
    "focus": "Other, Step, chair, topic",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3535",
    "sourceUpdated": "2024-08-21",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3540",
@@ -66865,7 +66841,7 @@
    "focus": "Literature Study, Speaker, Steps, BDA",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3541",
    "sourceUpdated": "2024-03-07",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3544",
@@ -66884,7 +66860,7 @@
    "focus": "Literature Study, Speaker, Steps, Tools, Newcomer",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3544",
    "sourceUpdated": "2024-03-20",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3545",
@@ -66903,7 +66879,7 @@
    "focus": "Speaker, BDA, Visions",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3545",
    "sourceUpdated": "2024-08-14",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3556",
@@ -66966,7 +66942,7 @@
    "focus": "Speaker, Other, Visions",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3572",
    "sourceUpdated": "2024-04-26",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3573",
@@ -67022,7 +66998,7 @@
    "focus": "Speaker, Tools, BDA",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3582",
    "sourceUpdated": "2024-10-10",
-   "roomSeen": "2026-12-28"
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "da-3583",
@@ -67876,6 +67852,44 @@
    "focus": "Literature Study",
    "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3785",
    "sourceUpdated": "2026-12-16"
+  },
+  {
+   "id": "da-3786",
+   "program": "DA",
+   "name": "The Vision Lab",
+   "days": [
+    1
+   ],
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/82373825487?pwd=CKHmavVyPFFd4Ta1QOE2mb21vCAiBt.1",
+   "meetingId": "82373825487",
+   "passcode": null,
+   "access": "open",
+   "focus": "Steps, Vision",
+   "source": "https://www.debtorsanonymous.org/meeting-search-detail/?mid=3786",
+   "sourceUpdated": "2026-12-29"
+  },
+  {
+   "id": "daca-1899",
+   "program": "DA",
+   "name": "Hope for Prosperity D.A. Ottawa",
+   "days": [
+    4
+   ],
+   "start": "18:30",
+   "end": "19:30",
+   "zone": "America/Toronto",
+   "link": "https://zoom.us/j/84638279280?pwd=ChHZh77TrJBrLoaaXm2dk2zNhNoiqd",
+   "meetingId": "84638279280",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "",
+   "source": "https://www.debtorsanonymous.ca/meetings/hope-for-prosperity-d-a-ottawa-777/",
+   "sourceUpdated": "2024-11-18",
+   "roomSeen": "2026-12-31"
   },
   {
    "id": "dauk-82014874108",
@@ -68948,44 +68962,6 @@
    "link": "https://us05web.zoom.us/j/82165963583?pwd=dda9F1siYeNhdqxTTr3HT3b3ZNhc5K.1",
    "meetingId": "82165963583",
    "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null
-  },
-  {
-   "id": "na-110085",
-   "program": "NA",
-   "name": "On The Right Track - Virtual",
-   "days": [
-    2
-   ],
-   "start": "17:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/711780883",
-   "meetingId": "711780883",
-   "passcode": "300120",
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null
-  },
-  {
-   "id": "na-110087",
-   "program": "NA",
-   "name": "On The Right Track - Virtual",
-   "days": [
-    5
-   ],
-   "start": "17:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/711780883",
-   "meetingId": "711780883",
-   "passcode": "300120",
    "access": "open",
    "who": null,
    "focus": "",
@@ -73150,7 +73126,7 @@
   {
    "id": "na-146738",
    "program": "NA",
-   "name": "Faith Group *** OPEN Dec 25 ***",
+   "name": "Faith Group",
    "days": [
     5
    ],
@@ -74704,25 +74680,6 @@
    "link": "https://us06web.zoom.us/j/3784455138?pwd=bgZ2Thc9fdors79t2qThsPzQKZo1bL.1",
    "meetingId": "3784455138",
    "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null
-  },
-  {
-   "id": "na-149037",
-   "program": "NA",
-   "name": "Living Clean",
-   "days": [
-    3
-   ],
-   "start": "16:30",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/4052942758",
-   "meetingId": "4052942758",
-   "passcode": "1430102",
    "access": "open",
    "who": null,
    "focus": "",
@@ -76739,26 +76696,6 @@
    "focus": "",
    "source": "https://www.na.org/meetingsearch/",
    "sourceUpdated": null
-  },
-  {
-   "id": "na-152141",
-   "program": "NA",
-   "name": "No Name Group (Online Option)",
-   "days": [
-    6
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/84396529777",
-   "meetingId": "84396529777",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null,
-   "passcodeListed": false
   },
   {
    "id": "na-152161",
@@ -98320,8 +98257,8 @@
    "start": "08:00",
    "end": null,
    "zone": "Europe/Bratislava",
-   "link": "https://zoom.us/j/3945014568",
-   "meetingId": "3945014568",
+   "link": "https://zoom.us/j/81235368056",
+   "meetingId": "81235368056",
    "passcode": null,
    "access": null,
    "who": null,
@@ -99931,25 +99868,6 @@
    "source": "https://www.na.org/meetingsearch/",
    "sourceUpdated": null,
    "passcodeListed": false
-  },
-  {
-   "id": "na-229316",
-   "program": "NA",
-   "name": "Living Clean",
-   "days": [
-    6
-   ],
-   "start": "10:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/82552476105",
-   "meetingId": "82552476105",
-   "passcode": "6fZHEe",
-   "access": null,
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null
   },
   {
    "id": "na-229317",
@@ -105824,45 +105742,6 @@
    "passcodeListed": false
   },
   {
-   "id": "na-233113",
-   "program": "NA",
-   "name": "NA Meeting",
-   "days": [
-    2
-   ],
-   "start": "18:00",
-   "end": null,
-   "zone": "Australia/Sydney",
-   "link": "https://us06web.zoom.us/j/88423442613?pwd=S8kBaaKVBwpngPMRLL2sVGmrQLbg7b.1",
-   "meetingId": "88423442613",
-   "passcode": null,
-   "access": null,
-   "who": "men",
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null
-  },
-  {
-   "id": "na-233120",
-   "program": "NA",
-   "name": "Honesty, Open-Minded and Willingness Group",
-   "days": [
-    1
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/9328291449",
-   "meetingId": "9328291449",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null,
-   "passcodeListed": false
-  },
-  {
    "id": "na-233121",
    "program": "NA",
    "name": "Avoiding Addiction",
@@ -105880,146 +105759,6 @@
    "focus": "",
    "source": "https://www.na.org/meetingsearch/",
    "sourceUpdated": null
-  },
-  {
-   "id": "na-233122",
-   "program": "NA",
-   "name": "Honesty, Open-Minded and Willingness Group",
-   "days": [
-    2
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/9328291429",
-   "meetingId": "9328291429",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null,
-   "passcodeListed": false
-  },
-  {
-   "id": "na-233123",
-   "program": "NA",
-   "name": "Honesty, Open-Minded and Willingness Group",
-   "days": [
-    3
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/9328291429",
-   "meetingId": "9328291429",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null,
-   "passcodeListed": false
-  },
-  {
-   "id": "na-233124",
-   "program": "NA",
-   "name": "Honesty, Open-Minded and Willingness Group",
-   "days": [
-    4
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/9328291429",
-   "meetingId": "9328291429",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null,
-   "passcodeListed": false
-  },
-  {
-   "id": "na-233125",
-   "program": "NA",
-   "name": "Honesty, Open-Minded and Willingness Group",
-   "days": [
-    5
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/9328291429",
-   "meetingId": "9328291429",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null,
-   "passcodeListed": false
-  },
-  {
-   "id": "na-233126",
-   "program": "NA",
-   "name": "Honesty, Open-Minded and Willingness Group",
-   "days": [
-    5
-   ],
-   "start": "20:30",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/9328291429",
-   "meetingId": "9328291429",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null,
-   "passcodeListed": false
-  },
-  {
-   "id": "na-233127",
-   "program": "NA",
-   "name": "Honesty, Open-Minded and Willingness Group",
-   "days": [
-    6
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/9328291429",
-   "meetingId": "9328291429",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null,
-   "passcodeListed": false
-  },
-  {
-   "id": "na-233128",
-   "program": "NA",
-   "name": "Honesty, Open-Minded and Willingness Group",
-   "days": [
-    6
-   ],
-   "start": "20:30",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/9328291429",
-   "meetingId": "9328291429",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://www.na.org/meetingsearch/",
-   "sourceUpdated": null,
-   "passcodeListed": false
   },
   {
    "id": "na-233142",
@@ -106222,8 +105961,8 @@
    "start": "08:00",
    "end": null,
    "zone": "Europe/Bratislava",
-   "link": "https://zoom.us/j/3945014568",
-   "meetingId": "3945014568",
+   "link": "https://zoom.us/j/81235368056",
+   "meetingId": "81235368056",
    "passcode": null,
    "access": null,
    "who": null,
@@ -106822,6 +106561,25 @@
    "zone": "Australia/Melbourne",
    "link": "https://us06web.zoom.us/j/84033918967?pwd=u5Ac1t2dIGLbbdurqlDnmELAKFO3Ca.1",
    "meetingId": "84033918967",
+   "passcode": null,
+   "access": "open",
+   "who": null,
+   "focus": "",
+   "source": "https://www.na.org/meetingsearch/",
+   "sourceUpdated": null
+  },
+  {
+   "id": "na-233623",
+   "program": "NA",
+   "name": "Late Nite Friday Nite",
+   "days": [
+    5
+   ],
+   "start": "22:00",
+   "end": null,
+   "zone": "America/New_York",
+   "link": "https://zoom.us/j/6166138624?pwd=QQKTHKfo7kMvuORUVBb5is9m5bOOVb.1",
+   "meetingId": "6166138624",
    "passcode": null,
    "access": "open",
    "who": null,
@@ -112636,7 +112394,7 @@
   {
    "id": "na-57288",
    "program": "NA",
-   "name": "Rainbow Room",
+   "name": "Rainbow Room - ONLINE ONLY Dec 29th",
    "days": [
     2
    ],
@@ -115352,7 +115110,7 @@
   {
    "id": "na-6056",
    "program": "NA",
-   "name": "Mixed Nuts (Online Only 12/25/26)",
+   "name": "Mixed Nuts (In Person and Online)",
    "days": [
     5
    ],
@@ -116242,8 +116000,8 @@
    "start": "19:30",
    "end": null,
    "zone": "America/New_York",
-   "link": "https://zoom.us/j/2953170657",
-   "meetingId": "2953170657",
+   "link": "https://zoom.us/j/87487426644",
+   "meetingId": "87487426644",
    "passcode": "312586",
    "access": "open",
    "who": null,
@@ -132439,46 +132197,6 @@
    "sourceUpdated": "2026-08-04"
   },
   {
-   "id": "oa-10756",
-   "program": "OA",
-   "name": "Courage to Change",
-   "days": [
-    5
-   ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/81605722081",
-   "meetingId": "81605722081",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Topics vary",
-   "source": "https://oa.org/meetings/801686/",
-   "sourceUpdated": "2024-12-30",
-   "passcodeListed": false
-  },
-  {
-   "id": "oa-10758",
-   "program": "OA",
-   "name": "OA meeting #801685 (Topics vary)",
-   "days": [
-    3
-   ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/84444800219",
-   "meetingId": "84444800219",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Topics vary",
-   "source": "https://oa.org/meetings/801685/",
-   "sourceUpdated": "2024-12-30",
-   "passcodeListed": false
-  },
-  {
    "id": "oa-10761",
    "program": "OA",
    "name": "Salem Tuesdays",
@@ -132515,26 +132233,6 @@
    "focus": "Topics vary",
    "source": "https://oa.org/meetings/801683/",
    "sourceUpdated": "2026-06-16"
-  },
-  {
-   "id": "oa-10770",
-   "program": "OA",
-   "name": "Colchester, VT USA",
-   "days": [
-    6
-   ],
-   "start": "09:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/102444115",
-   "meetingId": "102444115",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Topics vary",
-   "source": "https://oa.org/meetings/801675/",
-   "sourceUpdated": "2026-10-12",
-   "passcodeListed": false
   },
   {
    "id": "oa-10791",
@@ -134281,7 +133979,7 @@
    "who": null,
    "focus": "AA 12/12",
    "source": "https://oa.org/meetings/801083/",
-   "sourceUpdated": "2026-12-27"
+   "sourceUpdated": "2026-12-28"
   },
   {
    "id": "oa-12192",
@@ -136415,6 +136113,26 @@
    "sourceUpdated": "2026-01-21"
   },
   {
+   "id": "oa-14904",
+   "program": "OA",
+   "name": "OA meeting #800227 (Literature, Topics vary)",
+   "days": [
+    4
+   ],
+   "start": "11:30",
+   "end": null,
+   "zone": "America/New_York",
+   "link": "https://zoom.us/j/368705321",
+   "meetingId": "368705321",
+   "passcode": null,
+   "access": "open",
+   "who": null,
+   "focus": "Literature, Topics vary",
+   "source": "https://oa.org/meetings/800227/",
+   "sourceUpdated": "2026-12-28",
+   "passcodeListed": false
+  },
+  {
    "id": "oa-14951",
    "program": "OA",
    "name": "Florida Online meeting",
@@ -136646,7 +136364,7 @@
    "who": null,
    "focus": "Big Book, Literature",
    "source": "https://oa.org/meetings/800107/",
-   "sourceUpdated": "2026-07-02",
+   "sourceUpdated": "2026-12-29",
    "passcodeListed": false
   },
   {
@@ -136691,7 +136409,7 @@
    "who": null,
    "focus": "Newcomer",
    "source": "https://oa.org/meetings/800094/",
-   "sourceUpdated": "2026-06-17",
+   "sourceUpdated": "2026-12-28",
    "passcodeListed": false
   },
   {
@@ -137029,26 +136747,6 @@
    "focus": "OA Steps and/or Traditions Study",
    "source": "https://oa.org/meetings/800002/",
    "sourceUpdated": "2026-05-21"
-  },
-  {
-   "id": "oa-16045",
-   "program": "OA",
-   "name": "OA meeting #89997 (Writing)",
-   "days": [
-    5
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/86402612714",
-   "meetingId": "86402612714",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Writing",
-   "source": "https://oa.org/meetings/89997/",
-   "sourceUpdated": "2026-06-17",
-   "passcodeListed": false
   },
   {
    "id": "oa-16078",
@@ -139666,32 +139364,6 @@
    "passcodeListed": false
   },
   {
-   "id": "oa-20519",
-   "program": "OA",
-   "name": "Early Bird Daily (Mon-Sun)",
-   "days": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "start": "07:00",
-   "end": null,
-   "zone": "Europe/London",
-   "link": "https://zoom.us/j/8331483967",
-   "meetingId": "8331483967",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "AA 12/12, Literature, Speaker",
-   "source": "https://oa.org/meetings/88895/",
-   "sourceUpdated": "2026-11-30",
-   "passcodeListed": false
-  },
-  {
    "id": "oa-20578",
    "program": "OA",
    "name": "Gratitude",
@@ -140995,10 +140667,10 @@
    "meetingId": "85370974700",
    "passcode": null,
    "access": "open",
-   "who": "women",
+   "who": null,
    "focus": "Literature, OA Steps and/or Traditions Study",
    "source": "https://oa.org/meetings/49653/",
-   "sourceUpdated": "2026-08-31"
+   "sourceUpdated": "2026-12-29"
   },
   {
    "id": "oa-33468",
@@ -141643,26 +141315,6 @@
    "sourceUpdated": "2025-10-07"
   },
   {
-   "id": "oa-35828",
-   "program": "OA",
-   "name": "OA meeting #45952 (Big Book)",
-   "days": [
-    4
-   ],
-   "start": "17:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/86402612714",
-   "meetingId": "86402612714",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Big Book",
-   "source": "https://oa.org/meetings/45952/",
-   "sourceUpdated": "2026-06-17",
-   "passcodeListed": false
-  },
-  {
    "id": "oa-35941",
    "program": "OA",
    "name": "Rancho Cordova Meeting",
@@ -141740,26 +141392,6 @@
    "focus": "Tools",
    "source": "https://oa.org/meetings/45608/",
    "sourceUpdated": "2026-08-14"
-  },
-  {
-   "id": "oa-36016",
-   "program": "OA",
-   "name": "OA meeting #45550",
-   "days": [
-    0
-   ],
-   "start": "16:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/86402612714",
-   "meetingId": "86402612714",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://oa.org/meetings/45550/",
-   "sourceUpdated": "2026-06-17",
-   "passcodeListed": false
   },
   {
    "id": "oa-36174",
@@ -142148,6 +141780,25 @@
    "source": "https://oa.org/meetings/38273/",
    "sourceUpdated": "2026-02-27",
    "passcodeListed": false
+  },
+  {
+   "id": "oa-37489",
+   "program": "OA",
+   "name": "Formerly Rockville, CT",
+   "days": [
+    6
+   ],
+   "start": "10:00",
+   "end": null,
+   "zone": "America/New_York",
+   "link": "https://zoom.us/j/81477604475",
+   "meetingId": "81477604475",
+   "passcode": "202005",
+   "access": "open",
+   "who": null,
+   "focus": "OA Steps and/or Traditions Study",
+   "source": "https://oa.org/meetings/38136/",
+   "sourceUpdated": "2026-12-28"
   },
   {
    "id": "oa-37545",
@@ -151160,6 +150811,25 @@
    "focus": "",
    "source": "https://underearnersanonymous.org/meetings-underearners-anonymous/",
    "sourceUpdated": "2026-03-28"
+  },
+  {
+   "id": "ua-7rh93dlu7arkpf3hqhkc0vdii4",
+   "program": "UA",
+   "name": "UA Beyond 6 Figures Meeting",
+   "days": [
+    0
+   ],
+   "start": "21:00",
+   "end": "22:00",
+   "zone": "America/New_York",
+   "link": "https://us06web.zoom.us/j/89706829747",
+   "meetingId": "89706829747",
+   "passcode": "383668",
+   "access": null,
+   "who": null,
+   "focus": "",
+   "source": "https://underearnersanonymous.org/meetings-underearners-anonymous/",
+   "sourceUpdated": "2026-12-28"
   },
   {
    "id": "ua-9cmtfthu1vh5a3nnpbr62tgg3f_R20260903T000000",
