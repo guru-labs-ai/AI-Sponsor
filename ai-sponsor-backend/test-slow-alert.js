@@ -1,7 +1,6 @@
-/* Offline tests: "Access running out" on its own repeats once a week, not
-   twice a day (Mariam, 23 Dec 2026: "make those ai sponsor updates about 30
-   day trial ending less frequent, its too frequent now"). Anything else wrong
-   keeps the twice-a-day repeat.
+/* Offline tests: "Access running out" never goes to Slack, alone or next to
+   another problem (Mariam, 31 Dec 2026: "remove it. It's just the same
+   messages all over again"). Everything else still alerts as before.
 
    Run: node test-slow-alert.js */
 const assert = require('assert');
@@ -41,39 +40,42 @@ async function t(name, fn) {
 }
 
 (async () => {
-  await t('the repeat window: a week for access alone, 12 hours otherwise', async () => {
-    const r = status._internals.repeatAfter;
-    assert.strictEqual(r('Access running out:warn'), 7 * 24 * 3600 * 1000);
-    assert.strictEqual(r('Access running out:warn|Meetings list:warn'), 12 * 3600 * 1000);
-    assert.strictEqual(r('WhatsApp number:down'), 12 * 3600 * 1000);
-    assert.strictEqual(r(''), 12 * 3600 * 1000);
+  await t('access alone: never posts', async () => {
+    for (const iso of ['2026-12-23T05:30:00Z', '2026-12-23T05:45:00Z', '2026-12-31T05:45:00Z']) {
+      assert.strictEqual((await run(amber(iso, ACCESS))).posted, false);
+    }
+    assert.strictEqual(posts.length, 0);
   });
 
-  await t('access alone: posts once (after the usual one-run wait for an amber)', async () => {
-    assert.strictEqual((await run(amber('2026-12-23T05:30:00Z', ACCESS))).posted, false);
-    assert.strictEqual((await run(amber('2026-12-23T05:45:00Z', ACCESS))).posted, true);
-    assert.strictEqual(posts.length, 1);
-  });
-
-  await t('access alone: not again 12 hours later, nor 6 days later', async () => {
-    assert.strictEqual((await run(amber('2026-12-23T18:00:00Z', ACCESS))).posted, false);
-    assert.strictEqual((await run(amber('2026-12-29T05:45:00Z', ACCESS))).posted, false);
-    assert.strictEqual(posts.length, 1);
-  });
-
-  await t('access alone: posted again a week later', async () => {
-    assert.strictEqual((await run(amber('2026-12-30T06:00:00Z', ACCESS))).posted, true);
-    assert.strictEqual(posts.length, 2);
-  });
-
-  await t('access plus something else: still repeats after 12 hours', async () => {
-    events = [];
-    posts.length = 0;
+  await t('another problem alongside: posts, without the access lines', async () => {
     await run(amber('2027-01-02T06:00:00Z', ACCESS, OTHER));
     assert.strictEqual((await run(amber('2027-01-02T06:15:00Z', ACCESS, OTHER))).posted, true);
+    assert.strictEqual(posts.length, 1);
+    assert.ok(JSON.stringify(posts[0]).includes('Meetings list'));
+    assert.ok(!JSON.stringify(posts[0]).includes('Access running out'));
+  });
+
+  await t('the other problem keeps its 12 hour repeat', async () => {
     assert.strictEqual((await run(amber('2027-01-02T12:00:00Z', ACCESS, OTHER))).posted, false);
     assert.strictEqual((await run(amber('2027-01-02T18:30:00Z', ACCESS, OTHER))).posted, true);
     assert.strictEqual(posts.length, 2);
+  });
+
+  await t('other problem fixed, access still amber: the all-clear goes out', async () => {
+    const r = await run(amber('2027-01-02T19:00:00Z', ACCESS));
+    assert.deepStrictEqual(r.backToNormal, ['Meetings list']);
+    assert.strictEqual(posts.length, 3);
+    assert.ok(!JSON.stringify(posts[2]).includes('Access running out'));
+  });
+
+  await t('an alert filed before this change is still the same problem, no extra post', async () => {
+    posts.length = 0;
+    events = [{ user: 'system-status', event: 'status_alert', created_at: '2027-01-03T06:00:00Z', detail: { signature: 'Access running out:warn|Meetings list:warn', names: ['Meetings list', 'Access running out'], ts: '1.1' } }];
+    await run(amber('2027-01-03T07:00:00Z', ACCESS, OTHER));
+    assert.strictEqual((await run(amber('2027-01-03T07:15:00Z', ACCESS, OTHER))).posted, false);
+    const r = await run(amber('2027-01-03T08:00:00Z', ACCESS));
+    assert.deepStrictEqual(r.backToNormal, ['Meetings list']);
+    assert.ok(!JSON.stringify(posts).includes('Access running out'));
   });
 
   console.log(`\n${passed} passed, ${failed} failed`);

@@ -716,21 +716,14 @@ router.get('/data', async (req, res) => {
 const ALERT_USER = 'system-status';
 const REPEAT_AFTER_MS = 12 * 60 * 60 * 1000;
 
-/* Mariam, 23 Dec 2026: "make those ai sponsor updates about 30 day trial
-   ending less frequent, its too frequent now". "Access running out" is a
-   heads-up about dates weeks away, not an outage, and access enforcement is
-   off, so nobody is cut off on those dates anyway. Twice a day it posted the
-   same message every morning and evening from 19 Dec. When it is the only
-   thing wrong it now repeats once a week. Anything else wrong alongside it
-   keeps the twice-a-day rule, and a change of state still posts at once. */
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
-const SLOW_REPEAT_MS = { 'Access running out': WEEK_MS };
-function repeatAfter(signature) {
-  const names = String(signature || '').split('|').map((s) => s.split(':')[0]).filter(Boolean);
-  return names.length && names.every((n) => SLOW_REPEAT_MS[n])
-    ? Math.min(...names.map((n) => SLOW_REPEAT_MS[n]))
-    : REPEAT_AFTER_MS;
-}
+/* ⛔ NEVER SENT TO SLACK, only shown on the status page. Mariam, 31 Dec 2026,
+   about "Access running out": "remove it. It's just the same messages all over
+   again". It is a heads-up about dates weeks away, not something broken. Once
+   a week (23 Dec) was not enough: any other problem alongside it brought it
+   back twice a day. */
+const PAGE_ONLY = new Set(['Access running out']);
+const forSlack = (signature) => String(signature || '').split('|')
+  .filter((s) => s && !PAGE_ONLY.has(s.split(':')[0])).join('|');
 
 /* Plain, and it opens for anyone who taps it now that the key is gone. This is
    the whole point of dropping it: the link in the alert is the link that
@@ -749,8 +742,8 @@ async function lastAlertEvent() {
 async function alreadyToldThem(signature) {
   const last = await lastAlertEvent();
   if (!last || last.event !== 'status_alert') return false;
-  const sameProblem = last.detail && last.detail.signature === signature;
-  const recent = Date.now() - new Date(last.created_at).getTime() < repeatAfter(signature);
+  const sameProblem = last.detail && forSlack(last.detail.signature) === signature;
+  const recent = Date.now() - new Date(last.created_at).getTime() < REPEAT_AFTER_MS;
   return sameProblem && recent;
 }
 
@@ -796,10 +789,12 @@ async function announceRecovery(data) {
   const last = await lastAlertEvent();
   if (!last || last.event !== 'status_alert') return null;
   const d = last.detail || {};
-  const names = Array.isArray(d.names) && d.names.length
+  const reported = Array.isArray(d.names) && d.names.length
     ? d.names
     : String(d.signature || '').split('|').map((s) => s.split(':')[0]).filter(Boolean);
-  const announce = !!d.ts;
+  const names = reported.filter((n) => !PAGE_ONLY.has(n));
+  /* An old alert that was only about a page-only check is closed quietly. */
+  const announce = !!d.ts && (names.length > 0 || !reported.length);
   if (announce) {
     const lines = [
       '✅ *AI Sponsor: back to normal*',
@@ -821,7 +816,8 @@ async function announceRecovery(data) {
 
 async function checkAndAlert(given) {
   const data = given || await getStatus({ fresh: true });
-  if (data.overall === 'ok') {
+  const bad = data.checks.filter((c) => c.state !== 'ok' && !PAGE_ONLY.has(c.name));
+  if (data.overall === 'ok' || !bad.length) {
     holdAmber('ok');
     const recovery = await announceRecovery(data);
     return recovery
@@ -829,7 +825,6 @@ async function checkAndAlert(given) {
       : { posted: false, overall: 'ok' };
   }
 
-  const bad = data.checks.filter((c) => c.state !== 'ok');
   /* The set of things wrong, not their wording: a detail that carries a
      changing figure must not read as a brand new problem every time. */
   const signature = bad.map((c) => `${c.name}:${c.state}`).sort().join('|');
@@ -932,4 +927,4 @@ router.post('/check', async (req, res) => {
   }
 });
 
-module.exports = { router, enabled, setContext, runChecks, getStatus, runAndAlert, startInterval, _internals: { timed, holdAmber, checkAndAlert, sinceText, checkMeetings, checkAccessExpiry, repeatAfter } };
+module.exports = { router, enabled, setContext, runChecks, getStatus, runAndAlert, startInterval, _internals: { timed, holdAmber, checkAndAlert, sinceText, checkMeetings, checkAccessExpiry } };
