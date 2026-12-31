@@ -50,4 +50,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add ai-sponsor-backend/meetings-data.json
           git commit -m "Meetings: weekly refresh from the official directories" || echo "nothing changed"
-          git push
+          # The run takes about 45 minutes. Anything pushed meanwhile (31 Dec
+          # 2026) used to get the finished list refused and thrown away.
+          for try in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
