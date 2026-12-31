@@ -101,27 +101,13 @@ const OA_ZONES = {
 // The least each directory has ever legitimately had, with room to spare. Fewer
 // means the layout changed, not that groups vanished overnight.
 const FLOOR = { DA: 50, BDA: 15, WA: 10, AA: 400, 'Al-Anon': 200, ACA: 100, UA: 20, NA: 800, OA: 100, SLAA: 40 };
-/* SLAA's online list is a Caspio DataPage that only answers its own
-   background requests: a search (AjaxAction=SearchForm) hands back an
-   appSession, then GetData pages through the results, 250 at a time. Read
-   from the requests its own page makes (21 Oct). Only listings SLAA marks
-   Verified are shown, and registration-only groups are excluded by the form. */
-const SLAA_DP = 'https://c3gaf515.caspio.com/dp/54ce40005809686590da44cca405';
-const SLAA_SOURCE = 'https://slaafws.org/onlinemeetings/';
-// Typed by hand ("ET", "EST", "EASTERN", "8:00AM CT, 9:00AM EST"): the first
-// zone named is the meeting's own. "EST" in summer still means New York time.
-const SLAA_ZONES = {
-  ET: 'America/New_York', EST: 'America/New_York', EDT: 'America/New_York', EASTERN: 'America/New_York', 'EASTERN TIME': 'America/New_York',
-  PT: 'America/Los_Angeles', PST: 'America/Los_Angeles', PDT: 'America/Los_Angeles', PACIFIC: 'America/Los_Angeles', 'PACIFIC TIME': 'America/Los_Angeles',
-  CT: 'America/Chicago', CST: 'America/Chicago', CDT: 'America/Chicago', CENTRAL: 'America/Chicago', 'CENTRAL TIME': 'America/Chicago',
-  MT: 'America/Denver', MST: 'America/Denver', MDT: 'America/Denver', MOUNTAIN: 'America/Denver',
-  'UK TIME': 'Europe/London', UKT: 'Europe/London', UK: 'Europe/London', BST: 'Europe/London',
-  CET: 'Europe/Paris', CEST: 'Europe/Paris',
-  AET: 'Australia/Sydney', AEST: 'Australia/Sydney', AEDT: 'Australia/Sydney',
-  AWT: 'Australia/Perth', AWST: 'Australia/Perth',
-  KST: 'Asia/Seoul',
-  UTC: 'UTC',
-};
+/* SLAA's world directory (slaafws.org) closed its data page and put a bot
+   check on its site around 26 Dec 2026, so it is not ours to read by machine
+   any more. The SLAA Virtual Intergroup lists online meetings from around the
+   world in a public Teamup calendar, and this is that calendar's own
+   subscription feed. */
+const SLAA_ICS = 'https://ics.teamup.com/feed/ksxi176ztzzuswm5pk/0.ics';
+const SLAA_PAGE = 'https://slaavirtual.org/meetings/calendar/';
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -1328,136 +1314,74 @@ async function fromOa(now, rejected) {
 }
 
 /* ── SLAA ────────────────────────────────────────────────────────────────────
-   Each result is a list-view cell. Its header is written by a small script
-   ("var gi = 'Group'", then that branch's innerHTML): last updated, ID, the
-   name after "| " and the schedule ("Every Day 9:00 PM ET"). Below it come
-   label / value pairs: open or closed, Meeting Format, Languages Spoken,
-   Meeting Links (a real href), Online Meeting ID, Connection Instructions. */
-async function slaaRows() {
-  const first = await fetch(SLAA_DP, { headers: HEADERS });
-  if (!first.ok) throw new Error(`SLAA page: HTTP ${first.status}`);
-  const cookie = (first.headers.getSetCookie ? first.headers.getSetCookie() : []).map((c) => c.split(';')[0]).join('; ');
-  const page = await first.text();
-  const form = page.slice(page.indexOf('<form'), page.indexOf('</form>'));
-  const resultsId = (/id="cbDataAjaxCtnr(_[0-9a-f]+)"/.exec(page) || [])[1];
-  if (!form || !resultsId) throw new Error('SLAA page had no search form');
-  const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-  const hidden = [...form.matchAll(/<input([^>]*)>/g)]
-    .map((m) => [(/name="([^"]*)"/.exec(m[1]) || [])[1], decode((/value="([^"]*)"/.exec(m[1]) || [])[1] || '')])
-    .filter(([name]) => name && name !== 'searchID');
-  const common = [['AjaxActionHostName', 'https://c3gaf515.caspio.com'], ['cbAjaxReferrer', SLAA_DP], ['cbParamList', '']];
-  const post = async (fields) => {
-    const body = new FormData();
-    for (const [k, v] of fields) body.append(k, v);
-    const res = await fetch(`${SLAA_DP}?rnd=${Date.now()}`, { method: 'POST', body, headers: { ...HEADERS, Referer: SLAA_DP, Origin: 'https://c3gaf515.caspio.com', ...(cookie ? { Cookie: cookie } : {}) } });
-    if (!res.ok) throw new Error(`SLAA request: HTTP ${res.status}`);
-    return res.json();
-  };
-  const search = await post([...hidden, ['Value1_1', 'Zoom'], ['Value2_1', ''], ['Value3_1', 'English'], ['Value4_1', ''],
-    ['AjaxAction', 'SearchForm'], ['GridMode', 'False'], ['cbSearchResultsUniqueId', resultsId], ...common]);
-  if (!search.appSession) throw new Error('SLAA search gave no session');
-  const cells = [];
-  for (let n = 1; n <= 20; n++) {
-    const data = await post([['ClientQueryString', ''], ['appSession', search.appSession], ['siblingDataPageAppSessions', '{}'], ['AjaxAction', 'GetData'],
-      ['GridMode', 'False'], ['cbUniqueFormId', resultsId], ['cbCurrentPageSize', '250'], ['CPIPage', String(n)], ['CPIOrderBy', 'DaySort'], ['CPISortType', 'asc'], ['PageID', '2'], ...common]);
-    const html = data.responseText || '';
-    cells.push(...html.split('<td class="cbResultSetListViewTable').slice(1));
-    const rec = /Records (\d+)-(\d+) of (\d+)/.exec(html.replace(/<[^>]+>/g, ' '));
-    if (!rec || rec[2] === rec[3]) break;
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  return cells;
+   The SLAA Virtual calendar, read by UA's rules (weekly series that have not
+   ended, a direct Zoom link, English, touched within two years), plus what is
+   particular to this one: every-day series, categories that say who a meeting
+   is for, and rooms whose password has to be requested on a form. */
+const EVERY_DAY = 'SU,MO,TU,WE,TH,FR,SA';
+const ASKS_FIRST = new RegExp([
+  'request-meeting-information',
+  '\\b(request|ask for|obtain)\\b[^.|\\n]{0,30}\\b(password|passcode|link|zoom|access)\\b',
+  // "PW: email x@y", "Password needed for our sessions, please email x@y"
+  '\\b(password|passcode|pw)\\b[^.|\\n]{0,60}\\be-?mail\\b',
+  // "To join this Zoom Meeting, please email: x@y"
+  '\\bto join\\b[^.|\\n]{0,40}\\be-?mail\\b',
+].join('|'), 'i');
+const OTHER_LANGUAGE = /\b(norwegian|norsk|swedish|danish|dansk|finnish|suomi|dutch|turkish|polish|greek|czech|hungarian|romanian|ukrainian|hindi|urdu|chinese|mandarin|korean|icelandic|castellano|hispan[oa]s?|portuguese|german|french|hebrew)\b/i;
+// The calendar's bold marks: "Passcode: **serenity**" is typed as serenity.
+const withoutMarks = (code) => (code ? code.replace(/^[*_]+|[*_]+$/g, '') || null : null);
+const slaaCategories = (e) => icsText((e.CATEGORIES || {}).value);
+
+// "FREQ=DAILY" is the same thing as weekly on all seven days.
+function slaaEvent(e) {
+  const rule = (e.RRULE || {}).value || '';
+  if (!/FREQ=DAILY/.test(rule) || /INTERVAL=(?!1\b)\d+|BYDAY=/.test(rule)) return e;
+  return { ...e, RRULE: { ...e.RRULE, value: `${rule.replace('FREQ=DAILY', 'FREQ=WEEKLY')};BYDAY=${EVERY_DAY}` } };
 }
 
-const SLAA_DAYS = { SUNDAY: 0, MONDAY: 1, TUESDAY: 2, WEDNESDAY: 3, THURSDAY: 4, FRIDAY: 5, SATURDAY: 6 };
-
-function parseSlaaCell(cell) {
-  const gi = (/var gi = '([^']+)'/.exec(cell) || [])[1] || '';
-  const branchAt = cell.indexOf(`(gi == '${gi}')`);
-  const branch = branchAt >= 0 ? cell.slice(branchAt, cell.indexOf("'; }", branchAt)) : '';
-  const pairs = {};
-  for (const m of cell.matchAll(/cbResultSetListViewDataLabel[^>]*>([\s\S]*?)<\/span><span class="cbResultSetData[^>]*>([\s\S]*?)<\/span>/g)) {
-    const label = clean(m[1]).replace(/\s+$/, '');
-    if (label && !(label in pairs)) pairs[label] = m[2];
-  }
-  const schedule = clean((/color:orange;">([^<]+)</.exec(branch) || [])[1] || '').toUpperCase();
-  const DAY = '(?:EVERY DAY|SUNDAY|MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY)';
-  const when = new RegExp(`^(${DAY}(?:[,\\s]+${DAY})*)\\s+(\\d{1,2})(?::(\\d{2}))?\\s*([AP]M)\\s*(.*)$`).exec(schedule);
-  const rest = when ? when[5] : '';
-  const updated = /Last Updated: (\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(branch);
-  return {
-    kind: gi,
-    id: (/ID: (\d+)/.exec(branch) || [])[1] || null,
-    name: clean((/\| ([^<]+)<\/b>/.exec(branch) || [])[1] || ''),
-    schedule,
-    days: when ? (/EVERY DAY/.test(when[1]) ? [0, 1, 2, 3, 4, 5, 6] : when[1].split(/[,\s]+/).filter(Boolean).map((d) => SLAA_DAYS[d])) : [],
-    start: when ? to24(`${when[2]}:${when[3] || '00'} ${when[4]}`) : null,
-    zoneLabel: rest.split(/[,(/]/)[0].trim(),
-    // "10 PM UTC (7 PM EST) AND 11:15 AM UTC" or "MONDAY 9PM, WEDNESDAY 8PM":
-    // more than one meeting time in one line, which one row cannot hold.
-    severalTimes: / AND |&/.test(rest) || /\b(SUNDAY|MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY)\b/.test(rest),
-    access: /^closed/i.test(clean(pairs['•'] || '')) ? 'closed' : /^open/i.test(clean(pairs['•'] || '')) ? 'open' : null,
-    format: clean(pairs['Meeting Format'] || ''),
-    language: clean(pairs['Languages Spoken'] || ''),
-    // The whole cell, raw: the Meeting Links href, the Online Meeting ID and
-    // the Connection Instructions are all read from it.
-    raw: Object.entries(pairs).map(([k, v]) => `${k} ${v}`).join(' | '),
-    // What the group itself wrote about joining. Not the "Email: Send Email
-    // to This Group" button every listing has, which sits right before
-    // "Meeting Links" and would read as "email ... link".
-    notes: clean(['Online Meeting ID', 'Other Links or Numbers', 'Connection Instructions', 'Additional Group Information']
-      .map((k) => pairs[k] || '').join(' | ')),
-    updated: updated ? new Date(Date.UTC(+updated[3], +updated[1] - 1, +updated[2])) : null,
-  };
-}
-
-function slaaProblem(d, now) {
-  if (d.kind !== 'Group') return 'intergroup listing, not a meeting';
-  if (!d.name || !d.id) return 'no meeting name';
-  if (!d.days.length || d.days.some((x) => x === undefined) || !d.start) return 'no fixed day and time';
-  if (d.severalTimes) return 'schedule lists more than one time';
-  if (!SLAA_ZONES[d.zoneLabel]) return `time zone not mapped exactly (${d.zoneLabel || 'blank'})`;
-  if (!/\bEnglish\b/i.test(d.language)) return `language is ${d.language || 'not stated'}`;
-  // "Sober Dating Workshop Noon Thursdays" listed as every day at midnight UTC.
-  const namedDays = [...d.name.toUpperCase().matchAll(/\b(SUNDAY|MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY)S?\b/g)].map((m) => SLAA_DAYS[m[1]]);
-  if (namedDays.length && (namedDays.length !== d.days.length || namedDays.some((x) => !d.days.includes(x)))) return 'name and schedule disagree';
-  const zoom = zoomFrom(d.raw);
-  if (!zoom) return 'no direct Zoom link';
-  const why = textProblem(d.name, d.notes);
+function slaaProblem(event, now) {
+  const e = slaaEvent(event);
+  const categories = slaaCategories(e);
+  if (/Events & Services/i.test(categories)) return 'an event or service meeting';
+  if (/\bnot slaa\b/i.test(icsText((e.SUMMARY || {}).value))) return 'says it is not an SLAA meeting';
+  if (/\blanguage\b/i.test(categories) && !/english/i.test(categories)) return 'not in English';
+  if (OTHER_LANGUAGE.test(icsText((e.SUMMARY || {}).value))) return 'not in English';
+  if (ASKS_FIRST.test(uaEventText(e).replace(EMAIL_ADDRESS, 'ADDR'))) return 'listing says to ask someone for the link or password';
+  const why = uaProblem(e, now);
   if (why) return why;
-  if (!d.updated) return 'listing has no last-updated date';
-  if (ageDays(d.updated, now) > MAX_LISTING_AGE_DAYS) return `listing last updated ${d.updated.toISOString().slice(0, 10)}`;
+  const { y, mo, d } = icsWhen(e.DTSTART);
+  if (Date.UTC(y, mo, d) > new Date(now).getTime() + 86400000) return 'series has not started yet';
   return null;
 }
 
-function slaaMeeting(d) {
-  const zoom = zoomFrom(d.raw);
+function slaaMeeting(event) {
+  const e = slaaEvent(event);
+  const m = uaMeeting(e);
+  const categories = slaaCategories(e);
+  const women = /women's meeting/i.test(categories);
+  const men = /(^|,)\s*men's meeting/i.test(categories);
   return {
-    id: `slaa-${d.id}`,
+    ...m,
+    id: `slaa-${String((e.UID || {}).value || '').split('@')[0]}`,
     program: 'SLAA',
-    name: d.name,
-    days: [...new Set(d.days)].sort(),
-    start: d.start,
-    end: null,
-    zone: SLAA_ZONES[d.zoneLabel],
-    link: zoom.link,
-    meetingId: zoom.meetingId,
-    passcode: /pwd=/.test(zoom.link) ? null : passcodeFrom(d.raw),
-    access: d.access,
-    who: /Women Only \(WO\)/.test(d.format) ? 'women' : /Men Only \(MO\)/.test(d.format) ? 'men' : null,
-    focus: d.format,
-    source: SLAA_SOURCE,
-    sourceUpdated: d.updated.toISOString().slice(0, 10),
+    passcode: withoutMarks(m.passcode),
+    who: women && men ? null : women ? 'women' : men ? 'men' : m.who,
+    focus: categories,
+    source: SLAA_PAGE,
   };
 }
 
 async function fromSlaa(now, rejected) {
   const kept = [];
-  for (const cell of await slaaRows()) {
-    const d = parseSlaaCell(cell);
-    const why = slaaProblem(d, now);
-    if (why) { rejected.push(['SLAA', d.id, why]); continue; }
-    kept.push(slaaMeeting(d));
+  const seen = new Set();
+  for (const e of parseIcs(await get(SLAA_ICS))) {
+    const why = slaaProblem(e, now);
+    if (why) { rejected.push(['SLAA', String((e.UID || {}).value || '?'), why]); continue; }
+    const m = slaaMeeting(e);
+    const key = `${m.link}|${m.days.join(',')}|${m.start}`;
+    if (seen.has(key) || !m.days.length) continue;
+    seen.add(key);
+    kept.push(m);
   }
   return kept;
 }
@@ -1551,6 +1475,6 @@ module.exports = {
   parseDaList, parseDaDetail, daProblem, waProblem, to24, DA_ZONES,
   zoomFrom, passcodeFrom, whoFrom, aaProblem, alAnonProblem, alAnonWhen, acaProblem, acaMeeting,
   parseIcs, uaProblem, uaMeeting, assemble, FLOOR, naProblem, naMeeting,
-  oaIndexProblem, parseOaPage, oaProblem, oaMeeting, parseSlaaCell, slaaProblem, slaaMeeting, textProblem, clean,
+  oaIndexProblem, parseOaPage, oaProblem, oaMeeting, fromSlaa, slaaProblem, slaaMeeting, textProblem, clean,
   zoomPageShowsRoom, keepOldIfRoomExists, SCHEDULED_ROOM, markNoPasscode, hasWayIn, dropNoWayIn, daUkMeetings, daCanadaMeetings, notAlreadyListed, daOrBda, ONLY_OLD,
 };

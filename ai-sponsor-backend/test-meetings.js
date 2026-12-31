@@ -326,27 +326,27 @@ check('an OA zone we cannot map exactly is left out',
   refresh.oaProblem(refresh.parseOaPage(oaPage('<span>Monday 7:00 AM</span><span>Greenwich Mean Time</span>', '<a href="https://zoom.us/j/98842499977?pwd=K">Join</a>'))),
   'time zone not mapped exactly (Greenwich Mean Time)');
 
-group('reading SLAA listings');
-const slaaCell = (schedule, name, pairs, updated = '2/2/2026') => `ResultSetListViewTableEvenCell"><script> var gi = 'Group'
-  if (gi == 'Intergroup') { x.innerHTML = 'no'; } else if (gi == 'Group') { x.innerHTML = '<span>Last Updated: ${updated}<br>ID: 40041385</span><b style="font-size: 22px;">| ${name}</b><br /><span style="text-transform:uppercase; font-size: 20px; font-weight: 500;color:orange;">${schedule}</span>'; }</script>
-  ${pairs.map(([k, v]) => `<span class="cbResultSetListViewDataLabel cbResultSetNestedAlign">${k}&nbsp;</span><span class="cbResultSetData cbResultSetNestedAlign">${v}</span><br />`).join('')}`;
-const slaaPairs = [['&#8226;', 'Closed Meeting (Only those identifying with sex and love addiction may attend)'], ['Meeting Format', 'Men and Women Welcome (MW)'], ['Languages Spoken', 'English'],
-  ['Email', '<a href="mailto:x@example.com">Send Email to This Group</a>'], ['Meeting Links', '<a href="https://us02web.zoom.us/j/89522611873?pwd=d2Vy">Visit Link</a>'],
-  ['Online Meeting ID', '895 2261 1873'], ['Connection Instructions', 'Password = 101011&nbsp;']];
-const sGood = refresh.parseSlaaCell(slaaCell('Every Day 9:00 PM ET', 'Daily 10th Step', slaaPairs));
-check('a good SLAA listing is kept (the "Send Email" button is not "email for the link")', refresh.slaaProblem(sGood, now), null);
-check('SLAA every day, time, zone, closed', (({ days, start, zone, access }) => ({ days, start, zone, access }))(refresh.slaaMeeting(sGood)),
-  { days: [0, 1, 2, 3, 4, 5, 6], start: '21:00', zone: 'America/New_York', access: 'closed' });
-check('SLAA "7PM EST" on two days', (({ days, start, zone }) => ({ days, start, zone }))(refresh.slaaMeeting(refresh.parseSlaaCell(slaaCell('Sunday, Thursday 7PM EST', 'Trailblazers', slaaPairs)))),
-  { days: [0, 4], start: '19:00', zone: 'America/New_York' });
-check('SLAA with no time zone is left out, never guessed', refresh.slaaProblem(refresh.parseSlaaCell(slaaCell('Tuesday 7:00 PM', 'X', slaaPairs)), now), 'time zone not mapped exactly (blank)');
-check('SLAA name and schedule disagreeing is left out',
-  refresh.slaaProblem(refresh.parseSlaaCell(slaaCell('Every Day 12:00 AM UTC', 'Sober Dating Workshop Noon Thursdays', slaaPairs)), now), 'name and schedule disagree');
-check('SLAA "Password = 101011" with no pwd in the link', refresh.slaaMeeting(refresh.parseSlaaCell(slaaCell('Every Day 9:00 PM ET', 'X',
-  slaaPairs.map(([k, v]) => (k === 'Meeting Links' ? [k, '<a href="https://example.org">Visit Link</a>'] : [k, v]))))).passcode, '101011');
-check('SLAA "please email us for the password" is left out', refresh.slaaProblem(refresh.parseSlaaCell(slaaCell('Every Day 9:00 PM ET', 'X',
-  [...slaaPairs.filter(([k]) => k !== 'Connection Instructions'), ['Connection Instructions', 'Please email sunrise@example.com for the meeting password.']])), now),
-  'listing says to ask someone for the link or password');
+group('reading SLAA listings (the SLAA Virtual calendar)');
+const slaaIcs = (over = {}) => {
+  const f = { SUMMARY: 'Daily 10th Step (UK)', DESCRIPTION: 'ID: 895 2261 1873\\n\\nPasscode: **serenity**\\n\\nhttps://us02web.zoom.us/j/89522611873\\n\\nQuestions? Email: mailto:x@example.com\\n\\n',
+    CATEGORIES: 'Standard Meeting', 'DTSTART;TZID=America/New_York': '20250105T210000', 'DTEND;TZID=America/New_York': '20250105T220000', 'LAST-MODIFIED': '20260202T000000Z', RRULE: 'FREQ=WEEKLY', ...over };
+  return refresh.parseIcs(`BEGIN:VEVENT\r\nUID:TU1\r\n${Object.entries(f).map(([k, v]) => `${k}:${v}`).join('\r\n')}\r\nEND:VEVENT`)[0];
+};
+check('a good SLAA listing is kept (a contact email is not "email for the link")', refresh.slaaProblem(slaaIcs(), now), null);
+check('SLAA id, day, time, zone, and the passcode without its bold marks',
+  (({ id, program, days, start, end, zone, passcode, link }) => ({ id, program, days, start, end, zone, passcode, link }))(refresh.slaaMeeting(slaaIcs())),
+  { id: 'slaa-TU1', program: 'SLAA', days: [0], start: '21:00', end: '22:00', zone: 'America/New_York', passcode: 'serenity', link: 'https://us02web.zoom.us/j/89522611873' });
+check('SLAA every day', [refresh.slaaProblem(slaaIcs({ RRULE: 'FREQ=DAILY' }), now), refresh.slaaMeeting(slaaIcs({ RRULE: 'FREQ=DAILY' })).days], [null, [0, 1, 2, 3, 4, 5, 6]]);
+check('SLAA on two days', refresh.slaaMeeting(slaaIcs({ RRULE: 'FREQ=WEEKLY;BYDAY=SU,TH' })).days, [0, 4]);
+check('SLAA every other day, every other week and monthly are left out', ['FREQ=DAILY;INTERVAL=2', 'FREQ=WEEKLY;INTERVAL=2', 'FREQ=MONTHLY'].map((RRULE) => refresh.slaaProblem(slaaIcs({ RRULE }), now)), ['not weekly', 'not weekly', 'not weekly']);
+check('SLAA series that ended or has not started', [refresh.slaaProblem(slaaIcs({ RRULE: 'FREQ=WEEKLY;UNTIL=20250601T000000Z' }), now), refresh.slaaProblem(slaaIcs({ 'DTSTART;TZID=America/New_York': '20990105T210000' }), now)], ['series has ended', 'series has not started yet']);
+check('SLAA women only comes from the category', refresh.slaaMeeting(slaaIcs({ CATEGORIES: "HOW\\,Women's Meeting" })).who, 'women');
+check('SLAA men only comes from the category', refresh.slaaMeeting(slaaIcs({ CATEGORIES: "Meditation Meeting\\,Men's Meeting" })).who, 'men');
+check('SLAA in another language, and service events, are left out', [slaaIcs({ SUMMARY: 'SLAA Norsk Møte (Norwegian)' }), slaaIcs({ CATEGORIES: 'Arabic language' }), slaaIcs({ CATEGORIES: 'Events & Services' })].map((e) => refresh.slaaProblem(e, now)),
+  ['not in English', 'not in English', 'an event or service meeting']);
+for (const ask of ['PW: email mailto:x@example.com', 'Password: please email mailto:x@example.com', 'To join this Zoom Meeting\\, please email: mailto:x@example.com', 'Click_Here: https://slaadvi.org/request-meeting-information/ to Request the Password']) {
+  check(`SLAA "${ask.slice(0, 40)}" is left out`, refresh.slaaProblem(slaaIcs({ DESCRIPTION: `${ask}\\n\\nhttps://us02web.zoom.us/j/89522611873` }), now), 'listing says to ask someone for the link or password');
+}
 
 group('reading the new directories');
 check('a phone number is never taken for a Zoom id', refresh.zoomFrom('Call 412-924-7162 access 947757'), null);
