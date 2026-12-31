@@ -5,7 +5,7 @@
   "BDA": "2026-12-28T14:36:47.244Z",
   "NA": "2026-12-28T14:36:47.244Z",
   "OA": "2026-12-28T14:36:47.244Z",
-  "SLAA": "2026-12-24T12:37:29.635Z",
+  "SLAA": "2026-12-31T14:01:17.928Z",
   "WA": "2026-12-28T14:36:47.244Z",
   "AA": "2026-12-28T14:36:47.244Z",
   "Al-Anon": "2026-12-28T14:36:47.244Z",
@@ -145717,592 +145717,3008 @@
    "sourceUpdated": "2026-12-21"
   },
   {
-   "id": "slaa-24821266",
+   "id": "slaa-TU1505188031",
    "program": "SLAA",
-   "name": "SLAA San Francisco Wednesday Night Men's Meeting",
-   "days": [
-    3
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/86397645337?pwd=OWZqWnFCdkRxYTNmQmFoVTZqUG5xZz09",
-   "meetingId": "86397645337",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-06-26"
-  },
-  {
-   "id": "slaa-28423100",
-   "program": "SLAA",
-   "name": "Scranton/Wilkes-Barre Group",
-   "days": [
-    1
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/74220353710?pwd=ZllMNlNMRE5MeGMyTWRKNUEvb25GZz09",
-   "meetingId": "74220353710",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Varied Format (VF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-06-10"
-  },
-  {
-   "id": "slaa-40030000",
-   "program": "SLAA",
-   "name": "Sat AM Men's Literature and Journaling",
-   "days": [
-    6
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/87343890963?pwd=qHThRbRVgcsIIgWLTFr2dLuhzvFoTB.1",
-   "meetingId": "87343890963",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-11-10"
-  },
-  {
-   "id": "slaa-40040264",
-   "program": "SLAA",
-   "name": "Houston Clear Lake Thursday Night Men's Discussion",
+   "name": "Fantasy To Reality CAMERA ON (All welcome)",
    "days": [
     4
    ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://us02web.zoom.us/j/919127353?pwd=V2lVdTVuanNNQk03MFN0allhK1V1UT09",
-   "meetingId": "919127353",
+   "start": "01:00",
+   "end": "02:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/86509433378?pwd=aUZiU3BVWEoybEdkSGRKKzIrQlFUZz09",
+   "meetingId": "86509433378",
    "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27"
-  },
-  {
-   "id": "slaa-40041033",
-   "program": "SLAA",
-   "name": "Weds evening 7:30 Zoom meeting Newtown PA",
-   "days": [
-    3
-   ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/615405418?pwd=R21PSVE4ZllJdCtpQmxJQkc4ZWdRZz09",
-   "meetingId": "615405418",
-   "passcode": null,
-   "access": "closed",
+   "access": null,
    "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-10-08"
+   "focus": "Fantasy",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-04"
   },
   {
-   "id": "slaa-40041100",
+   "id": "slaa-TU1534655403",
    "program": "SLAA",
-   "name": "Wednesday Step Study",
+   "name": "Developing Healthy Relationships",
    "days": [
-    3
+    4
    ],
-   "start": "22:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/82354685736?pwd=RGZQMkw2eWxrWU9xbVhjUzZvdXAyQT09",
-   "meetingId": "82354685736",
-   "passcode": null,
-   "access": "closed",
+   "start": "16:15",
+   "end": "17:45",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/656421059",
+   "meetingId": "656421059",
+   "passcode": "822190",
+   "access": null,
    "who": null,
-   "focus": "Men and Women Welcome (MW), Step Study (SS), Topic Discussion (TD)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-03-05"
+   "focus": "Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-03-14"
   },
   {
-   "id": "slaa-40041107",
+   "id": "slaa-TU1534661965",
    "program": "SLAA",
-   "name": "Houston Men's Tuesday Night Online SLAA Discussion Meeting",
+   "name": "Rainbow Connection LGBTQIA+",
    "days": [
-    2
-   ],
-   "start": "07:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/83906679200",
-   "meetingId": "83906679200",
-   "passcode": "222333",
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27"
-  },
-  {
-   "id": "slaa-40041113",
-   "program": "SLAA",
-   "name": "SLAA Step Study On Anorexia and Avoidance Behavior.",
-   "days": [
-    0
+    4
    ],
    "start": "19:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/85025885921",
-   "meetingId": "85025885921",
-   "passcode": "267868",
-   "access": "closed",
+   "end": "20:00",
+   "zone": "Australia/Sydney",
+   "link": "https://us04web.zoom.us/j/84419654817",
+   "meetingId": "84419654817",
+   "passcode": "766461",
+   "access": null,
    "who": null,
-   "focus": "Anorexia Focus (AF), Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-06-29"
+   "focus": "LGBTQIA",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-11-06"
   },
   {
-   "id": "slaa-40041120",
+   "id": "slaa-TU1534666947",
    "program": "SLAA",
-   "name": "Higher Power/God of Our Understanding",
+   "name": "Men's Hour and Half of Power (Australia)",
    "days": [
-    0
+    3
    ],
-   "start": "10:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/82752327280?pwd=cjaVZ2wwLnYmPywh8aQTnGyMvuDKFS.1",
-   "meetingId": "82752327280",
+   "start": "19:00",
+   "end": "20:30",
+   "zone": "Australia/Sydney",
+   "link": "https://us02web.zoom.us/j/81445771862?pwd=p8f2WwbH2y8hXDNpIo57v8H2FYOtaT.1",
+   "meetingId": "81445771862",
    "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-05-26"
-  },
-  {
-   "id": "slaa-40041123",
-   "program": "SLAA",
-   "name": "Tuesday Morning Mens Journaling Meeting",
-   "days": [
-    2
-   ],
-   "start": "06:30",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://us02web.zoom.us/j/88690419751?pwd=SmpqZzlZaVVwVHlBbGo5M3VBOWVNQT09",
-   "meetingId": "88690419751",
-   "passcode": null,
-   "access": "closed",
+   "access": null,
    "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27"
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-07-01"
   },
   {
-   "id": "slaa-40041135",
+   "id": "slaa-TU1548147666",
    "program": "SLAA",
-   "name": "It's In the Book - Tucson Area Online Meeting",
-   "days": [
-    0
-   ],
-   "start": "10:00",
-   "end": null,
-   "zone": "America/Denver",
-   "link": "https://us02web.zoom.us/j/85006442578?pwd=eVlkbUxJWElCdW43ZWdmM0d3Y3lKUT09",
-   "meetingId": "85006442578",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS), Men and Women Welcome (MW), Step Study (SS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-01-08"
-  },
-  {
-   "id": "slaa-40041136",
-   "program": "SLAA",
-   "name": "Tampa Saturday Night Surrender",
+   "name": "Step Co-working Meeting (International)",
    "days": [
     6
    ],
-   "start": "18:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/868049597?pwd=Nm1RYzZoVGg0d0JJcVJtVXZuaGVhUT09",
-   "meetingId": "868049597",
+   "start": "16:00",
+   "end": "17:00",
+   "zone": "Atlantic/Azores",
+   "link": "https://zoom.us/j/89463606994",
+   "meetingId": "89463606994",
    "passcode": null,
-   "access": "closed",
+   "access": null,
    "who": null,
-   "focus": "Getting Current (GC), Men and Women Welcome (MW), Newcomers Meeting (NC), Step Study (SS), Topic Discussion (TD)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-04-18"
+   "focus": "Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05",
+   "passcodeListed": false
   },
   {
-   "id": "slaa-40041156",
+   "id": "slaa-TU1588956294",
    "program": "SLAA",
-   "name": "Friday Anorexia",
+   "name": "SLAA Anorexia Focus CAMERA ON (UK)",
+   "days": [
+    6
+   ],
+   "start": "05:00",
+   "end": "06:00",
+   "zone": "America/Toronto",
+   "link": "https://zoom.us/j/81521115801?pwd=UzI3d3UrR0l0ZTR4cWpTSVdlZmdQUT09",
+   "meetingId": "81521115801",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-05-09"
+  },
+  {
+   "id": "slaa-TU1593728117",
+   "program": "SLAA",
+   "name": "Tuesday Morning Suburban West (Chicago)",
+   "days": [
+    2
+   ],
+   "start": "09:05",
+   "end": "10:00",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/120893937",
+   "meetingId": "120893937",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1593730737",
+   "program": "SLAA",
+   "name": "Wednesday Morning Suburban West (Chicago)",
+   "days": [
+    3
+   ],
+   "start": "09:00",
+   "end": "10:00",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/880610959",
+   "meetingId": "880610959",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-11-12",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1593733809",
+   "program": "SLAA",
+   "name": "Thursday Morning Suburban West (Chicago)",
+   "days": [
+    4
+   ],
+   "start": "07:00",
+   "end": "08:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/880610959",
+   "meetingId": "880610959",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1593734082",
+   "program": "SLAA",
+   "name": "Keep Coming Back Group (Chicago)",
+   "days": [
+    4
+   ],
+   "start": "12:00",
+   "end": "13:15",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/117144584",
+   "meetingId": "117144584",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-09-06",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1593739145",
+   "program": "SLAA",
+   "name": "Saturday Morning Oak Park (Chicago)",
+   "days": [
+    6
+   ],
+   "start": "09:30",
+   "end": "11:00",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/120893937",
+   "meetingId": "120893937",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-14",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1593739312",
+   "program": "SLAA",
+   "name": "Rise & Shine St Pauls (Chicago)",
+   "days": [
+    6
+   ],
+   "start": "09:30",
+   "end": "11:00",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/86279199785",
+   "meetingId": "86279199785",
+   "passcode": "riseshine",
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting,Sober Dating/Healthy Relationships,Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-14"
+  },
+  {
+   "id": "slaa-TU1593740137",
+   "program": "SLAA",
+   "name": "Sunday Morning Suburban West (Chicago)",
+   "days": [
+    0
+   ],
+   "start": "07:00",
+   "end": "08:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/880610959",
+   "meetingId": "880610959",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1595886671",
+   "program": "SLAA",
+   "name": "Friday Anorexia Meeting",
    "days": [
     5
    ],
    "start": "17:00",
-   "end": null,
+   "end": "18:00",
    "zone": "America/Los_Angeles",
    "link": "https://us02web.zoom.us/j/89406226802?pwd=T2lDNVA3TWtwTmdhSk01eG1DdzJQdz09",
    "meetingId": "89406226802",
    "passcode": null,
-   "access": "open",
+   "access": null,
    "who": null,
-   "focus": "Anorexia Focus (AF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-12-03"
+   "focus": "Anorexia Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-14"
   },
   {
-   "id": "slaa-40041165",
+   "id": "slaa-TU1596567516",
    "program": "SLAA",
-   "name": "Healthy Relationships",
+   "name": "Saturday Morning Fantasy (Los Angeles)",
+   "days": [
+    6
+   ],
+   "start": "09:30",
+   "end": "11:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/88953237608?pwd=dldHdUlOZHVPTWdoZEVmVXk2UXl5UT09",
+   "meetingId": "88953237608",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Fantasy",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-05-02"
+  },
+  {
+   "id": "slaa-TU1599856035",
+   "program": "SLAA",
+   "name": "NY Women’s Recovery Writing Meeting (New York)",
+   "days": [
+    1
+   ],
+   "start": "16:00",
+   "end": "17:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/831791204",
+   "meetingId": "831791204",
+   "passcode": "181959",
+   "access": null,
+   "who": "women",
+   "focus": "Meditation Meeting,Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19"
+  },
+  {
+   "id": "slaa-TU1599862611",
+   "program": "SLAA",
+   "name": "Women's Bryn Mawr Meeting (Philadelphia)",
+   "days": [
+    1
+   ],
+   "start": "16:00",
+   "end": "17:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/89659210000",
+   "meetingId": "89659210000",
+   "passcode": "876045",
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19"
+  },
+  {
+   "id": "slaa-TU1600497589",
+   "program": "SLAA",
+   "name": "Palo Alto Women’s Meeting",
+   "days": [
+    2
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/581700394",
+   "meetingId": "581700394",
+   "passcode": "121212",
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1601017732",
+   "program": "SLAA",
+   "name": "Charlotte, NC Women In Recovery",
+   "days": [
+    3
+   ],
+   "start": "16:00",
+   "end": "17:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/84117356099",
+   "meetingId": "84117356099",
+   "passcode": "112107",
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1614803468",
+   "program": "SLAA",
+   "name": "Focus on Love Addiction (San Francisco)",
+   "days": [
+    0
+   ],
+   "start": "18:45",
+   "end": "20:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/83530443266?pwd=Z1VPSVhHSnhDTW1HZ2hZeEtmNEpMUT09",
+   "meetingId": "83530443266",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Special Interest Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19"
+  },
+  {
+   "id": "slaa-TU1623613838",
+   "program": "SLAA",
+   "name": "Women and Nonbinary Healthy Relationships (New York)",
    "days": [
     5
    ],
    "start": "08:00",
-   "end": null,
+   "end": "09:00",
    "zone": "America/Los_Angeles",
    "link": "https://us02web.zoom.us/j/88299838999?pwd=WEJONWJKbzVkUVNOODhTN3NreEdGQT09",
    "meetingId": "88299838999",
    "passcode": null,
-   "access": "closed",
+   "access": null,
    "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-12-21"
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-10-18"
   },
   {
-   "id": "slaa-40041168",
+   "id": "slaa-TU1630888909",
    "program": "SLAA",
-   "name": "SLAA Anorexia Group",
-   "days": [
-    6
-   ],
-   "start": "12:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/89976101446?pwd=H58wcxvbpacoHK5235cx3eJW5lNcqh.1",
-   "meetingId": "89976101446",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Anorexia Focus (AF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-07-08"
-  },
-  {
-   "id": "slaa-40041177",
-   "program": "SLAA",
-   "name": "SLAA Prayer/Meditation",
+   "name": "SUNDAY SLAA FOR PEOPLE OF COLOUR",
    "days": [
     0
    ],
-   "start": "12:00",
-   "end": null,
+   "start": "14:00",
+   "end": "15:00",
    "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/89976101446?pwd=H58wcxvbpacoHK5235cx3eJW5lNcqh.1",
-   "meetingId": "89976101446",
-   "passcode": null,
-   "access": "closed",
+   "link": "https://us02web.zoom.us/j/86281420858",
+   "meetingId": "86281420858",
+   "passcode": "026331",
+   "access": null,
    "who": null,
-   "focus": "Book Study (BS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-06-23"
+   "focus": "BIPOC",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-10-01"
   },
   {
-   "id": "slaa-40041194",
+   "id": "slaa-TU1635130010",
    "program": "SLAA",
-   "name": "Men's Sydney Tuesday Zoom Meeting",
+   "name": "Pittsfield Monday (New England)",
+   "days": [
+    1
+   ],
+   "start": "16:00",
+   "end": "17:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/88045770194",
+   "meetingId": "88045770194",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting,Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1641184435",
+   "program": "SLAA",
+   "name": "Anorexia Step Study (International)",
+   "days": [
+    6
+   ],
+   "start": "08:00",
+   "end": "10:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/8590855898",
+   "meetingId": "8590855898",
+   "passcode": "624011",
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting,Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
+  },
+  {
+   "id": "slaa-TU1653038639",
+   "program": "SLAA",
+   "name": "It's In The Book (Tucson)",
+   "days": [
+    0
+   ],
+   "start": "10:00",
+   "end": "11:00",
+   "zone": "America/Phoenix",
+   "link": "https://us02web.zoom.us/j/85006442578?pwd=eVlkbUxJWElCdW43ZWdmM0d3Y3lKUT09",
+   "meetingId": "85006442578",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-11"
+  },
+  {
+   "id": "slaa-TU1668525642",
+   "program": "SLAA",
+   "name": "S.L.A.A.\nMEN'S B.I.P.O.C. (BIPOC)",
+   "days": [
+    6
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/86250750876",
+   "meetingId": "86250750876",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "BIPOC,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1695309935",
+   "program": "SLAA",
+   "name": "LGBTQIA+ Inclusive Meeting (South Africa)",
+   "days": [
+    0
+   ],
+   "start": "19:00",
+   "end": "20:15",
+   "zone": "Africa/Johannesburg",
+   "link": "https://us02web.zoom.us/j/6374317197",
+   "meetingId": "6374317197",
+   "passcode": "slaa2021",
+   "access": null,
+   "who": null,
+   "focus": "LGBTQIA",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
+  },
+  {
+   "id": "slaa-TU1695329947",
+   "program": "SLAA",
+   "name": "Zoom SLAA HOW Meeting (Australia)",
+   "days": [
+    5
+   ],
+   "start": "06:30",
+   "end": "07:30",
+   "zone": "Australia/Sydney",
+   "link": "https://zoom.us/j/6691784246",
+   "meetingId": "6691784246",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-11-06",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1695332307",
+   "program": "SLAA",
+   "name": "Sydney ZOOM Morning Steps (Australia)",
+   "days": [
+    6
+   ],
+   "start": "09:30",
+   "end": "10:30",
+   "zone": "Australia/Sydney",
+   "link": "https://zoom.us/j/8476830748",
+   "meetingId": "8476830748",
+   "passcode": "688898",
+   "access": null,
+   "who": null,
+   "focus": "Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04"
+  },
+  {
+   "id": "slaa-TU1695336318",
+   "program": "SLAA",
+   "name": "NZ women's & non-binary only (New Zealand)",
+   "days": [
+    5
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "Pacific/Auckland",
+   "link": "https://us04web.zoom.us/j/9360355993?pwd=VK431GrLke1P6p6EFunxXVLT3Q0pIT.1",
+   "meetingId": "9360355993",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-06-07"
+  },
+  {
+   "id": "slaa-TU1695336895",
+   "program": "SLAA",
+   "name": "Wednesday ONLINE meeting (New Zealand)",
+   "days": [
+    3
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "Pacific/Auckland",
+   "link": "https://zoom.us/j/96197333201?pwd=e13DbUPgeJYXCSmhk7AqSwnMpb0Le5.1",
+   "meetingId": "96197333201",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-04-30"
+  },
+  {
+   "id": "slaa-TU1695337308",
+   "program": "SLAA",
+   "name": "Sunday ONLINE All Member Meeting (New Zealand)",
+   "days": [
+    0
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "Pacific/Auckland",
+   "link": "https://us06web.zoom.us/j/82578614548?pwd=UVRlZE84QkZpYVhZenV5RmFUc3lqQT09",
+   "meetingId": "82578614548",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
+  },
+  {
+   "id": "slaa-TU1712970080",
+   "program": "SLAA",
+   "name": "Monday Women & Non-binary Folks (Monterey)",
+   "days": [
+    1
+   ],
+   "start": "18:30",
+   "end": "19:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/9994568144",
+   "meetingId": "9994568144",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-05-04",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1712970523",
+   "program": "SLAA",
+   "name": "Monday Men’s (Monterey Bay)",
+   "days": [
+    1
+   ],
+   "start": "18:30",
+   "end": "19:45",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/5911748574?pwd=NE14SWpuM2JHUGw5d3BhaGw4Q3JUZz09",
+   "meetingId": "5911748574",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
+  },
+  {
+   "id": "slaa-TU1712971233",
+   "program": "SLAA",
+   "name": "Tuesday Recovery (Monterey Bay)",
    "days": [
     2
    ],
    "start": "18:30",
-   "end": null,
-   "zone": "Australia/Sydney",
-   "link": "https://us02web.zoom.us/j/81387365955?pwd=aiOHyNFSaPgIcxi2qpXfpobgcYI2YI.1",
-   "meetingId": "81387365955",
+   "end": "19:45",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/9994568144",
+   "meetingId": "9994568144",
    "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-10-24"
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19",
+   "passcodeListed": false
   },
   {
-   "id": "slaa-40041195",
+   "id": "slaa-TU1712972725",
    "program": "SLAA",
-   "name": "Men's Express Share Meeting",
+   "name": "Thursday Recovery Meeting (Monterey Bay)",
    "days": [
     4
    ],
-   "start": "19:00",
-   "end": null,
-   "zone": "Australia/Sydney",
-   "link": "https://us02web.zoom.us/j/81387365955?pwd=aiOHyNFSaPgIcxi2qpXfpobgcYI2YI.1",
-   "meetingId": "81387365955",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-01-03"
-  },
-  {
-   "id": "slaa-40041210",
-   "program": "SLAA",
-   "name": "Challenging Anorexia Together (C.A.T.)",
-   "days": [
-    3
-   ],
-   "start": "19:00",
-   "end": null,
+   "start": "18:30",
+   "end": "19:45",
    "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/89915120996?pwd=fzaJ0rsdyBF6Hjz2WAFU1SFgyOog3a.1",
-   "meetingId": "89915120996",
+   "link": "https://us02web.zoom.us/j/9994568144",
+   "meetingId": "9994568144",
    "passcode": null,
-   "access": "closed",
+   "access": null,
    "who": null,
-   "focus": "Anorexia Focus (AF), Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-09-03"
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05",
+   "passcodeListed": false
   },
   {
-   "id": "slaa-40041220",
+   "id": "slaa-TU1712973405",
    "program": "SLAA",
-   "name": "Warm & Inclusive Recoverers",
+   "name": "Sunday Meditation (Monterey Bay)",
+   "days": [
+    0
+   ],
+   "start": "17:00",
+   "end": "18:15",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/9994568144",
+   "meetingId": "9994568144",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1712979715",
+   "program": "SLAA",
+   "name": "30 Minute Meditation Meeting (International)",
    "days": [
     6
    ],
-   "start": "08:30",
-   "end": null,
+   "start": "08:00",
+   "end": "08:30",
    "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/86345361466?pwd=RjB0T1E2TXZqYXk2Y0JlQXpRQUVZZz09",
-   "meetingId": "86345361466",
+   "link": "https://us04web.zoom.us/j/2103450976?pwd=KzRqOXJQczN6U3EyWlFhNGo2RS9tdz09",
+   "meetingId": "2103450976",
    "passcode": null,
-   "access": "closed",
+   "access": null,
    "who": null,
-   "focus": "Getting Current (GC), Lesbian/Gay/Bisexual/Transgender (LGBT), Men and Women Welcome (MW), Newcomers Meeting (NC), People of Color (PC), Speaker (S), Step Study (SS), Topic Discussion (TD), Tradition Study (TS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-12-08"
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
   },
   {
-   "id": "slaa-40041222",
+   "id": "slaa-TU1712980517",
    "program": "SLAA",
-   "name": "Brothers, Sisters & Siblings in Recovery",
+   "name": "11th Step in Action",
    "days": [
     0,
-    1,
-    2,
-    3,
-    4,
-    5,
     6
    ],
-   "start": "12:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/85070502437?pwd=Tkx3cEdwUVBzWmxBOVl0a0tzODJDZz09",
-   "meetingId": "85070502437",
+   "start": "08:00",
+   "end": "08:30",
+   "zone": "America/New_York",
+   "link": "https://us04web.zoom.us/j/2103450976?pwd=KzRqOXJQczN6U3EyWlFhNGo2RS9tdz09",
+   "meetingId": "2103450976",
    "passcode": null,
-   "access": "closed",
+   "access": null,
    "who": null,
-   "focus": "Book Study (BS), Getting Current (GC), Healthy Relationships Focus (HR), Lesbian/Gay/Bisexual/Transgender (LGBT), Men and Women Welcome (MW), Multiple Addictions (MA), Newcomers Meeting (NC), Speaker (S), Topic Discussion (TD), Varied Format (VF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-11-20"
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-06-07"
   },
   {
-   "id": "slaa-40041230",
+   "id": "slaa-TU1716788401",
    "program": "SLAA",
-   "name": "Healthy Sexual Eroticism",
+   "name": "Developing Healthy Relationships (TBA)",
+   "days": [
+    0
+   ],
+   "start": "13:00",
+   "end": "14:00",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/86921449517?pwd=aE43QkRyY0VOQU5MNEhONTJSZ0dxUT09",
+   "meetingId": "86921449517",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
+  },
+  {
+   "id": "slaa-TU1719202717",
+   "program": "SLAA",
+   "name": "Saturday HOW Meeting (South Africa)",
+   "days": [
+    6
+   ],
+   "start": "18:00",
+   "end": "19:30",
+   "zone": "Australia/Brisbane",
+   "link": "https://us02web.zoom.us/j/6374317197",
+   "meetingId": "6374317197",
+   "passcode": "slaa2021",
+   "access": null,
+   "who": null,
+   "focus": "HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-04"
+  },
+  {
+   "id": "slaa-TU1729808715",
+   "program": "SLAA",
+   "name": "Anorexia (Canberra AUS)",
    "days": [
     2
    ],
-   "start": "04:30",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us06web.zoom.us/j/85279926961?pwd=Kl9OFuFd1pXYZa5NWgMmvjW08jDdpz.1",
-   "meetingId": "85279926961",
-   "passcode": null,
-   "access": "closed",
+   "start": "18:30",
+   "end": "19:40",
+   "zone": "Australia/Sydney",
+   "link": "https://us04web.zoom.us/j/85210280059",
+   "meetingId": "85210280059",
+   "passcode": "Augustine1",
+   "access": null,
    "who": null,
-   "focus": "Healthy Relationships Focus (HR)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-03-31"
+   "focus": "Anorexia Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19"
   },
   {
-   "id": "slaa-40041310",
+   "id": "slaa-TU1741221385",
    "program": "SLAA",
-   "name": "Dragons to Slay: A Study Group for Fantasy Addicts",
+   "name": "Sunday Nightcap SLAA Meeting",
+   "days": [
+    0
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/76309981534?pwd=QXN4SEpXZ0hCU0FLeFhWVld6bzIvQT09",
+   "meetingId": "76309981534",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-11-17"
+  },
+  {
+   "id": "slaa-TU1741224327",
+   "program": "SLAA",
+   "name": "State of Grace Meeting (South Africa)",
+   "days": [
+    5
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "Africa/Johannesburg",
+   "link": "https://us02web.zoom.us/j/6374317197",
+   "meetingId": "6374317197",
+   "passcode": "slaa2021",
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1741231354",
+   "program": "SLAA",
+   "name": "Weekly Wanganui NZ SLAA Meeting (International)",
+   "days": [
+    5
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "Pacific/Auckland",
+   "link": "https://zoom.us/j/93127234420?pwd=7A5QLrprmNpyaaTE0MLJbKdWaQMGyb.1",
+   "meetingId": "93127234420",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04"
+  },
+  {
+   "id": "slaa-TU1744094860",
+   "program": "SLAA",
+   "name": "S.L.A.A. Men's Meeting (Allentown, PA Men's Meeting [GDVI])",
    "days": [
     1
    ],
-   "start": "12:00",
-   "end": null,
+   "start": "13:00",
+   "end": "14:00",
    "zone": "America/New_York",
-   "link": "https://us04web.zoom.us/j/74787841294?pwd=fgNNr8PcU73p01QmojHpcXuvUJAn2a.1",
-   "meetingId": "74787841294",
+   "link": "https://us04web.zoom.us/j/84165032814",
+   "meetingId": "84165032814",
    "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Fantasy (FAN), Step Study (SS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-12-10"
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21",
+   "passcodeListed": false
   },
   {
-   "id": "slaa-40041313",
+   "id": "slaa-TU1745916921",
    "program": "SLAA",
-   "name": "Christians in SLAA",
+   "name": "Men’s Literature and Journaling (International)",
    "days": [
-    2
+    6
    ],
-   "start": "07:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/85056657072?pwd=bQ2kW3R266aWCBerkvQlsFfLlwd16F.1",
-   "meetingId": "85056657072",
+   "start": "06:00",
+   "end": "07:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/87343890963?pwd=qHThRbRVgcsIIgWLTFr2dLuhzvFoTB.1",
+   "meetingId": "87343890963",
    "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-06-13"
+   "access": null,
+   "who": "men",
+   "focus": "Book/Literature Study,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-07-16"
   },
   {
-   "id": "slaa-40041320",
+   "id": "slaa-TU1759605245",
    "program": "SLAA",
-   "name": "SLAA Trailblazers",
+   "name": "Wyomissing Hybrid Meeting (GDVI)",
    "days": [
-    0,
+    0
+   ],
+   "start": "18:30",
+   "end": "19:30",
+   "zone": "America/New_York",
+   "link": "https://www.zoom.us/j/132970284",
+   "meetingId": "132970284",
+   "passcode": "augustsun",
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1759605487",
+   "program": "SLAA",
+   "name": "Virtual S.L.A.A. Meeting (GDVI Bryn Mawr) (Bryn Mawr, PA Virtual Meeting)",
+   "days": [
+    0
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/New_York",
+   "link": "https://us06web.zoom.us/j/4607573084",
+   "meetingId": "4607573084",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1764549675",
+   "program": "SLAA",
+   "name": "Saturday Decatur (Decatur GA USA)",
+   "days": [
+    6
+   ],
+   "start": "09:30",
+   "end": "11:00",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/84390859972?pwd=TlNLZlRFSjcrZ3Jsamc4SjJDU2Y2QT09",
+   "meetingId": "84390859972",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-16"
+  },
+  {
+   "id": "slaa-TU1770149796",
+   "program": "SLAA",
+   "name": "SLAA Trailblazers Anorexia CAMERA ON (UK)",
+   "days": [
     4
    ],
    "start": "20:00",
-   "end": null,
+   "end": "21:00",
    "zone": "Europe/London",
-   "link": "https://us06web.zoom.us/j/633543389?pwd=dTVreXJLQXFzdVNrTUp0aVpZUzdJUT09",
+   "link": "https://zoom.us/j/633543389?pwd=dTVreXJLQXFzdVNrTUp0aVpZUzdJUT09",
    "meetingId": "633543389",
    "passcode": null,
-   "access": "closed",
+   "access": null,
    "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-07-15"
+   "focus": "Anorexia Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
   },
   {
-   "id": "slaa-40041324",
+   "id": "slaa-TU1774689481",
    "program": "SLAA",
-   "name": "SLAA Step 11 Group Meditation Daily 7:05 AM ET",
+   "name": "Romantic Obsession, Fantasy, and Intrigue",
+   "days": [
+    5
+   ],
+   "start": "17:00",
+   "end": "18:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/97640605037",
+   "meetingId": "97640605037",
+   "passcode": "serenity",
+   "access": null,
+   "who": null,
+   "focus": "Fantasy",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04"
+  },
+  {
+   "id": "slaa-TU1791370404",
+   "program": "SLAA",
+   "name": "Hope and Recovery (Montreal)",
+   "days": [
+    2
+   ],
+   "start": "12:30",
+   "end": "13:30",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/9622282993?pwd=ZHg3dy8xNm5KbEZZVHR2V1RhK3hldz0",
+   "meetingId": "9622282993",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Book/Literature Study,Newcomer Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-06-04"
+  },
+  {
+   "id": "slaa-TU1793822400",
+   "program": "SLAA",
+   "name": "Serenity Now Please (Ontario CA)",
+   "days": [
+    0
+   ],
+   "start": "17:00",
+   "end": "18:00",
+   "zone": "America/New_York",
+   "link": "https://us06web.zoom.us/j/88136420099?pwd=NCohaQavtE8AM20WjBohVuXAETkspm.1",
+   "meetingId": "88136420099",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Book/Literature Study,Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-12-11"
+  },
+  {
+   "id": "slaa-TU1797500533",
+   "program": "SLAA",
+   "name": "Step Minus One (Australia)",
+   "days": [
+    6
+   ],
+   "start": "09:00",
+   "end": "10:00",
+   "zone": "Australia/Sydney",
+   "link": "https://us02web.zoom.us/j/81556985540?pwd=ld3baa7sT5CcptbOdONO3i7SMzskGi.1",
+   "meetingId": "81556985540",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Neurodivergent",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-08"
+  },
+  {
+   "id": "slaa-TU1804227752",
+   "program": "SLAA",
+   "name": "Great Start, All Welcome S.L.A.A Meeting (GDVI)",
    "days": [
     0,
     1,
     2,
     3,
     4,
-    5,
-    6
+    5
    ],
-   "start": "07:00",
-   "end": null,
+   "start": "06:30",
+   "end": "07:30",
    "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/110974287?pwd=8iLBqigeCMxQDFfrFJvXXwG329x1H8.1",
-   "meetingId": "110974287",
+   "link": "https://us02web.zoom.us/j/9669099689",
+   "meetingId": "9669099689",
    "passcode": null,
-   "access": "open",
+   "access": null,
    "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-25"
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-03",
+   "passcodeListed": false
   },
   {
-   "id": "slaa-40041331",
+   "id": "slaa-TU1808062743",
    "program": "SLAA",
-   "name": "Primary Purpose Group of S.L.A.A.",
+   "name": "Queer Folk and Friends",
+   "days": [
+    0
+   ],
+   "start": "19:00",
+   "end": "20:15",
+   "zone": "America/New_York",
+   "link": "https://us06web.zoom.us/j/89331986745",
+   "meetingId": "89331986745",
+   "passcode": "TopLines",
+   "access": null,
+   "who": null,
+   "focus": "LGBTQIA",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-04-04"
+  },
+  {
+   "id": "slaa-TU1813718884",
+   "program": "SLAA",
+   "name": "Tuesday Topic Meeting S.L.A.A. South Africa",
+   "days": [
+    2
+   ],
+   "start": "11:00",
+   "end": "12:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/6374317197",
+   "meetingId": "6374317197",
+   "passcode": "slaa2021",
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1821632551",
+   "program": "SLAA",
+   "name": "SLAA New Literature Study (Tucson)",
+   "days": [
+    2
+   ],
+   "start": "13:30",
+   "end": "14:30",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/87419671188",
+   "meetingId": "87419671188",
+   "passcode": "311933",
+   "access": null,
+   "who": null,
+   "focus": "Book/Literature Study",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-02-05"
+  },
+  {
+   "id": "slaa-TU1825964011",
+   "program": "SLAA",
+   "name": "UK/SLAA HOW Dating/Healthy Relationships CAM ON (UK)",
+   "days": [
+    0
+   ],
+   "start": "10:45",
+   "end": "11:45",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/9977403410?pwd=ucZi0OXFxVX3DbGTl0ghR8magSd9j1.1",
+   "meetingId": "9977403410",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "HOW,Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
+  },
+  {
+   "id": "slaa-TU1825990101",
+   "program": "SLAA",
+   "name": "Mens SLAA HOW Concept (Australia)",
+   "days": [
+    0
+   ],
+   "start": "06:30",
+   "end": "07:30",
+   "zone": "Australia/Sydney",
+   "link": "https://zoom.us/j/6691784246",
+   "meetingId": "6691784246",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "HOW,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1825995394",
+   "program": "SLAA",
+   "name": "Men's Slaahowzers Meeting (UK)",
+   "days": [
+    0
+   ],
+   "start": "10:00",
+   "end": "11:30",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/87213011302?pwd=L3JqaXo4TFNSeERVNG14U3NoRTVvUT09",
+   "meetingId": "87213011302",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "HOW,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
+  },
+  {
+   "id": "slaa-TU1825995987",
+   "program": "SLAA",
+   "name": "Men's Wednesday Slaahowzer's (UK)",
    "days": [
     3
    ],
    "start": "19:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/83703733806?pwd=fYboGIwvaIxwkNxoFfH8zgpRTfnLc6.1",
-   "meetingId": "83703733806",
+   "end": "20:30",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/89842642274?pwd=VjkxQndqbGtFN1R6TVl2K1ExODV2UT09",
+   "meetingId": "89842642274",
    "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Book Study (BS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-10-08"
+   "access": null,
+   "who": "men",
+   "focus": "HOW,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-18"
   },
   {
-   "id": "slaa-40041335",
+   "id": "slaa-TU1825997762",
    "program": "SLAA",
-   "name": "Just for Tuesday",
+   "name": "SLAA HOW Anorexia Focus (UK)",
+   "days": [
+    5
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/85737834767",
+   "meetingId": "85737834767",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting,HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1826204396",
+   "program": "SLAA",
+   "name": "Tuesday 7.00PM SLAA HOW Zoom meeting (formerly Waterloo) *cam on*",
    "days": [
     2
    ],
    "start": "19:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/893324836",
-   "meetingId": "893324836",
-   "passcode": "powerless",
-   "access": "closed",
+   "end": "20:00",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/82325672015",
+   "meetingId": "82325672015",
+   "passcode": null,
+   "access": null,
    "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-08-27"
+   "focus": "HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-06-26",
+   "passcodeListed": false
   },
   {
-   "id": "slaa-40041353",
+   "id": "slaa-TU1826214750",
    "program": "SLAA",
-   "name": "SLAA How Basic Meeting",
+   "name": "Camera-ON Hinde Street HOW (UK)",
+   "days": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "start": "11:30",
+   "end": "12:30",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/86961032719?pwd=N2FoUC9COVpUc21YbjJsVy9QSUM5dz09",
+   "meetingId": "86961032719",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-15"
+  },
+  {
+   "id": "slaa-TU1828350320",
+   "program": "SLAA",
+   "name": "How it Works (Seattle)",
+   "days": [
+    1
+   ],
+   "start": "06:30",
+   "end": "07:45",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/87957768172?pwd=MWNINHN4emlydmwxcW1LVG9nK0U0Zz09",
+   "meetingId": "87957768172",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-06-25"
+  },
+  {
+   "id": "slaa-TU1828353719",
+   "program": "SLAA",
+   "name": "Wow it works (Seattle)",
+   "days": [
+    4
+   ],
+   "start": "06:30",
+   "end": "07:45",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/84011888502?pwd=SzczWnFzZ0drZS9XdWJhUVdYOHlxUT09",
+   "meetingId": "84011888502",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04"
+  },
+  {
+   "id": "slaa-TU1838536992",
+   "program": "SLAA",
+   "name": "Not Ready for Nine-time Men's Meeting (Houston)",
    "days": [
     6
    ],
-   "start": "07:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://zoom.us/j/84784458021",
-   "meetingId": "84784458021",
-   "passcode": "513269",
-   "access": "closed",
-   "who": null,
-   "focus": "H.O.W. Meeting (HOW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-07-28"
+   "start": "10:35",
+   "end": "11:35",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/659266989?pwd=b3Bob1FxMUs3Q2IxQ1pCT3BCcDFQdz09",
+   "meetingId": "659266989",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
   },
   {
-   "id": "slaa-40041378",
+   "id": "slaa-TU1838546026",
    "program": "SLAA",
-   "name": "JOURNEY THROUGH THE STEPS & TRADITIONS",
+   "name": "Men's Beginner's Focus on Steps 1-2-3 (Houston)",
+   "days": [
+    5
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/86038440976",
+   "meetingId": "86038440976",
+   "passcode": "444555",
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting,Newcomer Meeting,Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-04-11"
+  },
+  {
+   "id": "slaa-TU1838633132",
+   "program": "SLAA",
+   "name": "Healthy Connections (Focus On Healthy Relationships) (San Francisco)",
+   "days": [
+    3
+   ],
+   "start": "12:00",
+   "end": "13:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/151456784?pwd=UVpScFNNUDNNRjRoRTl0dllXMDVDdz09",
+   "meetingId": "151456784",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting,Book/Literature Study,Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-18"
+  },
+  {
+   "id": "slaa-TU1843454508",
+   "program": "SLAA",
+   "name": "Journey Through the Steps and Traditions (International)",
    "days": [
     6
    ],
    "start": "19:00",
-   "end": null,
+   "end": "20:00",
    "zone": "America/Los_Angeles",
    "link": "https://zoom.us/j/88073875619",
    "meetingId": "88073875619",
    "passcode": "493989",
-   "access": "closed",
+   "access": null,
    "who": null,
-   "focus": "",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-02-11"
+   "focus": "Book/Literature Study,Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
   },
   {
-   "id": "slaa-40041385",
+   "id": "slaa-TU1843479802",
    "program": "SLAA",
-   "name": "Daily 10th Step",
+   "name": "SLAA Trailblazers (UK)",
+   "days": [
+    0
+   ],
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "Europe/London",
+   "link": "https://zoom.us/j/633543389",
+   "meetingId": "633543389",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-05-09",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1845004571",
+   "program": "SLAA",
+   "name": "Tuesday ONLINE meeting (NZ)",
+   "days": [
+    2
+   ],
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "Pacific/Auckland",
+   "link": "https://us06web.zoom.us/j/88055609388?pwd=SxHYPI9TZFgcoVWqh8JqnmRU3YnzV6.1",
+   "meetingId": "88055609388",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-03-16"
+  },
+  {
+   "id": "slaa-TU1845012858",
+   "program": "SLAA",
+   "name": "SLAA HOW Serenity (HOW Members)",
+   "days": [
+    6
+   ],
+   "start": "10:00",
+   "end": "11:00",
+   "zone": "Australia/Sydney",
+   "link": "https://zoom.us/j/92311145982",
+   "meetingId": "92311145982",
+   "passcode": "306341",
+   "access": null,
+   "who": null,
+   "focus": "Book/Literature Study,HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04"
+  },
+  {
+   "id": "slaa-TU1845013708",
+   "program": "SLAA",
+   "name": "Men's Time to Recover (Australia)",
+   "days": [
+    0
+   ],
+   "start": "18:30",
+   "end": "19:30",
+   "zone": "Australia/Sydney",
+   "link": "https://zoom.us/j/82897908856",
+   "meetingId": "82897908856",
+   "passcode": "911024",
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
+  },
+  {
+   "id": "slaa-TU1848303215",
+   "program": "SLAA",
+   "name": "Women's Meeting (Houston)",
+   "days": [
+    0
+   ],
+   "start": "14:30",
+   "end": "15:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/85943765328",
+   "meetingId": "85943765328",
+   "passcode": "333000",
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-20"
+  },
+  {
+   "id": "slaa-TU1848307044",
+   "program": "SLAA",
+   "name": "Step Study on Anorexia and avoidance behavior.",
+   "days": [
+    0
+   ],
+   "start": "17:00",
+   "end": "18:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/85025885921",
+   "meetingId": "85025885921",
+   "passcode": "267868",
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting,Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1856480014",
+   "program": "SLAA",
+   "name": "Mens Slaahowzers (UK)",
+   "days": [
+    5
+   ],
+   "start": "11:00",
+   "end": "12:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/85136261604?pwd=Y1NnbXJwbkxDNWFYUGlJQVpjUXhPZz09",
+   "meetingId": "85136261604",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "HOW,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04"
+  },
+  {
+   "id": "slaa-TU1856486470",
+   "program": "SLAA",
+   "name": "Available to Ourselves (International)",
+   "days": [
+    2
+   ],
+   "start": "15:45",
+   "end": "17:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/83771638783",
+   "meetingId": "83771638783",
+   "passcode": "serenity",
+   "access": null,
+   "who": null,
+   "focus": "LGBTQIA",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-10-06"
+  },
+  {
+   "id": "slaa-TU1856520293",
+   "program": "SLAA",
+   "name": "LGBTQIA+ Anorexia Tools of Recovery (Australia)",
+   "days": [
+    0
+   ],
+   "start": "11:00",
+   "end": "12:00",
+   "zone": "Australia/Sydney",
+   "link": "https://us02web.zoom.us/j/86877464818",
+   "meetingId": "86877464818",
+   "passcode": "queersafe",
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting,LGBTQIA",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-08-22"
+  },
+  {
+   "id": "slaa-TU1860561182",
+   "program": "SLAA",
+   "name": "Womens Discussion Group (Houston)",
+   "days": [
+    1
+   ],
+   "start": "18:30",
+   "end": "19:30",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/87034667975",
+   "meetingId": "87034667975",
+   "passcode": "123076",
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19"
+  },
+  {
+   "id": "slaa-TU1860561860",
+   "program": "SLAA",
+   "name": "Monday Night Mens (Houston)",
+   "days": [
+    1
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Chicago",
+   "link": "https://us04web.zoom.us/j/153326668",
+   "meetingId": "153326668",
+   "passcode": "521303",
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19"
+  },
+  {
+   "id": "slaa-TU1860563069",
+   "program": "SLAA",
+   "name": "Mens Writing meeting",
+   "days": [
+    2
+   ],
+   "start": "06:30",
+   "end": "07:30",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/88690419751?pwd=SmpqZzlZaVVwVHlBbGo5M3VBOWVNQT09",
+   "meetingId": "88690419751",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1860564784",
+   "program": "SLAA",
+   "name": "SLAA Book Study Houston",
+   "days": [
+    2
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/83399378134?pwd=Y3U4RE5IVStOKzNWc2JHMWNFd3JOdz09",
+   "meetingId": "83399378134",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Book/Literature Study,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-11-19"
+  },
+  {
+   "id": "slaa-TU1860856945",
+   "program": "SLAA",
+   "name": "Men's Only: A State of Grace (Houston)",
+   "days": [
+    3
+   ],
+   "start": "06:30",
+   "end": "07:30",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/3565233724",
+   "meetingId": "3565233724",
+   "passcode": "12192003",
+   "access": null,
+   "who": "men",
+   "focus": "Meditation Meeting,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-12-17"
+  },
+  {
+   "id": "slaa-TU1860860791",
+   "program": "SLAA",
+   "name": "Womens Discussion (Houston)",
+   "days": [
+    3
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/89748646101?pwd=bWVGSDdVamNnaTBDdVV4OURORndodz09",
+   "meetingId": "89748646101",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Newcomer Meeting,Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1860867657",
+   "program": "SLAA",
+   "name": "Men's Discussion Group - State of Grace/Welcoming Newcomers (Houston)",
+   "days": [
+    4
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/919127353?pwd=V2lVdTVuanNNQk03MFN0allhK1V1UT09",
+   "meetingId": "919127353",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Meditation Meeting,Men's Meeting,Newcomer Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-08-08"
+  },
+  {
+   "id": "slaa-TU1860868978",
+   "program": "SLAA",
+   "name": "Mens Meditation & Discussion (Houston)",
+   "days": [
+    5
+   ],
+   "start": "06:30",
+   "end": "07:30",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/86864227224",
+   "meetingId": "86864227224",
+   "passcode": "850348",
+   "access": null,
+   "who": "men",
+   "focus": "Meditation Meeting,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04"
+  },
+  {
+   "id": "slaa-TU1860870569",
+   "program": "SLAA",
+   "name": "Mens Discussion Meeting (Houston)",
+   "days": [
+    5
+   ],
+   "start": "12:15",
+   "end": "13:15",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/920009526?pwd=SXRRMEhxRDd3L3pkOHVkZFRQQ3FwZz09.",
+   "meetingId": "920009526",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04"
+  },
+  {
+   "id": "slaa-TU1860871102",
+   "program": "SLAA",
+   "name": "Sober Sisters Discussion (Houston)",
+   "days": [
+    5
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/84348573398",
+   "meetingId": "84348573398",
+   "passcode": "030390",
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04"
+  },
+  {
+   "id": "slaa-TU1860872358",
+   "program": "SLAA",
+   "name": "Mens Discussion (Houston)",
+   "days": [
+    6
+   ],
+   "start": "09:00",
+   "end": "10:00",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/756930575",
+   "meetingId": "756930575",
+   "passcode": "984499",
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1860875214",
+   "program": "SLAA",
+   "name": "Mens Discussion (Houston)",
+   "days": [
+    6
+   ],
+   "start": "17:30",
+   "end": "18:30",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/81160150209?pwd=RUxFSzVMVCs1cVozWnBvMmJVMEdIUT09",
+   "meetingId": "81160150209",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1863185252",
+   "program": "SLAA",
+   "name": "SLAA Freedom and Hope (International)",
+   "days": [
+    1
+   ],
+   "start": "17:00",
+   "end": "18:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/81403719996?pwd=C2IBE0QjAtr85JbarnYfKQ0fCixQQN.1",
+   "meetingId": "81403719996",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Newcomer Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19"
+  },
+  {
+   "id": "slaa-TU1864408956",
+   "program": "SLAA",
+   "name": "Step 11 Group Meditation (NY)",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": "04:00",
+   "end": "05:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/110974287?pwd=8iLBqigeCMxQDFfrFJvXXwG329x1H8.1",
+   "meetingId": "110974287",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-05-10"
+  },
+  {
+   "id": "slaa-TU1869281568",
+   "program": "SLAA",
+   "name": "Thursday Anorexia (NZ)",
+   "days": [
+    4
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "Pacific/Auckland",
+   "link": "https://zoom.us/j/99764740687?pwd=0xIxysGN3iSoY1achpOOCoTPq10vY1.1",
+   "meetingId": "99764740687",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-23"
+  },
+  {
+   "id": "slaa-TU1876652113",
+   "program": "SLAA",
+   "name": "Tuesday Healthy Relationships (Houston Meeting # 101, Monday From 12:15pm-to-1:15pm Central Time)",
+   "days": [
+    2
+   ],
+   "start": "12:15",
+   "end": "13:15",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/86576266522",
+   "meetingId": "86576266522",
+   "passcode": "888666",
+   "access": null,
+   "who": null,
+   "focus": "Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1880803446",
+   "program": "SLAA",
+   "name": "Spiritual Diversity SLAA (BIPOC ONLY)",
+   "days": [
+    0
+   ],
+   "start": "09:00",
+   "end": "10:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/74778563235?pwd=aFFhTFpxc1M5dVhlU3Q1SWtOYkFWZz09",
+   "meetingId": "74778563235",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "BIPOC",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-05-16"
+  },
+  {
+   "id": "slaa-TU1882022638",
+   "program": "SLAA",
+   "name": "Womxn Zooooming Toward Recovery (Seattle)",
+   "days": [
+    1
+   ],
+   "start": "18:00",
+   "end": "19:15",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/89117830978",
+   "meetingId": "89117830978",
+   "passcode": "364655",
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19"
+  },
+  {
+   "id": "slaa-TU1882023591",
+   "program": "SLAA",
+   "name": "Release Unto Hope (Seattle)",
+   "days": [
+    6
+   ],
+   "start": "09:00",
+   "end": "10:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/86755488473",
+   "meetingId": "86755488473",
+   "passcode": "368625",
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
+  },
+  {
+   "id": "slaa-TU1900348980",
+   "program": "SLAA",
+   "name": "Women in Committed Relationships (All welcome)",
+   "days": [
+    4
+   ],
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "Europe/Berlin",
+   "link": "https://us02web.zoom.us/j/86887753698?pwd=b9l7aiz7oile4B44w7pAa7dmfCHErx.1",
+   "meetingId": "86887753698",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Special Interest Group,Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-04-09"
+  },
+  {
+   "id": "slaa-TU1904647471",
+   "program": "SLAA",
+   "name": "Monday Morning Suburban West (Chicago)",
+   "days": [
+    1
+   ],
+   "start": "09:00",
+   "end": "10:00",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/880610959",
+   "meetingId": "880610959",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-09-11",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1904648925",
+   "program": "SLAA",
+   "name": "Monday Night Naperville (Chicago)",
+   "days": [
+    1
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Chicago",
+   "link": "https://us06web.zoom.us/j/84395936083?pwd=bXJVN3plWTd4VGUyVXNoYU8vR2w3Zz09",
+   "meetingId": "84395936083",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-14"
+  },
+  {
+   "id": "slaa-TU1904650715",
+   "program": "SLAA",
+   "name": "Lutheran General Hospital (Chicago)",
+   "days": [
+    1
+   ],
+   "start": "19:15",
+   "end": "20:00",
+   "zone": "America/Chicago",
+   "link": "https://us05web.zoom.us/j/83377065958?pwd=UUV0QmZUVDNLYTRGd2Y0L0VwQWdtQT09",
+   "meetingId": "83377065958",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-10-21"
+  },
+  {
+   "id": "slaa-TU1904665474",
+   "program": "SLAA",
+   "name": "Thursday Night Naperville (Chicago)",
+   "days": [
+    4
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Chicago",
+   "link": "https://us06web.zoom.us/j/84395936083?pwd=bXJVN3plWTd4VGUyVXNoYU8vR2w3Zz09",
+   "meetingId": "84395936083",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting,Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1904667207",
+   "program": "SLAA",
+   "name": "Friday Morning Suburban West (Chicago)",
+   "days": [
+    5
+   ],
+   "start": "09:00",
+   "end": "10:00",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/880610959",
+   "meetingId": "880610959",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1904670548",
+   "program": "SLAA",
+   "name": "Friday Evening Suburban West (Chicago)",
+   "days": [
+    5
+   ],
+   "start": "17:30",
+   "end": "18:30",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/120893937",
+   "meetingId": "120893937",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-04",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1904681721",
+   "program": "SLAA",
+   "name": "Sunday Night Women’s Meeting (Chicago)",
+   "days": [
+    0
+   ],
+   "start": "17:30",
+   "end": "18:30",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/2120500893",
+   "meetingId": "2120500893",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-16",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1904687382",
+   "program": "SLAA",
+   "name": "Thursday Night (San Diego)",
+   "days": [
+    4
+   ],
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/88918906389?pwd=NWYwU3hXSERzNWF5OTVRY3Y3VHBTdz09",
+   "meetingId": "88918906389",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-08"
+  },
+  {
+   "id": "slaa-TU1904704436",
+   "program": "SLAA",
+   "name": "Men’s Basic Text & Speaker Meeting",
+   "days": [
+    3
+   ],
+   "start": "20:00",
+   "end": "21:15",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/86397645337?pwd=OWZqWnFCdkRxYTNmQmFoVTZqUG5xZz09",
+   "meetingId": "86397645337",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Book/Literature Study,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1904705319",
+   "program": "SLAA",
+   "name": "Focus On Anorexia: All Welcome! (San Francisco)",
+   "days": [
+    4
+   ],
+   "start": "19:30",
+   "end": "20:45",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/88691371688?pwd=MWowRE1yZ0hXWVIzbDNTWC83MHZDUT09",
+   "meetingId": "88691371688",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-08"
+  },
+  {
+   "id": "slaa-TU1904706341",
+   "program": "SLAA",
+   "name": "Healthy Fun & Adventure (San Francisco)",
+   "days": [
+    5
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/88059783225?pwd=TUFwSHdmczRoRy83djZFcTNvMGVsdz09",
+   "meetingId": "88059783225",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-18"
+  },
+  {
+   "id": "slaa-TU1904715808",
+   "program": "SLAA",
+   "name": "We do this Together Aberdeen (Seattle)",
+   "days": [
+    6
+   ],
+   "start": "09:00",
+   "end": "10:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/85411797224?pwd=OEJjUGpUczBhREJwRDhhR0RuRVZ5Zz09",
+   "meetingId": "85411797224",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-05"
+  },
+  {
+   "id": "slaa-TU1910426446",
+   "program": "SLAA",
+   "name": "SLAA-HOW Basic Virtual Meeting (International)",
+   "days": [
+    6
+   ],
+   "start": "07:00",
+   "end": "08:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/84784458021?pwd=bHNQZ2VwRjF4eVNob1BuUjB6ajZBZz09",
+   "meetingId": "84784458021",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1914226160",
+   "program": "SLAA",
+   "name": "Another Men's Meeting (UK)",
+   "days": [
+    1,
+    3,
+    5
+   ],
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/4977698201?pwd=0ghb3j0v2WYSaAzQ86A94RUaauJ51Q.1",
+   "meetingId": "4977698201",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-19"
+  },
+  {
+   "id": "slaa-TU1915142940",
+   "program": "SLAA",
+   "name": "God of Our Understanding Meeting (GDVI)",
+   "days": [
+    0
+   ],
+   "start": "10:00",
+   "end": "11:00",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/82752327280?pwd=cjaVZ2wwLnYmPywh8aQTnGyMvuDKFS.1",
+   "meetingId": "82752327280",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1915174365",
+   "program": "SLAA",
+   "name": "Honesty and Humility (Ontario)",
+   "days": [
+    0
+   ],
+   "start": "17:00",
+   "end": "18:00",
+   "zone": "America/New_York",
+   "link": "https://us06web.zoom.us/j/86430202323?pwd=Yrgm2qQ7UsRz7wD0SrG2d4txh7kSBo.1",
+   "meetingId": "86430202323",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-08-17"
+  },
+  {
+   "id": "slaa-TU1917559167",
+   "program": "SLAA",
+   "name": "Open Men’s Meeting (San Francisco)",
+   "days": [
+    6
+   ],
+   "start": "08:00",
+   "end": "09:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/85980497255",
+   "meetingId": "85980497255",
+   "passcode": "328236",
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-07-18"
+  },
+  {
+   "id": "slaa-TU1917800233",
+   "program": "SLAA",
+   "name": "Open Recovery Writing Meeting (San Francisco)",
+   "days": [
+    3
+   ],
+   "start": "07:00",
+   "end": "08:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/86724219848?pwd=Wkc2b2dpU1liRi9ZMG1vcmYvdytBZz09",
+   "meetingId": "86724219848",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1917801356",
+   "program": "SLAA",
+   "name": "12 & 12 Gratitude (Berkley)",
+   "days": [
+    3
+   ],
+   "start": "07:30",
+   "end": "08:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/87064710004?pwd=dVZudzZBTTd1QU9KRW5CdWIxYndTQT09",
+   "meetingId": "87064710004",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting,Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1918226740",
+   "program": "SLAA",
+   "name": "Men In the Solution (East Bay)",
+   "days": [
+    2
+   ],
+   "start": "07:30",
+   "end": "08:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/83794255879?pwd=YXBHd2pUQkVITVYwQVdDbXFFbHpCZz09",
+   "meetingId": "83794255879",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1923465133",
+   "program": "SLAA",
+   "name": "Sobriety First Fellowship (Seattle)",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": "12:00",
+   "end": "13:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/81301287403",
+   "meetingId": "81301287403",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-08-08",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1927939078",
+   "program": "SLAA",
+   "name": "Gay/Queer Men of Color (USA)",
+   "days": [
+    0
+   ],
+   "start": "16:00",
+   "end": "17:00",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/84469398777?pwd=dThSNmhSZmZqN2pRNU5ZWklBRHhUdz09",
+   "meetingId": "84469398777",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "BIPOC,LGBTQIA,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1928682973",
+   "program": "SLAA",
+   "name": "Cam on SLAA HOW Mayfair (UK)",
+   "days": [
+    1
+   ],
+   "start": "08:00",
+   "end": "09:00",
+   "zone": "Europe/London",
+   "link": "https://us05web.zoom.us/j/86240502715?pwd=IsVIlNsUh60OlTN9CH2POapL3nUr2r.1",
+   "meetingId": "86240502715",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-11-12"
+  },
+  {
+   "id": "slaa-TU1934702116",
+   "program": "SLAA",
+   "name": "Mens Meeting (Houston)",
+   "days": [
+    0
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/87209141521?pwd=ZENob0dDSDJERVFXWkVlRGhZRVVzQT09",
+   "meetingId": "87209141521",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1936135329",
+   "program": "SLAA",
+   "name": "Mens Discussion (Houston)",
+   "days": [
+    4
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/870361833?pwd=VHFrZVZlbDlleklyajRveEllYVgydz09",
+   "meetingId": "870361833",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting,Newcomer Meeting,Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-07-01"
+  },
+  {
+   "id": "slaa-TU1936842199",
+   "program": "SLAA",
+   "name": "Loving Sober (Seattle)",
+   "days": [
+    3
+   ],
+   "start": "19:00",
+   "end": "20:15",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/7410457180?pwd=LzJQZWZudnh0YldySENOTTh4UGF4dz09",
+   "meetingId": "7410457180",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1936857335",
+   "program": "SLAA",
+   "name": "Northern Tribe (Seattle) (Seattle)",
+   "days": [
+    3
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/88018094240?pwd=TG1vWXg3SzFlK0tQU1BwZ2phR3J4dz09",
+   "meetingId": "88018094240",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1942804875",
+   "program": "SLAA",
+   "name": "Magical Qualities (Houston)",
+   "days": [
+    6
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/548320307?pwd=elNSM3JUcmt1SFZvR1ljdUlMTWo4QT09",
+   "meetingId": "548320307",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Book/Literature Study",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1946930988",
+   "program": "SLAA",
+   "name": "SLAA Artists in Recovery (Los Angeles)",
+   "days": [
+    6
+   ],
+   "start": "10:00",
+   "end": "11:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/83251794726",
+   "meetingId": "83251794726",
+   "passcode": "artists",
+   "access": null,
+   "who": null,
+   "focus": "Special Interest Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-09-06"
+  },
+  {
+   "id": "slaa-TU1950047989",
+   "program": "SLAA",
+   "name": "SLAA Kenya",
+   "days": [
+    1
+   ],
+   "start": "20:30",
+   "end": "21:30",
+   "zone": "Africa/Nairobi",
+   "link": "https://us02web.zoom.us/j/83527569049?pwd=L2gzWmYzN1pmWE0vWkI4ZUQ1aVhkUT09",
+   "meetingId": "83527569049",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1956719196",
+   "program": "SLAA",
+   "name": "Monday Men's 'Getting Current' to Begin Your Week in Sobriety (Houston)",
+   "days": [
+    1
+   ],
+   "start": "12:15",
+   "end": "13:15",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/88384850249",
+   "meetingId": "88384850249",
+   "passcode": "700106",
+   "access": null,
+   "who": "men",
+   "focus": "Book/Literature Study,Men's Meeting,Newcomer Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1958953231",
+   "program": "SLAA",
+   "name": "Monday Folsom Zoom 12-Step",
+   "days": [
+    1
+   ],
+   "start": "19:00",
+   "end": "20:30",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/338339261?pwd=WHRzWjZ2N1p0L0QzZjkyVGlNeFM5UT09",
+   "meetingId": "338339261",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1962636578",
+   "program": "SLAA",
+   "name": "11th Step Morning Meditation Meeting (Santa Cruz)",
+   "days": [
+    2
+   ],
+   "start": "07:00",
+   "end": "08:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/83975246386?pwd=YWtwZm5ybm82R0x6eTk3RlVoRFN5QT09",
+   "meetingId": "83975246386",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1962639494",
+   "program": "SLAA",
+   "name": "“Eye Openers” Morning Meditation (Santa Cruz)",
+   "days": [
+    5
+   ],
+   "start": "07:00",
+   "end": "08:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/97109224804?pwd=cUxTa0hrRDkwRkErZXlLeWJ0UTVodz09",
+   "meetingId": "97109224804",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2025-10-01"
+  },
+  {
+   "id": "slaa-TU1963238595",
+   "program": "SLAA",
+   "name": "SLAA Beginners (All)",
+   "days": [
+    3
+   ],
+   "start": "22:00",
+   "end": "23:00",
+   "zone": "America/New_York",
+   "link": "https://zoom.us/j/91636353808",
+   "meetingId": "91636353808",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Newcomer Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1964104290",
+   "program": "SLAA",
+   "name": "I Love Myself Today (Seattle)",
+   "days": [
+    5
+   ],
+   "start": "18:30",
+   "end": "19:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/85807990438?pwd=WFkwbWJkanBwRUNXQnBjdlU1R2UvUT09",
+   "meetingId": "85807990438",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1964118164",
+   "program": "SLAA",
+   "name": "Positive Self Image",
+   "days": [
+    4
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/85490441086?pwd=cGF1WEx6Y3J4d1NQQVFSd0NEVVlZUT09",
+   "meetingId": "85490441086",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Special Interest Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1964119315",
+   "program": "SLAA",
+   "name": "Parents in SLAA Recovery (Parents)",
+   "days": [
+    4
+   ],
+   "start": "12:00",
+   "end": "13:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/89880372639?pwd=TG1mMUFXQ2l4MkhxbUVuSDRsem1zQT09",
+   "meetingId": "89880372639",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Special Interest Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1964131137",
+   "program": "SLAA",
+   "name": "Trauma Focus: Healing Childhood Emotional Deprivation",
+   "days": [
+    2,
+    3,
+    4
+   ],
+   "start": "21:00",
+   "end": "22:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/86552604220",
+   "meetingId": "86552604220",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Special Interest Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1970663073",
+   "program": "SLAA",
+   "name": "9.30am Small Group SLAA HOW Online Meeting * doors open 9:20am (UK)",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "start": "09:20",
+   "end": "10:30",
+   "zone": "Europe/London",
+   "link": "https://zoom.us/j/84542841564",
+   "meetingId": "84542841564",
+   "passcode": "1",
+   "access": null,
+   "who": null,
+   "focus": "HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-07-01"
+  },
+  {
+   "id": "slaa-TU1973067438",
+   "program": "SLAA",
+   "name": "It Works if you Work it (Redmond WA)",
+   "days": [
+    6
+   ],
+   "start": "10:00",
+   "end": "11:15",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/85411797224?pwd=OEJjUGpUczBhREJwRDhhR0RuRVZ5Zz09",
+   "meetingId": "85411797224",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1974425500",
+   "program": "SLAA",
+   "name": "Stronger Together (International)",
+   "days": [
+    5
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "America/New_York",
+   "link": "https://zoom.us/j/9534784070",
+   "meetingId": "9534784070",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-14",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU1984806859",
+   "program": "SLAA",
+   "name": "Sydney Daily Zoom Meeting (Australia)",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": "09:30",
+   "end": "10:30",
+   "zone": "Australia/Sydney",
+   "link": "https://us04web.zoom.us/j/8476830748",
+   "meetingId": "8476830748",
+   "passcode": "688898",
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1984807646",
+   "program": "SLAA",
+   "name": "Sydney Daily Zoom Meeting (Australia)",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "Australia/Sydney",
+   "link": "https://us04web.zoom.us/j/8476830748",
+   "meetingId": "8476830748",
+   "passcode": "688898",
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1984936849",
+   "program": "SLAA",
+   "name": "Northern Rivers (Australia)",
+   "days": [
+    4
+   ],
+   "start": "12:30",
+   "end": "13:30",
+   "zone": "Australia/Sydney",
+   "link": "https://zoom.us/j/88919650717?pwd=T0RGeXZkMHU0ZVAzQVFoUEFiREJFUT09",
+   "meetingId": "88919650717",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1990002606",
+   "program": "SLAA",
+   "name": "S.L.A.A. Newcomer Open Meeting - All Gender [GDVI]",
+   "days": [
+    5
+   ],
+   "start": "19:30",
+   "end": "20:45",
+   "zone": "America/New_York",
+   "link": "https://us06web.zoom.us/j/89378939532?pwd=j82JG0EJHj458WCJyBv8GbYHiEXYw4.1",
+   "meetingId": "89378939532",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Newcomer Meeting,Standard Meeting,Telephone meetings",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1993727460",
+   "program": "SLAA",
+   "name": "Staying in the Solution (NY)",
+   "days": [
+    2
+   ],
+   "start": "20:30",
+   "end": "21:30",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/84306920400?pwd=Y3JJK0NWSUwxQTU5NmpHdlkvUWVKUT09",
+   "meetingId": "84306920400",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1998019144",
+   "program": "SLAA",
+   "name": "SLAA Decluttering (San Francisco)",
+   "days": [
+    6
+   ],
+   "start": "16:00",
+   "end": "17:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/9818781190?pwd=cGp2MmN4bG04V0c0V2IrcENMWUNJUT09",
+   "meetingId": "9818781190",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Special Interest Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU1999025967",
+   "program": "SLAA",
+   "name": "Sunday Night Oak Park (Steps 1 - 3)",
+   "days": [
+    0
+   ],
+   "start": "19:00",
+   "end": "20:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/120893937?pwd=eTJHNVZJQzVYQTE5YzBpRDg4a0NvUT09",
+   "meetingId": "120893937",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-11"
+  },
+  {
+   "id": "slaa-TU2005550660",
+   "program": "SLAA",
+   "name": "Women's Path to Freedom",
+   "days": [
+    2
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/7838168025",
+   "meetingId": "7838168025",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU2005566987",
+   "program": "SLAA",
+   "name": "INTERNATIONAL WOMEN'S SPEAKER MEETING",
+   "days": [
+    6
+   ],
+   "start": "10:00",
+   "end": "11:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/82555459844?pwd=d6HFy5u02Owk163sAdl9KPgXbFHzKQ.1",
+   "meetingId": "82555459844",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2008235104",
+   "program": "SLAA",
+   "name": "Stronger Together (International)",
+   "days": [
+    1,
+    4
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/9534784070",
+   "meetingId": "9534784070",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-14",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU2013777673",
+   "program": "SLAA",
+   "name": "SLAA HOW Healthy Relationships",
+   "days": [
+    4
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/82295085647?pwd=eE1LeTQzeC9QZE9rNlZueVliRXlCZz09",
+   "meetingId": "82295085647",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "HOW,Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2013814418",
+   "program": "SLAA",
+   "name": "Daily Tenth Step Meeting (All welcome)",
    "days": [
     0,
     1,
@@ -146313,1971 +148729,1383 @@
     6
    ],
    "start": "21:00",
-   "end": null,
+   "end": "22:00",
    "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/89522611873?pwd=d2VyR2VlcjdsWWVlbzFTREZPKzJ0Zz09",
+   "link": "https://zoom.us/j/89522611873",
    "meetingId": "89522611873",
-   "passcode": null,
-   "access": "closed",
+   "passcode": "101011",
+   "access": null,
    "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-10-26"
+   "focus": "Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-05-10"
   },
   {
-   "id": "slaa-40041386",
+   "id": "slaa-TU2020040984",
    "program": "SLAA",
-   "name": "Walking the Tiger",
-   "days": [
-    1
-   ],
-   "start": "18:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us06web.zoom.us/j/82101784565?pwd=bFKEsV3nWYPr3SjK0fYj4xIFPMBlou.1",
-   "meetingId": "82101784565",
-   "passcode": null,
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-03-16"
-  },
-  {
-   "id": "slaa-40041396",
-   "program": "SLAA",
-   "name": "Honesty and Humility",
-   "days": [
-    0
-   ],
-   "start": "17:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/86430202323?pwd=Yrgm2qQ7UsRz7wD0SrG2d4txh7kSBo.1",
-   "meetingId": "86430202323",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW), Varied Format (VF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-11-20"
-  },
-  {
-   "id": "slaa-40041405",
-   "program": "SLAA",
-   "name": "Women’s | Swipe Left for Serenity",
+   "name": "Stronger Together (International)",
    "days": [
     3
    ],
-   "start": "17:30",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us06web.zoom.us/j/86242991052?pwd=UBi05tjvW024nJQAXnihpcGe8Mx33g.1",
-   "meetingId": "86242991052",
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "America/New_York",
+   "link": "https://zoom.us/j/9534784070",
+   "meetingId": "9534784070",
    "passcode": null,
-   "access": "open",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-01-30"
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-14",
+   "passcodeListed": false
   },
   {
-   "id": "slaa-40041407",
+   "id": "slaa-TU2024532553",
    "program": "SLAA",
-   "name": "It Works If You Work It",
+   "name": "Men's Meditation Meeting (Houston)",
+   "days": [
+    3
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/579152938?pwd=V0pqOHAyTU1qT3Z1MHdtb2c2ZmloZz09",
+   "meetingId": "579152938",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2024744536",
+   "program": "SLAA",
+   "name": "On Reflection CAMERA ON (All Welcome)",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "Europe/London",
+   "link": "https://zoom.us/j/88058305278",
+   "meetingId": "88058305278",
+   "passcode": "serenity",
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-27"
+  },
+  {
+   "id": "slaa-TU2025354847",
+   "program": "SLAA",
+   "name": "Serenity Sisters (Atlanta)",
+   "days": [
+    0
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/9182610478?pwd=TVQzT3pqZk51K3FFT0pZVHpaQTljUT09",
+   "meetingId": "9182610478",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "LGBTQIA,Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2031290985",
+   "program": "SLAA",
+   "name": "SLAA Powerhouse Women’s Meeting (NY)",
+   "days": [
+    3
+   ],
+   "start": "09:00",
+   "end": "10:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/84757748531?pwd=NTRXUDdyM3A3YkVGNThHek15LzBnZz09",
+   "meetingId": "84757748531",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Step Group,Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-26"
+  },
+  {
+   "id": "slaa-TU2031293390",
+   "program": "SLAA",
+   "name": "12-Step Sisterhood Weekly Anorexia Step Study Group",
+   "days": [
+    3
+   ],
+   "start": "09:00",
+   "end": "10:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/88679737410?pwd=UW9IR2VxSytPaGc5L0YvZU1Kb1ZTUT09",
+   "meetingId": "88679737410",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Anorexia Meeting,Step Group,Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-26"
+  },
+  {
+   "id": "slaa-TU2032867340",
+   "program": "SLAA",
+   "name": "Wednesday International Step Meeting (San Francisco)",
+   "days": [
+    3
+   ],
+   "start": "08:00",
+   "end": "09:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/6695530697?pwd=Mis4dGx0VE5rZG9pTGNQdU0xN3EvZz09",
+   "meetingId": "6695530697",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-01-29"
+  },
+  {
+   "id": "slaa-TU2040330052",
+   "program": "SLAA",
+   "name": "Monday Morning (Memphis)",
+   "days": [
+    1
+   ],
+   "start": "06:30",
+   "end": "07:30",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/82213485496",
+   "meetingId": "82213485496",
+   "passcode": "12-Steps",
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-02-10"
+  },
+  {
+   "id": "slaa-TU2047205984",
+   "program": "SLAA",
+   "name": "Basic Text Study (Omaha)",
+   "days": [
+    4
+   ],
+   "start": "06:00",
+   "end": "07:00",
+   "zone": "America/Chicago",
+   "link": "https://us06web.zoom.us/j/87192528603?pwd=3aYUKs5aVI7ZiNWyZ2IbdfDswpfbsa.1",
+   "meetingId": "87192528603",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Book/Literature Study",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-14"
+  },
+  {
+   "id": "slaa-TU2052698405",
+   "program": "SLAA",
+   "name": "On Awakening (UK)",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": "07:00",
+   "end": "08:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/88058305278?pwd=nWFwUA9Y4LjLVI6Cba2rbOl2NAud4n.1",
+   "meetingId": "88058305278",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-14"
+  },
+  {
+   "id": "slaa-TU2057109842",
+   "program": "SLAA",
+   "name": "Thursday Night Top Lines (Los Angeles)",
+   "days": [
+    4
+   ],
+   "start": "19:30",
+   "end": "21:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/83340312423?pwd=atDkdHjy3cO3qy73GX9QIxieKPTB5W.1",
+   "meetingId": "83340312423",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-27"
+  },
+  {
+   "id": "slaa-TU2060171912",
+   "program": "SLAA",
+   "name": "Recovery Solutions (Houston)",
+   "days": [
+    6
+   ],
+   "start": "09:30",
+   "end": "10:30",
+   "zone": "America/Chicago",
+   "link": "https://zoom.us/j/491939196?pwd=TVR4Tm1FUDBnT2dMNkhMdm5tTWM0QT09.",
+   "meetingId": "491939196",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-14"
+  },
+  {
+   "id": "slaa-TU2060415753",
+   "program": "SLAA",
+   "name": "Gender Awakenings (Gender Diverse)",
+   "days": [
+    5
+   ],
+   "start": "08:00",
+   "end": "09:00",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/86273783087",
+   "meetingId": "86273783087",
+   "passcode": "GS12",
+   "access": null,
+   "who": null,
+   "focus": "LGBTQIA",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2060425871",
+   "program": "SLAA",
+   "name": "East Croydon HOW online meeting (UK)",
+   "days": [
+    3
+   ],
+   "start": "19:30",
+   "end": "20:30",
+   "zone": "Europe/London",
+   "link": "https://zoom.us/j/83693742598",
+   "meetingId": "83693742598",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-04-30",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU2060429756",
+   "program": "SLAA",
+   "name": "SSG - Neurodiversity and Mental Health in Recovery (International)",
+   "days": [
+    5
+   ],
+   "start": "15:00",
+   "end": "16:30",
+   "zone": "America/New_York",
+   "link": "https://us06web.zoom.us/j/85485073436?pwd=HZvSyv6weCStLmtZFq6cDM9hFH2w2R.1",
+   "meetingId": "85485073436",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Special Interest Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2060430680",
+   "program": "SLAA",
+   "name": "SLAA Serenity Group (All Welcome)",
+   "days": [
+    1
+   ],
+   "start": "15:00",
+   "end": "16:30",
+   "zone": "America/New_York",
+   "link": "https://us05web.zoom.us/j/85485073436?pwd=HZvSyv6weCStLmtZFq6cDM9hFH2w2R.1",
+   "meetingId": "85485073436",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2061945765",
+   "program": "SLAA",
+   "name": "Men's Tuesday Zoom Meeting (Sydney AUS)",
+   "days": [
+    2
+   ],
+   "start": "18:30",
+   "end": "19:30",
+   "zone": "Australia/Sydney",
+   "link": "https://us02web.zoom.us/j/81387365955?pwd=aiOHyNFSaPgIcxi2qpXfpobgcYI2YI.1",
+   "meetingId": "81387365955",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "HOW,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-17"
+  },
+  {
+   "id": "slaa-TU2064653635",
+   "program": "SLAA",
+   "name": "Maintaining Healthy Relationships Workshop (International)",
+   "days": [
+    3
+   ],
+   "start": "12:00",
+   "end": "13:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/85485073436?pwd=HZvSyv6weCStLmtZFq6cDM9hFH2w2R.1",
+   "meetingId": "85485073436",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2066676617",
+   "program": "SLAA",
+   "name": "SLAA Men's HOW Anorexia Sunday Night *camera off* (UK)",
+   "days": [
+    0
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/88436161866?pwd=smFEGczIUfKFiewJPjPhncapJXE6UW.1",
+   "meetingId": "88436161866",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Anorexia Meeting,HOW,Men's Meeting,Newcomer Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-03-24"
+  },
+  {
+   "id": "slaa-TU2069375531",
+   "program": "SLAA",
+   "name": "Anorexia Recovery (UK)",
+   "days": [
+    0
+   ],
+   "start": "10:30",
+   "end": "11:30",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/700447869?pwd=aXhDUEJDc01CaUx2SVNoYU9XN0FoQT09",
+   "meetingId": "700447869",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting,Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-04-09"
+  },
+  {
+   "id": "slaa-TU2069835362",
+   "program": "SLAA",
+   "name": "Marriage Surrender",
+   "days": [
+    0
+   ],
+   "start": "12:00",
+   "end": "13:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/88491183409",
+   "meetingId": "88491183409",
+   "passcode": "573681",
+   "access": null,
+   "who": "women",
+   "focus": "Special Interest Group,Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-04-09"
+  },
+  {
+   "id": "slaa-TU2072448516",
+   "program": "SLAA",
+   "name": "International (English Language) Meeting for Men",
+   "days": [
+    3
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "Europe/Berlin",
+   "link": "https://us02web.zoom.us/j/5575848580?pwd=K2RsSmxoT0hTZWNtQ2VyWSttNGY4dz09",
+   "meetingId": "5575848580",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting,Newcomer Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-04-24"
+  },
+  {
+   "id": "slaa-TU2072699273",
+   "program": "SLAA",
+   "name": "There is a solution SLAA (South Africa)",
+   "days": [
+    2
+   ],
+   "start": "09:30",
+   "end": "10:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/6374317197",
+   "meetingId": "6374317197",
+   "passcode": "slaa2021",
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-04-03"
+  },
+  {
+   "id": "slaa-TU2073959033",
+   "program": "SLAA",
+   "name": "Saturday Meeting CAMERA ON (New Zealand)",
+   "days": [
+    6
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "Pacific/Auckland",
+   "link": "https://zoom.us/j/95148758428?pwd=GFmEmAhWS6aueCXN5oGlC3pDsVMynT.1",
+   "meetingId": "95148758428",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-04-09"
+  },
+  {
+   "id": "slaa-TU2075884682",
+   "program": "SLAA",
+   "name": "Sunday SLAA Anorexia Steps Study (International)",
+   "days": [
+    0
+   ],
+   "start": "09:00",
+   "end": "10:30",
+   "zone": "Europe/London",
+   "link": "https://zoom.us/j/89631908331",
+   "meetingId": "89631908331",
+   "passcode": "725924",
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting,Book/Literature Study,Newcomer Meeting,Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2076884016",
+   "program": "SLAA",
+   "name": "SLAA HOW Meeting (Video ON) (UK)",
+   "days": [
+    6
+   ],
+   "start": "09:30",
+   "end": "10:45",
+   "zone": "Europe/London",
+   "link": "https://zoom.us/j/7834184169",
+   "meetingId": "7834184169",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "HOW,Newcomer Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU2084693143",
+   "program": "SLAA",
+   "name": "MENTAL ILLNESS AND MENTAL HEALTH // OPEN SHARE (All Welcome)",
+   "days": [
+    0
+   ],
+   "start": "22:00",
+   "end": "23:00",
+   "zone": "Europe/Berlin",
+   "link": "https://us02web.zoom.us/j/81974842452?pwd=eJITcDAbvRYqZdf6BeeOjaMDE6dEvt.1",
+   "meetingId": "81974842452",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Special Interest Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2090217197",
+   "program": "SLAA",
+   "name": "Healing Morning Cravings (All Gender)",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "start": "08:00",
+   "end": "09:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us05web.zoom.us/j/7437779481?pwd=mGtKGBbDUHHbbOXDTCjlkzMg88aPa0.1",
+   "meetingId": "7437779481",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-05-04"
+  },
+  {
+   "id": "slaa-TU2093533960",
+   "program": "SLAA",
+   "name": "HowzerMan (UK)",
    "days": [
     6
    ],
    "start": "10:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/85411797224?pwd=OEJjUGpUczBhREJwRDhhR0RuRVZ5Zz09",
-   "meetingId": "85411797224",
+   "end": "11:00",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/84676613249?pwd=bks5NGhLVWJwY1RaUCt0YTNVT1p2Zz09",
+   "meetingId": "84676613249",
    "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-01-30"
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
   },
   {
-   "id": "slaa-40041409",
+   "id": "slaa-TU2093534290",
    "program": "SLAA",
-   "name": "Swipe Left for Serenity",
+   "name": "Women’s ZOOM video-on (UK)",
+   "days": [
+    6
+   ],
+   "start": "10:00",
+   "end": "11:00",
+   "zone": "Europe/London",
+   "link": "https://zoom.us/j/9789084475",
+   "meetingId": "9789084475",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21",
+   "passcodeListed": false
+  },
+  {
+   "id": "slaa-TU2093535384",
+   "program": "SLAA",
+   "name": "Saturday SLAA PoC (Persons of Colour)",
+   "days": [
+    6
+   ],
+   "start": "14:15",
+   "end": "15:30",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/85032458224?pwd=ZFNkT3ZCc290ZFdZRFB4d2x3YkRKUT09",
+   "meetingId": "85032458224",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "BIPOC",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-05-09"
+  },
+  {
+   "id": "slaa-TU2093837109",
+   "program": "SLAA",
+   "name": "Conscious Contact (NY)",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": "17:00",
+   "end": "18:00",
+   "zone": "America/New_York",
+   "link": "https://zoom.us/j/96657751498?pwd=TCtkZzJsdHF4aFllaGVMMnBqeUZLZz09",
+   "meetingId": "96657751498",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-05-10"
+  },
+  {
+   "id": "slaa-TU2110369834",
+   "program": "SLAA",
+   "name": "11th Step in Action",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "start": "07:00",
+   "end": "07:30",
+   "zone": "America/New_York",
+   "link": "https://us04web.zoom.us/j/2103450976?pwd=KzRqOXJQczN6U3EyWlFhNGo2RS9tdz09",
+   "meetingId": "2103450976",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-06-07"
+  },
+  {
+   "id": "slaa-TU2110371067",
+   "program": "SLAA",
+   "name": "Circle of Love",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "start": "07:00",
+   "end": "07:30",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/4202187727?pwd=eW9vTnc1RGMyNWFMNzczcEpyMXN0QT09",
+   "meetingId": "4202187727",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2110371367",
+   "program": "SLAA",
+   "name": "Circle of Love",
+   "days": [
+    0,
+    6
+   ],
+   "start": "08:00",
+   "end": "08:30",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/4202187727?pwd=eW9vTnc1RGMyNWFMNzczcEpyMXN0QT09",
+   "meetingId": "4202187727",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-06-07"
+  },
+  {
+   "id": "slaa-TU2113974631",
+   "program": "SLAA",
+   "name": "Saturday Healthy Relationships Workshop (International)",
+   "days": [
+    6
+   ],
+   "start": "17:00",
+   "end": "18:30",
+   "zone": "Asia/Singapore",
+   "link": "https://us02web.zoom.us/j/82339515993?pwd=6c07PZLCsN2wX5AuymrsEAFKDJBfb9.1",
+   "meetingId": "82339515993",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting,Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-06-13"
+  },
+  {
+   "id": "slaa-TU2118440569",
+   "program": "SLAA",
+   "name": "Men's Food for Thought Speaker Meeting (Houston)",
+   "days": [
+    4
+   ],
+   "start": "12:15",
+   "end": "13:15",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/89078056514?pwd=T5NVAQySrP7XRyqoo6ccFFvbZd9Yza.1",
+   "meetingId": "89078056514",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Book/Literature Study,Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2121902703",
+   "program": "SLAA",
+   "name": "Healthy Relationships Speaker Meeting (LA)",
+   "days": [
+    5
+   ],
+   "start": "17:30",
+   "end": "18:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us05web.zoom.us/j/84705240968",
+   "meetingId": "84705240968",
+   "passcode": "424655",
+   "access": null,
+   "who": null,
+   "focus": "Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-06-26"
+  },
+  {
+   "id": "slaa-TU2122017650",
+   "program": "SLAA",
+   "name": "Women & Non Binary SLAA How Meeting",
+   "days": [
+    2
+   ],
+   "start": "06:00",
+   "end": "07:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/87649169747",
+   "meetingId": "87649169747",
+   "passcode": "667765",
+   "access": null,
+   "who": "women",
+   "focus": "HOW,LGBTQIA,Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2124545339",
+   "program": "SLAA",
+   "name": "Tuesday night men's hybrid meeting (Houston)",
+   "days": [
+    2
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Chicago",
+   "link": "https://us02web.zoom.us/j/83906679200?pwd=NDQ1dDJrYUV6SHRHY3RrU1p0V1hYUT09.",
+   "meetingId": "83906679200",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting,Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2129047579",
+   "program": "SLAA",
+   "name": "Healing Hearts Women's Hybrid Meeting (A women’s hybrid SLAA meeting)",
+   "days": [
+    3
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/79106095069?pwd=OHpuTUkxMDkxenluV1JwbU1nUmI3dz09",
+   "meetingId": "79106095069",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2129052654",
+   "program": "SLAA",
+   "name": "SLAA: Living Recovery through Literature (International)",
+   "days": [
+    3
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/82354685736?pwd=RGZQMkw2eWxrWU9xbVhjUzZvdXAyQT09",
+   "meetingId": "82354685736",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Newcomer Meeting,Step Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2134135389",
+   "program": "SLAA",
+   "name": "SLAA Womens Sexual Healing",
+   "days": [
+    5
+   ],
+   "start": "12:00",
+   "end": "13:00",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/88488148162?pwd=jr4o3IhqkbXw7xOagglRVSky6cYgC5.1",
+   "meetingId": "88488148162",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Special Interest Group,Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2144046573",
+   "program": "SLAA",
+   "name": "🌈 Bi Pan+ Meeting",
+   "days": [
+    1
+   ],
+   "start": "19:00",
+   "end": "20:15",
+   "zone": "Europe/London",
+   "link": "https://us05web.zoom.us/j/81684855211?pwd=SnBuVWVNNTdibWhLNnlYaFlYaWtxZz09",
+   "meetingId": "81684855211",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "LGBTQIA",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2150323278",
+   "program": "SLAA",
+   "name": "SLAA Healing Body + Soul (All Gender)",
+   "days": [
+    6
+   ],
+   "start": "07:30",
+   "end": "09:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us06web.zoom.us/j/87495157851?pwd=G02SYnUV4nq1bMRPsqvHb67aU1ubiS.1",
+   "meetingId": "87495157851",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Special Interest Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-08-26"
+  },
+  {
+   "id": "slaa-TU2158660249",
+   "program": "SLAA",
+   "name": "Grace & Unity - State of Grace (UK)",
+   "days": [
+    1
+   ],
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/7343704091?pwd=SFNmQUIvT0tRaHlDaVYrN3l5bzJVQT09",
+   "meetingId": "7343704091",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2158660350",
+   "program": "SLAA",
+   "name": "Grace & Unity - Withdrawal (UK)",
+   "days": [
+    2
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/7343704091?pwd=SFNmQUIvT0tRaHlDaVYrN3l5bzJVQT09",
+   "meetingId": "7343704091",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Withdrawal",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2158660840",
+   "program": "SLAA",
+   "name": "Grace & Unity - Anorexia (UK)",
+   "days": [
+    4
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/7343704091?pwd=SFNmQUIvT0tRaHlDaVYrN3l5bzJVQT09",
+   "meetingId": "7343704091",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Anorexia Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2158661452",
+   "program": "SLAA",
+   "name": "Grace & Unity - Topic Meeting (UK)",
+   "days": [
+    5
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/7343704091?pwd=SFNmQUIvT0tRaHlDaVYrN3l5bzJVQT09",
+   "meetingId": "7343704091",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2158661738",
+   "program": "SLAA",
+   "name": "Grace & Unity - Fantasy & Obsession (UK)",
+   "days": [
+    6
+   ],
+   "start": "18:00",
+   "end": "19:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/7343704091?pwd=SFNmQUIvT0tRaHlDaVYrN3l5bzJVQT09",
+   "meetingId": "7343704091",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Fantasy",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2158661834",
+   "program": "SLAA",
+   "name": "Grace & Unity - Selected readings (UK)",
+   "days": [
+    0
+   ],
+   "start": "10:00",
+   "end": "11:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/7343704091?pwd=SFNmQUIvT0tRaHlDaVYrN3l5bzJVQT09",
+   "meetingId": "7343704091",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Book/Literature Study",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2162480276",
+   "program": "SLAA",
+   "name": "Welcome Group (Los Angeles)",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/439617397?pwd=ZVd0RVNEZ2NSYVk4NzNvU2lEMFRNZz09",
+   "meetingId": "439617397",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2165889466",
+   "program": "SLAA",
+   "name": "LA Nooners",
+   "days": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "start": "12:00",
+   "end": "13:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/86395735816?pwd=avIaHtvW85pKlgs1DfcHa8B6Q01VMM.1",
+   "meetingId": "86395735816",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2171534763",
+   "program": "SLAA",
+   "name": "Healthy Relationships (Los Angeles)",
+   "days": [
+    3
+   ],
+   "start": "08:30",
+   "end": "09:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/88066048247",
+   "meetingId": "88066048247",
+   "passcode": "87661290",
+   "access": null,
+   "who": null,
+   "focus": "Sober Dating/Healthy Relationships",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-09-18"
+  },
+  {
+   "id": "slaa-TU2180443387",
+   "program": "SLAA",
+   "name": "Healing From Fantasy & Intrigue (San Francisco East Bay SLAA)",
+   "days": [
+    0
+   ],
+   "start": "19:15",
+   "end": "20:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://zoom.us/j/89166366290",
+   "meetingId": "89166366290",
+   "passcode": "SERENITY",
+   "access": null,
+   "who": null,
+   "focus": "Fantasy",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2185178939",
+   "program": "SLAA",
+   "name": "Artist’s Way 2-Way Prayer (SLAA Members and Friends)",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": "11:00",
+   "end": "12:00",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/83646652956?pwd=T0hlO",
+   "meetingId": "83646652956",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-10-16"
+  },
+  {
+   "id": "slaa-TU2186434786",
+   "program": "SLAA",
+   "name": "Signal & Shelter Literature Focused SLAA Meeting",
+   "days": [
+    0
+   ],
+   "start": "15:00",
+   "end": "16:30",
+   "zone": "America/New_York",
+   "link": "https://us06web.zoom.us/j/83226239038?pwd=RU8toemaekAjetgKa6jca2wgJOl0ai.1",
+   "meetingId": "83226239038",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Book/Literature Study",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-14"
+  },
+  {
+   "id": "slaa-TU2188456944",
+   "program": "SLAA",
+   "name": "Sublime Time Meeting (Women, trans and non binary people)",
+   "days": [
+    1
+   ],
+   "start": "06:00",
+   "end": "07:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/89421932838?pwd=b4r0NQAuLHPlfk3Eg000bjmHY2jZL3.1",
+   "meetingId": "89421932838",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2197619264",
+   "program": "SLAA",
+   "name": "SLAA EXPANDING COMPASSIONATE IMAGINATION",
    "days": [
     3
    ],
    "start": "17:30",
-   "end": null,
+   "end": "18:30",
    "zone": "America/Los_Angeles",
-   "link": "https://us06web.zoom.us/j/86242991052?pwd=UBi05tjvW024nJQAXnihpcGe8Mx33g.1",
-   "meetingId": "86242991052",
-   "passcode": null,
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-02-06"
+   "link": "https://us06web.zoom.us/j/81785127756",
+   "meetingId": "81785127756",
+   "passcode": "topline",
+   "access": null,
+   "who": null,
+   "focus": "LGBTQIA,Meditation Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
   },
   {
-   "id": "slaa-40041414",
+   "id": "slaa-TU2210430817",
+   "program": "SLAA",
+   "name": "The Next Step Group (International)",
+   "days": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "start": "20:00",
+   "end": "21:00",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/87513134265?pwd=bjhjTPUJyyhzQ5m1bNN1rvIo5ku5bM.1",
+   "meetingId": "87513134265",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-11-22"
+  },
+  {
+   "id": "slaa-TU2213788549",
+   "program": "SLAA",
+   "name": "Grace and Unity Men’s + Meeting (Men and non-binary people for whom a men's meeting is comfortable)",
+   "days": [
+    0
+   ],
+   "start": "17:00",
+   "end": "18:00",
+   "zone": "Europe/London",
+   "link": "https://us06web.zoom.us/j/7343704091?pwd=SFNmQUIvT0tRaHlDaVYrN3l5bzJVQT09",
+   "meetingId": "7343704091",
+   "passcode": null,
+   "access": null,
+   "who": "men",
+   "focus": "Men's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2215088571",
+   "program": "SLAA",
+   "name": "Women's SLAA HOW Camera On",
+   "days": [
+    1
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "Europe/London",
+   "link": "https://us02web.zoom.us/j/84537555272?pwd=akdaalFZclJrZStxL3hrLzBHc1M5UT09",
+   "meetingId": "84537555272",
+   "passcode": null,
+   "access": null,
+   "who": "women",
+   "focus": "HOW,Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2215090951",
+   "program": "SLAA",
+   "name": "Keep it Simple (Alaska Hybrid)",
+   "days": [
+    2
+   ],
+   "start": "19:00",
+   "end": "20:00",
+   "zone": "America/Anchorage",
+   "link": "https://zoom.us/j/88657700479",
+   "meetingId": "88657700479",
+   "passcode": "grace",
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2215097697",
+   "program": "SLAA",
+   "name": "Serenity Group (Chicago)",
+   "days": [
+    0
+   ],
+   "start": "15:15",
+   "end": "16:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/85019096298?pwd=RnBNQi9aT0tLT21KaWo2djVlR1Y5Zz09",
+   "meetingId": "85019096298",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Standard Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-11-30"
+  },
+  {
+   "id": "slaa-TU2215099938",
+   "program": "SLAA",
+   "name": "Divorce with Dignity (International)",
+   "days": [
+    0
+   ],
+   "start": "09:00",
+   "end": "10:00",
+   "zone": "America/New_York",
+   "link": "https://us02web.zoom.us/j/84318393111?pwd=EUdhN1iapJaaijLkPK5oG1pW2jFAoQ.1",
+   "meetingId": "84318393111",
+   "passcode": null,
+   "access": null,
+   "who": null,
+   "focus": "Special Interest Group",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
+  },
+  {
+   "id": "slaa-TU2215105712",
    "program": "SLAA",
    "name": "Sunday Night Brentwood Women’s Virtual Meeting",
    "days": [
     0
    ],
    "start": "19:00",
-   "end": null,
+   "end": "20:00",
    "zone": "America/Los_Angeles",
-   "link": "https://us06web.zoom.us/j/88387867203?pwd=kY5dphlOxhcXTzcMIc8o2etVdmEYU0.1",
+   "link": "https://zoom.us/j/88387867203",
    "meetingId": "88387867203",
-   "passcode": null,
-   "access": "closed",
+   "passcode": "notalone",
+   "access": null,
    "who": "women",
-   "focus": "Varied Format (VF), Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-04-08"
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-11-30"
   },
   {
-   "id": "slaa-40041417",
+   "id": "slaa-TU2221555795",
    "program": "SLAA",
-   "name": "Men’s Noon Big Book SLAA",
-   "days": [
-    2
-   ],
-   "start": "12:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/2939759496",
-   "meetingId": "2939759496",
-   "passcode": "First164",
-   "access": "open",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-02-24"
-  },
-  {
-   "id": "slaa-40041418",
-   "program": "SLAA",
-   "name": "Tuesday in Recovery SLAA",
-   "days": [
-    2
-   ],
-   "start": "23:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/84558834141?pwd=MXQzRmtnVWsxSzVvK3NnOExWdGdTQT09",
-   "meetingId": "84558834141",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Speaker (S)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-02-28"
-  },
-  {
-   "id": "slaa-40041419",
-   "program": "SLAA",
-   "name": "Tuesday Night in Recovery",
-   "days": [
-    2
-   ],
-   "start": "23:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/84558834141?pwd=MXQzRmtnVWsxSzVvK3NnOExWdGdTQT09",
-   "meetingId": "84558834141",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Speaker (S)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-02-28"
-  },
-  {
-   "id": "slaa-40041424",
-   "program": "SLAA",
-   "name": "St. John's Online - early meeting",
-   "days": [
-    6
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/756930575",
-   "meetingId": "756930575",
-   "passcode": "984499",
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27"
-  },
-  {
-   "id": "slaa-40041425",
-   "program": "SLAA",
-   "name": "Houston Saturday Morning \"Not Ready for Nine Time\" Online meeting",
-   "days": [
-    6
-   ],
-   "start": "10:35",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/659266989?pwd=b3Bob1FxMUs3Q2IxQ1pCT3BCcDFQdz09",
-   "meetingId": "659266989",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27"
-  },
-  {
-   "id": "slaa-40041437",
-   "program": "SLAA",
-   "name": "Tuesday in Recovery",
-   "days": [
-    2
-   ],
-   "start": "23:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/84558834141?pwd=MXQzRmtnVWsxSzVvK3NnOExWdGdTQT09",
-   "meetingId": "84558834141",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Speaker (S)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-02-28"
-  },
-  {
-   "id": "slaa-40041439",
-   "program": "SLAA",
-   "name": "Thursday Fantasy Addiction",
-   "days": [
-    4
-   ],
-   "start": "00:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/86509433378?pwd=aUZiU3BVWEoybEdkSGRKKzIrQlFUZz09",
-   "meetingId": "86509433378",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Fantasy (FAN), Getting Current (GC), Men and Women Welcome (MW), Topic Discussion (TD)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-12-10"
-  },
-  {
-   "id": "slaa-40041440",
-   "program": "SLAA",
-   "name": "Just Meditation",
-   "days": [
-    6
-   ],
-   "start": "22:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://us06web.zoom.us/j/5620489534",
-   "meetingId": "5620489534",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-02-28",
-   "passcodeListed": false
-  },
-  {
-   "id": "slaa-40041456",
-   "program": "SLAA",
-   "name": "Slaa Co-Sponsorship Workshop",
-   "days": [
-    0,
-    3
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/87522117889?pwd=NWR3MmNNWWlrYkV2OVlWclhLVVIxQT09",
-   "meetingId": "87522117889",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW), Step Study (SS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-08-18"
-  },
-  {
-   "id": "slaa-40041461",
-   "program": "SLAA",
-   "name": "International Step Meeting",
-   "days": [
-    3
-   ],
-   "start": "11:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/6695530697?pwd=Mis4dGx0VE5rZG9pTGNQdU0xN3EvZz09",
-   "meetingId": "6695530697",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Step Study (SS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-01-08"
-  },
-  {
-   "id": "slaa-40041466",
-   "program": "SLAA",
-   "name": "Primary Purpose Group of S.L.A.A.",
-   "days": [
-    0
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us06web.zoom.us/j/85612481078?pwd=c3NUNWwxQ0tYSXQ3MTVYY3gyQUw5dz09",
-   "meetingId": "85612481078",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Book Study (BS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-12-11"
-  },
-  {
-   "id": "slaa-40041468",
-   "program": "SLAA",
-   "name": "Women's Literature Meeting",
-   "days": [
-    0
-   ],
-   "start": "20:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/9586791400",
-   "meetingId": "9586791400",
-   "passcode": "surrender",
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-03"
-  },
-  {
-   "id": "slaa-40041480",
-   "program": "SLAA",
-   "name": "Wednesday International Step Meeting",
-   "days": [
-    3
-   ],
-   "start": "08:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us06web.zoom.us/j/6695530697?pwd=Mis4dGx0VE5rZG9pTGNQdU0xN3EvZz09",
-   "meetingId": "6695530697",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Step Study (SS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-19"
-  },
-  {
-   "id": "slaa-40041489",
-   "program": "SLAA",
-   "name": "SLAA Step 11 Group Meditation Daily 7:05 AM Eastern Time",
-   "days": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "start": "07:05",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/110974287?pwd=8iLBqigeCMxQDFfrFJvXXwG329x1H8.1",
-   "meetingId": "110974287",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-25"
-  },
-  {
-   "id": "slaa-40041491",
-   "program": "SLAA",
-   "name": "Thank God it's Friday Men’s Mtg",
-   "days": [
-    5
-   ],
-   "start": "08:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/89297345485?pwd=RmszeVhVSFRYUDZ5QVlMY1E1RTJyUT09",
-   "meetingId": "89297345485",
-   "passcode": null,
-   "access": "open",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-01-05"
-  },
-  {
-   "id": "slaa-40041492",
-   "program": "SLAA",
-   "name": "Wednesday Night Spirituality",
-   "days": [
-    3
-   ],
-   "start": "23:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/81491672779?pwd=eHMydG1FMC82YnBkUWxLTm1SWG8zQT09",
-   "meetingId": "81491672779",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Book Study (BS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-25"
-  },
-  {
-   "id": "slaa-40041501",
-   "program": "SLAA",
-   "name": "Serenity Group - Thursday",
-   "days": [
-    4
-   ],
-   "start": "13:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/5236320972",
-   "meetingId": "5236320972",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Healthy Relationships Focus (HR), Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-04-03",
-   "passcodeListed": false
-  },
-  {
-   "id": "slaa-40041502",
-   "program": "SLAA",
-   "name": "Primary Purpose Group of S.L.A.A.",
-   "days": [
-    1
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "Europe/Paris",
-   "link": "https://us06web.zoom.us/j/83505739645?pwd=C2dIrBbBDRISMmfkVWmPl0jptTnbVK.1",
-   "meetingId": "83505739645",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Book Study (BS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-04-15"
-  },
-  {
-   "id": "slaa-40041504",
-   "program": "SLAA",
-   "name": "Willingness Wednesday",
-   "days": [
-    3
-   ],
-   "start": "12:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/84952316403?pwd=UmNhTVpSMHM3TnIrL3RtYmxvbjBIZz09",
-   "meetingId": "84952316403",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Book Study (BS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-04-18"
-  },
-  {
-   "id": "slaa-40041513",
-   "program": "SLAA",
-   "name": "SOBER DATING WORKSHOP",
-   "days": [
-    4
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us06web.zoom.us/j/82147413815?pwd=yG2kh2rajuLIgwavC61yNhHRjBQpks.1",
-   "meetingId": "82147413815",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-05-16"
-  },
-  {
-   "id": "slaa-40041514",
-   "program": "SLAA",
-   "name": "Monday Top Lines Meeting",
-   "days": [
-    1
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/84395915763?pwd=RmxFa0d3OU1FVU50OWRxeFg4b2dFQT09",
-   "meetingId": "84395915763",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-05-23"
-  },
-  {
-   "id": "slaa-40041521",
-   "program": "SLAA",
-   "name": "Women's Sexual Healing SLAA",
-   "days": [
-    5
-   ],
-   "start": "12:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/89920725423?pwd=ooooQHhKGC4vuAwliAWitqGX413zj4Hlx.",
-   "meetingId": "89920725423",
-   "passcode": null,
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-05-27"
-  },
-  {
-   "id": "slaa-40041522",
-   "program": "SLAA",
-   "name": "Bi Pan+ LGBTQIA SLAA Zoom",
-   "days": [
-    1
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "Europe/London",
-   "link": "https://us05web.zoom.us/j/81684855211?pwd=SnBuVWVNNTdibWhLNnlYaFlYaWtxZz09",
-   "meetingId": "81684855211",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Anorexia Focus (AF), Getting Current (GC), Lesbian/Gay/Bisexual/Transgender (LGBT), Men and Women Welcome (MW), Newcomers Meeting (NC), Speaker (S), Topic Discussion (TD)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-07-28"
-  },
-  {
-   "id": "slaa-40041525",
-   "program": "SLAA",
-   "name": "Beyond Bondage of Self - Topic Study: Shame",
-   "days": [
-    2
-   ],
-   "start": "14:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/82255817630?pwd=6aHbgqYg6CBsvx473cuxYrKXqCc1jn.1",
-   "meetingId": "82255817630",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS), Getting Current (GC), Lesbian/Gay/Bisexual/Transgender (LGBT), Men and Women Welcome (MW), Newcomers Meeting (NC), People of Color (PC), Step Study (SS), Topic Discussion (TD), Tradition Study (TS), Trauma Focus (TF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-07-23"
-  },
-  {
-   "id": "slaa-40041527",
-   "program": "SLAA",
-   "name": "Married Women in SLAA",
-   "days": [
-    4
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://us02web.zoom.us/j/86887753698?pwd=b9l7aiz7oile4B44w7pAa7dmfCHErx.1",
-   "meetingId": "86887753698",
-   "passcode": null,
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-06-19"
-  },
-  {
-   "id": "slaa-40041528",
-   "program": "SLAA",
-   "name": "Love Addiction Recovery Focus* NEW MEETING",
-   "days": [
-    1,
-    3,
-    6
-   ],
-   "start": "07:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/86573994637?pwd=86Ugb5BqS3YbRaa8ceiEbb93OVlGpB.1",
-   "meetingId": "86573994637",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Lesbian/Gay/Bisexual/Transgender (LGBT), Men and Women Welcome (MW), Topic Discussion (TD)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-06-23"
-  },
-  {
-   "id": "slaa-40041529",
-   "program": "SLAA",
-   "name": "SLAA Daily Toplines",
-   "days": [
-    2
-   ],
-   "start": "12:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/89976101446?pwd=H58wcxvbpacoHK5235cx3eJW5lNcqh.1",
-   "meetingId": "89976101446",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-07-02"
-  },
-  {
-   "id": "slaa-40041531",
-   "program": "SLAA",
-   "name": "Durham Sunday Night 12-Step SLAA Meeting",
-   "days": [
-    0
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/85683804159?pwd=ZURwSHBaNC9YQlRsVVNZb2wzM1RZdz09",
-   "meetingId": "85683804159",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-07-02"
-  },
-  {
-   "id": "slaa-40041534",
-   "program": "SLAA",
-   "name": "Women’s Reading Meeting",
-   "days": [
-    0
-   ],
-   "start": "20:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/9586791400",
-   "meetingId": "9586791400",
-   "passcode": "surrender",
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-05-26"
-  },
-  {
-   "id": "slaa-40041535",
-   "program": "SLAA",
-   "name": "SLAA BBSG",
-   "days": [
-    4
-   ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/81458037886?pwd=UbrmOe0UEhD5hGI6ETmSUr6qah8LIe.1",
-   "meetingId": "81458037886",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Book Study (BS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-07-08"
-  },
-  {
-   "id": "slaa-40041536",
-   "program": "SLAA",
-   "name": "SLAA BBSG",
-   "days": [
-    6
-   ],
-   "start": "07:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/88908898936?pwd=59sml8ibwLIxW9Dob8wlYOW0Bfq3of.1",
-   "meetingId": "88908898936",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Book Study (BS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-07-08"
-  },
-  {
-   "id": "slaa-40041538",
-   "program": "SLAA",
-   "name": "Houston Saturday Morning Men's Discussion",
-   "days": [
-    6
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/756930575",
-   "meetingId": "756930575",
-   "passcode": "984499",
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27"
-  },
-  {
-   "id": "slaa-40041542",
-   "program": "SLAA",
-   "name": "Another Men’s Meeting",
-   "days": [
-    1,
-    3,
-    5
-   ],
-   "start": "12:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/4977698201?pwd=0ghb3j0v2WYSaAzQ86A94RUaauJ51Q.1",
-   "meetingId": "4977698201",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-07-18"
-  },
-  {
-   "id": "slaa-40041543",
-   "program": "SLAA",
-   "name": "All genders SLAA healthy relationships meeting.",
-   "days": [
-    2
-   ],
-   "start": "12:15",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/86576266522",
-   "meetingId": "86576266522",
-   "passcode": "888666",
-   "access": "closed",
-   "who": null,
-   "focus": "Healthy Relationships Focus (HR)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-07-21"
-  },
-  {
-   "id": "slaa-40041546",
-   "program": "SLAA",
-   "name": "L.A. Welcome Weekend Welcome Meeting",
-   "days": [
-    0
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/439617397?pwd=ZVd0RVNEZ2NSYVk4NzNvU2lEMFRNZz09",
-   "meetingId": "439617397",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-08-04"
-  },
-  {
-   "id": "slaa-40041548",
-   "program": "SLAA",
-   "name": "L.A. Welcome Monday Toplines Meeting",
-   "days": [
-    1
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/439617397?pwd=ZVd0RVNEZ2NSYVk4NzNvU2lEMFRNZz09",
-   "meetingId": "439617397",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-08-04"
-  },
-  {
-   "id": "slaa-40041549",
-   "program": "SLAA",
-   "name": "L.A. Welcome Tuesday In Recovery Meeting",
-   "days": [
-    2
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/439617397?pwd=ZVd0RVNEZ2NSYVk4NzNvU2lEMFRNZz09",
-   "meetingId": "439617397",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-03-27"
-  },
-  {
-   "id": "slaa-40041550",
-   "program": "SLAA",
-   "name": "L.A. Welcome Wednesday Spirituality Meeting",
+   "name": "Women's Meeting - SLAA Puerto Rico (SLAA Puerto Rico)",
    "days": [
     3
    ],
    "start": "20:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/439617397?pwd=ZVd0RVNEZ2NSYVk4NzNvU2lEMFRNZz09",
-   "meetingId": "439617397",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-08-04"
-  },
-  {
-   "id": "slaa-40041551",
-   "program": "SLAA",
-   "name": "L.A. Welcome Thursday Literature Study Meeting",
-   "days": [
-    4
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/439617397?pwd=ZVd0RVNEZ2NSYVk4NzNvU2lEMFRNZz09",
-   "meetingId": "439617397",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-08-04"
-  },
-  {
-   "id": "slaa-40041552",
-   "program": "SLAA",
-   "name": "L.A. Welcome Weekend Welcome Meeting",
-   "days": [
-    5
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/439617397?pwd=ZVd0RVNEZ2NSYVk4NzNvU2lEMFRNZz09",
-   "meetingId": "439617397",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-08-04"
-  },
-  {
-   "id": "slaa-40041559",
-   "program": "SLAA",
-   "name": "Artists in Recovery",
-   "days": [
-    6
-   ],
-   "start": "10:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/83597575725?pwd=qo18gdxXiqDKvvabTCsSwq2sZoEu6M.1",
-   "meetingId": "83597575725",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Speaker (S)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-08-20"
-  },
-  {
-   "id": "slaa-40041560",
-   "program": "SLAA",
-   "name": "Anorexia in the Digital Age",
-   "days": [
-    4
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/88020628688?pwd=aa5Sx3te5CdEH5mA7spXUDbWVjbaay.1",
-   "meetingId": "88020628688",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Anorexia Focus (AF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-08-14"
-  },
-  {
-   "id": "slaa-40041566",
-   "program": "SLAA",
-   "name": "Seattle SLAA Speaker Meeting (Last Saturday of the Month)",
-   "days": [
-    6
-   ],
-   "start": "07:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/82328358009?pwd=m4r3s653JnuC3kcav4QbuV4v7VpEPb.1",
-   "meetingId": "82328358009",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Speaker (S)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-12-17"
-  },
-  {
-   "id": "slaa-40041568",
-   "program": "SLAA",
-   "name": "Available to Ourselves",
-   "days": [
-    2
-   ],
-   "start": "18:45",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/83771638783",
-   "meetingId": "83771638783",
-   "passcode": "serenity",
-   "access": "closed",
-   "who": null,
-   "focus": "Lesbian/Gay/Bisexual/Transgender (LGBT), Newcomers Meeting (NC), Speaker (S), Step Study (SS), Varied Format (VF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-10-09"
-  },
-  {
-   "id": "slaa-40041569",
-   "program": "SLAA",
-   "name": "Together We Believe Muslims Speaker SLAA Meeting",
-   "days": [
-    5
-   ],
-   "start": "06:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/84685908877?pwd=0KARNFmoqj2lQVaJkc5jwfKleUYoh9.1",
-   "meetingId": "84685908877",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Speaker (S)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-10-17"
-  },
-  {
-   "id": "slaa-40041571",
-   "program": "SLAA",
-   "name": "Sunday Morning Big Book Sponsorship Meeting",
-   "days": [
-    0
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/2153560513",
-   "meetingId": "2153560513",
-   "passcode": "792338",
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-11-07"
-  },
-  {
-   "id": "slaa-40041572",
-   "program": "SLAA",
-   "name": "SLAA CODEPENDENCY FOCUS",
-   "days": [
-    2
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us05web.zoom.us/j/86955397001?pwd=PqQiFszAywYXq7FhHqRqGrCbSL1TIx.1",
-   "meetingId": "86955397001",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Book Study (BS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-07-31"
-  },
-  {
-   "id": "slaa-40041578",
-   "program": "SLAA",
-   "name": "Muslim Men in SLAA",
-   "days": [
-    0,
-    4
-   ],
-   "start": "17:00",
-   "end": null,
-   "zone": "Europe/Paris",
-   "link": "https://us06web.zoom.us/j/89025720101?pwd=ztBbvWGwGStKJ0z4MhprZiIJVSBGrc.1",
-   "meetingId": "89025720101",
-   "passcode": null,
-   "access": "open",
-   "who": "men",
-   "focus": "Getting Current (GC), Handicapped Accessible (HA), Men Only (MO), Multiple Addictions (MA), Speaker (S), Topic Discussion (TD), Varied Format (VF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-12-04"
-  },
-  {
-   "id": "slaa-40041582",
-   "program": "SLAA",
-   "name": "L.A. Welcome Men's Meeting",
-   "days": [
-    6
-   ],
-   "start": "12:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/439617397?pwd=ZVd0RVNEZ2NSYVk4NzNvU2lEMFRNZz09",
-   "meetingId": "439617397",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-12-04"
-  },
-  {
-   "id": "slaa-40041583",
-   "program": "SLAA",
-   "name": "L.A. Welcome Men's Meeting",
-   "days": [
-    0
-   ],
-   "start": "12:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/439617397?pwd=ZVd0RVNEZ2NSYVk4NzNvU2lEMFRNZz09",
-   "meetingId": "439617397",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-12-04"
-  },
-  {
-   "id": "slaa-40041592",
-   "program": "SLAA",
-   "name": "Friday Eye Openers - Morning Meditation Meeting",
-   "days": [
-    5
-   ],
-   "start": "07:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/83975246386?pwd=YWtwZm5ybm82R0x6eTk3RlVoRFN5QT09",
-   "meetingId": "83975246386",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-03-03"
-  },
-  {
-   "id": "slaa-40041593",
-   "program": "SLAA",
-   "name": "Friday Fellowship",
-   "days": [
-    5
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/81120156675?pwd=UEQzdmVSbjFHK2NyL2tEUXQxZ0l6dz09",
-   "meetingId": "81120156675",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS), Men and Women Welcome (MW), Step Study (SS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-10-26"
-  },
-  {
-   "id": "slaa-40041597",
-   "program": "SLAA",
-   "name": "SLAA Tuesday Night Meeting",
-   "days": [
-    2
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/83120281162",
-   "meetingId": "83120281162",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-03-20",
-   "passcodeListed": false
-  },
-  {
-   "id": "slaa-40041598",
-   "program": "SLAA",
-   "name": "Healthy Sexual Eroticism",
-   "days": [
-    2
-   ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/85279926961?pwd=Kl9OFuFd1pXYZa5NWgMmvjW08jDdpz.1",
-   "meetingId": "85279926961",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-03-27"
-  },
-  {
-   "id": "slaa-40041599",
-   "program": "SLAA",
-   "name": "Signal & Shelter",
-   "days": [
-    0,
-    2,
-    4
-   ],
-   "start": "15:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/83226239038",
-   "meetingId": "83226239038",
-   "passcode": "350263",
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS), Men and Women Welcome (MW), Step Study (SS), Tradition Study (TS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-03-27"
-  },
-  {
-   "id": "slaa-40041600",
-   "program": "SLAA",
-   "name": "We Recover Together in SLAA",
-   "days": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "start": "18:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/85059110414?pwd=fkHq1DggKZEzb6aROySpIf04tzsoDV.1",
-   "meetingId": "85059110414",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Anorexia Focus (AF), Book Study (BS), Fantasy (FAN), Healthy Relationships Focus (HR), Love Addiction Focus (LAF), Men and Women Welcome (MW), Newcomers Meeting (NC), Screened (SCR), Speaker (S), Step Study (SS), Topic Discussion (TD), Tradition Study (TS), Trauma Focus (TF), Varied Format (VF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-09-25"
-  },
-  {
-   "id": "slaa-40041611",
-   "program": "SLAA",
-   "name": "There is a Solution! SLAA through the Big Book",
-   "days": [
-    0
-   ],
-   "start": "10:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/86081383487?pwd=eW5nWGhKZmRzSGdCSjdRTTN2UFV5Zz09",
-   "meetingId": "86081383487",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-05-12"
-  },
-  {
-   "id": "slaa-40041617",
-   "program": "SLAA",
-   "name": "WOMEN’S TUESDAY S.L.A.A. HOW",
-   "days": [
-    2
-   ],
-   "start": "08:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://us06web.zoom.us/j/87649169747?pwd=MP9rKfZmYG2w6EGtanVeOSkw3aCWac.1",
-   "meetingId": "87649169747",
-   "passcode": null,
-   "access": "closed",
-   "who": "women",
-   "focus": "H.O.W. Meeting (HOW), Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-06-29"
-  },
-  {
-   "id": "slaa-40041621",
-   "program": "SLAA",
-   "name": "SLAA Healthy Sexual Eroticism",
-   "days": [
-    2
-   ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/85279926961?pwd=Kl9OFuFd1pXYZa5NWgMmvjW08jDdpz.1",
-   "meetingId": "85279926961",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-07-08"
-  },
-  {
-   "id": "slaa-40041622",
-   "program": "SLAA",
-   "name": "Palo Alto Women of Courage",
-   "days": [
-    2
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/581700394?pwd=MXN1R0tYRVlndlpnbFBpQlV3SnhBdz09",
-   "meetingId": "581700394",
-   "passcode": null,
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-07-10"
-  },
-  {
-   "id": "slaa-40041624",
-   "program": "SLAA",
-   "name": "Chapter 5",
-   "days": [
-    3
-   ],
-   "start": "20:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/84530985341?pwd=N5WYgytXcAuC6a9gRaJqatFk4pOozV.1",
-   "meetingId": "84530985341",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-07-16"
-  },
-  {
-   "id": "slaa-40041626",
-   "program": "SLAA",
-   "name": "Brentwood Women's Meeting",
-   "days": [
-    0
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us06web.zoom.us/j/88387867203?pwd=kY5dphlOxhcXTzcMIc8o2etVdmEYU0.1",
-   "meetingId": "88387867203",
-   "passcode": null,
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-11-23"
-  },
-  {
-   "id": "slaa-40041628",
-   "program": "SLAA",
-   "name": "West Houston Thursday Night Men's Discussion",
-   "days": [
-    4
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/870361833",
-   "meetingId": "870361833",
-   "passcode": "220271",
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27"
-  },
-  {
-   "id": "slaa-40041631",
-   "program": "SLAA",
-   "name": "Sisters In Solution",
-   "days": [
-    0
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/82769262881",
-   "meetingId": "82769262881",
-   "passcode": "880063",
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-09-08"
-  },
-  {
-   "id": "slaa-40041634",
-   "program": "SLAA",
-   "name": "Wonder Woman Sunday Group",
-   "days": [
-    0
-   ],
-   "start": "09:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://us02web.zoom.us/j/86843709237?pwd=cBr23gvACA2CKyETaoT8dSS5axTqqb.1",
-   "meetingId": "86843709237",
-   "passcode": null,
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-09-03"
-  },
-  {
-   "id": "slaa-40041636",
-   "program": "SLAA",
-   "name": "WOMENS DOUBLE WINNERS MEETING, SLAA and Dysfunctional Families",
-   "days": [
-    1
-   ],
-   "start": "12:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/175502666?pwd=dXlIaXlYeGJYYm9VOXIzR1hwY2trUT09",
-   "meetingId": "175502666",
-   "passcode": null,
-   "access": "closed",
-   "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-11-23"
-  },
-  {
-   "id": "slaa-40041638",
-   "program": "SLAA",
-   "name": "Take Away My Difficulties",
-   "days": [
-    5
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/81207325742?pwd=UGVIRjR2dDlOaWg3MVJFU3NYTGE3dz09",
-   "meetingId": "81207325742",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Varied Format (VF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-09-30"
-  },
-  {
-   "id": "slaa-40041643",
-   "program": "SLAA",
-   "name": "Warrior Women Wednesday",
-   "days": [
-    3
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/87368751595",
-   "meetingId": "87368751595",
-   "passcode": "240591",
-   "access": "closed",
-   "who": "women",
-   "focus": "Getting Current (GC), Topic Discussion (TD), Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-12-10"
-  },
-  {
-   "id": "slaa-40041644",
-   "program": "SLAA",
-   "name": "SLAA Women's Puerto Rico Meeting",
-   "days": [
-    3
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/88311083629?pwd=20Z7tMzauvk3g7Xbhdr26lS4JlUt60.1",
+   "end": "21:00",
+   "zone": "America/Halifax",
+   "link": "https://zoom.us/j/88311083629",
    "meetingId": "88311083629",
    "passcode": null,
-   "access": "closed",
+   "access": null,
    "who": "women",
-   "focus": "Women Only (WO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-10-16"
-  },
-  {
-   "id": "slaa-40041648",
-   "program": "SLAA",
-   "name": "Portsmouth SLAA",
-   "days": [
-    1
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/75278852993",
-   "meetingId": "75278852993",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW), Speaker (S)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-10-20",
+   "focus": "Women's Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-11",
    "passcodeListed": false
   },
   {
-   "id": "slaa-40041649",
+   "id": "slaa-TU2222311517",
    "program": "SLAA",
-   "name": "Monday 6:35PM DC/MD/VA Meeting",
+   "name": "Anorexia Meeting (Los Angeles)",
    "days": [
     1
    ],
-   "start": "18:35",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/82177381572?pwd=M0pqa0lIV3hUeHpkT0o0OUU2QXZjUT09",
-   "meetingId": "82177381572",
-   "passcode": null,
-   "access": "closed",
+   "start": "07:30",
+   "end": "08:30",
+   "zone": "America/Los_Angeles",
+   "link": "https://us02web.zoom.us/j/7434655828",
+   "meetingId": "7434655828",
+   "passcode": "0527",
+   "access": null,
    "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-10-26"
+   "focus": "Anorexia Meeting",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
   },
   {
-   "id": "slaa-40041653",
+   "id": "slaa-TU2224294334",
    "program": "SLAA",
-   "name": "Men's Step Study (Men only)",
+   "name": "SLAA HOW Love Avoidance (UK)",
    "days": [
     3
    ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://zoom.us/j/471601605",
-   "meetingId": "471601605",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO), Speaker (S), Step Study (SS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-11-06",
-   "passcodeListed": false
-  },
-  {
-   "id": "slaa-40041654",
-   "program": "SLAA",
-   "name": "Paoli PA Wednesday Night Zoom Meeting",
-   "days": [
-    3
-   ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/82925929129",
-   "meetingId": "82925929129",
-   "passcode": "193011",
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-11-06"
-  },
-  {
-   "id": "slaa-40041657",
-   "program": "SLAA",
-   "name": "The Gift of Withdrawal",
-   "days": [
-    4
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us05web.zoom.us/j/7978262618?pwd=dHiFwP4VTJUZ3Y7KQInDdd1e4tuBTX.1",
-   "meetingId": "7978262618",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Newcomers Meeting (NC)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-11-13"
-  },
-  {
-   "id": "slaa-40041658",
-   "program": "SLAA",
-   "name": "Healing Morning Cravings",
-   "days": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "start": "08:00",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us05web.zoom.us/j/7437779481?pwd=mGtKGBbDUHHbbOXDTCjlkzMg88aPa0.1",
-   "meetingId": "7437779481",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Getting Current (GC), Men and Women Welcome (MW), Newcomers Meeting (NC)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-11-23"
-  },
-  {
-   "id": "slaa-40041661",
-   "program": "SLAA",
-   "name": "Friday Night Men's Meeting",
-   "days": [
-    5
-   ],
-   "start": "20:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us05web.zoom.us/j/84209970592?pwd=hZklRA0Jt0Q6pWbGbMnBeAbVtaghTx.1",
-   "meetingId": "84209970592",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-12-14"
-  },
-  {
-   "id": "slaa-40041662",
-   "program": "SLAA",
-   "name": "Monday Night Naperville - Hybrid",
-   "days": [
-    1
-   ],
    "start": "19:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/82811026133",
-   "meetingId": "82811026133",
-   "passcode": "657145",
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS), Getting Current (GC), Men and Women Welcome (MW), Newcomers Meeting (NC), Topic Discussion (TD), Varied Format (VF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-12-16"
-  },
-  {
-   "id": "slaa-40041684",
-   "program": "SLAA",
-   "name": "Houston Saturday Morning \"Not Ready for Nine Time\" Discussion Meeting",
-   "days": [
-    6
-   ],
-   "start": "10:35",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/659266989",
-   "meetingId": "659266989",
-   "passcode": "222111",
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27"
-  },
-  {
-   "id": "slaa-40041739",
-   "program": "SLAA",
-   "name": "Trauma Focus: Emotional Deprivation, Attachment Issues & 11th Step Meditation (Welcoming BiPoc Diversity)",
-   "days": [
-    2,
-    4
-   ],
-   "start": "21:05",
-   "end": null,
-   "zone": "America/Los_Angeles",
-   "link": "https://us02web.zoom.us/j/86552604220",
-   "meetingId": "86552604220",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Trauma Focus (TF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-06-29",
-   "passcodeListed": false
-  },
-  {
-   "id": "slaa-40042551",
-   "program": "SLAA",
-   "name": "Houston Men's Book Study of Basic Text of SLAA",
-   "days": [
-    2
-   ],
-   "start": "19:30",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/83399378134",
-   "meetingId": "83399378134",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27",
-   "passcodeListed": false
-  },
-  {
-   "id": "slaa-40042651",
-   "program": "SLAA",
-   "name": "H.O.W. (Honesty, Open-mindedness & Willingness)",
-   "days": [
-    6
-   ],
-   "start": "10:00",
-   "end": null,
+   "end": "20:00",
    "zone": "Europe/London",
-   "link": "https://us02web.zoom.us/j/6374317197",
-   "meetingId": "6374317197",
-   "passcode": "slaa2021",
-   "access": "closed",
+   "link": "https://us06web.zoom.us/j/82146096214",
+   "meetingId": "82146096214",
+   "passcode": "serenity",
+   "access": null,
    "who": null,
-   "focus": "Book Study (BS), Getting Current (GC), H.O.W. Meeting (HOW), Men and Women Welcome (MW), Newcomers Meeting (NC), Speaker (S), Step Study (SS), Topic Discussion (TD), Tradition Study (TS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-13"
-  },
-  {
-   "id": "slaa-40042652",
-   "program": "SLAA",
-   "name": "Anorexia: Sexual, Social and Emotional",
-   "days": [
-    1
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "Europe/London",
-   "link": "https://us02web.zoom.us/j/6374317197",
-   "meetingId": "6374317197",
-   "passcode": "slaa2021",
-   "access": "closed",
-   "who": null,
-   "focus": "Anorexia Focus (AF), Book Study (BS), Getting Current (GC), Men and Women Welcome (MW), Newcomers Meeting (NC), Speaker (S), Step Study (SS), Topic Discussion (TD), Tradition Study (TS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-05-05"
-  },
-  {
-   "id": "slaa-40042653",
-   "program": "SLAA",
-   "name": "LGBTQIA+ Inclusive",
-   "days": [
-    0
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "Europe/London",
-   "link": "https://us02web.zoom.us/j/6374317197",
-   "meetingId": "6374317197",
-   "passcode": "slaa2021",
-   "access": "closed",
-   "who": null,
-   "focus": "Getting Current (GC), Healthy Relationships Focus (HR), Lesbian/Gay/Bisexual/Transgender (LGBT), Men and Women Welcome (MW), Newcomers Meeting (NC), Speaker (S), Topic Discussion (TD)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-13"
-  },
-  {
-   "id": "slaa-40042656",
-   "program": "SLAA",
-   "name": "There is a Solution",
-   "days": [
-    2
-   ],
-   "start": "18:30",
-   "end": null,
-   "zone": "Europe/London",
-   "link": "https://us02web.zoom.us/j/6374317197",
-   "meetingId": "6374317197",
-   "passcode": "slaa2021",
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS), Getting Current (GC), Men and Women Welcome (MW), Newcomers Meeting (NC), Speaker (S), Step Study (SS), Topic Discussion (TD), Tradition Study (TS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-13"
-  },
-  {
-   "id": "slaa-40042657",
-   "program": "SLAA",
-   "name": "Topic Meeting",
-   "days": [
-    2
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "Europe/London",
-   "link": "https://us02web.zoom.us/j/6374317197",
-   "meetingId": "6374317197",
-   "passcode": "slaa2021",
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS), Getting Current (GC), Men and Women Welcome (MW), Newcomers Meeting (NC), Speaker (S), Topic Discussion (TD)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-13"
-  },
-  {
-   "id": "slaa-40042658",
-   "program": "SLAA",
-   "name": "Hope Exchange",
-   "days": [
-    4
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "Europe/London",
-   "link": "https://us02web.zoom.us/j/6374317197",
-   "meetingId": "6374317197",
-   "passcode": "slaa2021",
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS), Getting Current (GC), Men and Women Welcome (MW), Newcomers Meeting (NC), Speaker (S), Step Study (SS), Topic Discussion (TD), Tradition Study (TS)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-13"
-  },
-  {
-   "id": "slaa-40043699",
-   "program": "SLAA",
-   "name": "Sunday Night Gay Men of Color Meeting",
-   "days": [
-    0
-   ],
-   "start": "16:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/84469398777?pwd=dThSNmhSZmZqN2pRNU5ZWklBRHhUdz09",
-   "meetingId": "84469398777",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-05-21"
-  },
-  {
-   "id": "slaa-40043990",
-   "program": "SLAA",
-   "name": "SLAA NEW HORIZONS Daily Video Meetings",
-   "days": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "start": "20:00",
-   "end": null,
-   "zone": "Europe/London",
-   "link": "https://us02web.zoom.us/j/89463606994?pwd=WEtHK0llaWZmTWtmTnhPUlVqRmlGUT09",
-   "meetingId": "89463606994",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Getting Current (GC), Men and Women Welcome (MW), Varied Format (VF)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-05-11"
-  },
-  {
-   "id": "slaa-40044444",
-   "program": "SLAA",
-   "name": "State of Grace",
-   "days": [
-    5
-   ],
-   "start": "19:00",
-   "end": null,
-   "zone": "Europe/London",
-   "link": "https://us02web.zoom.us/j/6374317197",
-   "meetingId": "6374317197",
-   "passcode": "slaa2021",
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS), Getting Current (GC), Men and Women Welcome (MW), Newcomers Meeting (NC)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-13"
-  },
-  {
-   "id": "slaa-40045370",
-   "program": "SLAA",
-   "name": "Midlife Recovery NYC Zoom",
-   "days": [
-    1
-   ],
-   "start": "20:30",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us02web.zoom.us/j/84420661692?pwd=L0RDZXJMRERLTFFwdGhwcXpEWEJZZz09",
-   "meetingId": "84420661692",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-01-15"
-  },
-  {
-   "id": "slaa-40045685",
-   "program": "SLAA",
-   "name": "Sunday Night Men's Zoom Meeting",
-   "days": [
-    0
-   ],
-   "start": "18:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://us02web.zoom.us/j/87209141521?pwd=ZENob0dDSDJERVFXWkVlRGhZRVVzQT09",
-   "meetingId": "87209141521",
-   "passcode": null,
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27"
-  },
-  {
-   "id": "slaa-40046631",
-   "program": "SLAA",
-   "name": "Thursday 6 AM SLAA BASIC TEXT STUDY",
-   "days": [
-    4
-   ],
-   "start": "06:00",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://us06web.zoom.us/j/87192528603?pwd=3aYUKs5aVI7ZiNWyZ2IbdfDswpfbsa.1",
-   "meetingId": "87192528603",
-   "passcode": null,
-   "access": "closed",
-   "who": null,
-   "focus": "Book Study (BS), Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2026-11-12"
-  },
-  {
-   "id": "slaa-40046668",
-   "program": "SLAA",
-   "name": "Back to Basics Literature",
-   "days": [
-    4
-   ],
-   "start": "06:30",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/87428991887",
-   "meetingId": "87428991887",
-   "passcode": "555666",
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-01-09"
-  },
-  {
-   "id": "slaa-40048790",
-   "program": "SLAA",
-   "name": "Houston Men's Friday Lunchtime SLAA meeting",
-   "days": [
-    5
-   ],
-   "start": "12:15",
-   "end": null,
-   "zone": "America/Chicago",
-   "link": "https://zoom.us/j/920009526",
-   "meetingId": "920009526",
-   "passcode": "22222",
-   "access": "closed",
-   "who": "men",
-   "focus": "Men Only (MO)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-27"
-  },
-  {
-   "id": "slaa-864",
-   "program": "SLAA",
-   "name": "Serenity Now, PLEASE!",
-   "days": [
-    6
-   ],
-   "start": "17:00",
-   "end": null,
-   "zone": "America/New_York",
-   "link": "https://us06web.zoom.us/j/86430202323?pwd=Yrgm2qQ7UsRz7wD0SrG2d4txh7kSBo.1",
-   "meetingId": "86430202323",
-   "passcode": null,
-   "access": "open",
-   "who": null,
-   "focus": "Getting Current (GC), Men and Women Welcome (MW)",
-   "source": "https://slaafws.org/onlinemeetings/",
-   "sourceUpdated": "2025-03-31"
+   "focus": "Anorexia Meeting,HOW",
+   "source": "https://slaavirtual.org/meetings/calendar/",
+   "sourceUpdated": "2026-12-21"
   },
   {
    "id": "ua-04hofg86vl87ofhmodr39jc877_R20260319T230000",
